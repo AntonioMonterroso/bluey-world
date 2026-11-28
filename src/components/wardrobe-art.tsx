@@ -9,6 +9,7 @@ export interface ArtCtx {
   top: number; // arriba del cráneo
   u: number; // ancho de la cabeza
   ey: number; // ojos
+  ex: number; // centro entre los ojos
   tx: number; // centro del torso
   tt: number; // arriba del torso
   tb: number; // abajo del torso
@@ -25,7 +26,7 @@ export interface ArtCtx {
 export function makeCtx(a: Anchors, aspect: number): ArtCtx {
   const W = 100;
   const H = 100 * aspect;
-  return { W, H, cx: a.hx * W, top: a.hy * H, u: a.hw * W, ey: a.ey * H, tx: a.tx * W, tt: a.tt * H, tb: a.tb * H, tw: a.tw * W, h: (a.tb - a.tt) * H, hl: a.tx * W - 0.62 * a.tw * W, hr: (a.hrx ?? a.tx + 0.62 * a.tw) * W, hy: (a.hry ?? a.tt + 0.6 * (a.tb - a.tt)) * H, fl: ((a.fx ?? a.tx) - (a.fs ?? 0.2 * a.tw)) * W, fr: ((a.fx ?? a.tx) + (a.fs ?? 0.2 * a.tw)) * W, fy: (a.fy ?? 0.94) * H };
+  return { W, H, cx: a.hx * W, top: a.hy * H, u: a.hw * W, ey: a.ey * H, ex: (a.ex ?? a.hx) * W, tx: a.tx * W, tt: a.tt * H, tb: a.tb * H, tw: a.tw * W, h: (a.tb - a.tt) * H, hl: a.tx * W - 0.62 * a.tw * W, hr: (a.hrx ?? a.tx + 0.62 * a.tw) * W, hy: (a.hry ?? a.tt + 0.6 * (a.tb - a.tt)) * H, fl: ((a.fx ?? a.tx) - (a.fs ?? 0.2 * a.tw)) * W, fr: ((a.fx ?? a.tx) + (a.fs ?? 0.2 * a.tw)) * W, fy: (a.fy ?? 0.94) * H };
 }
 
 const P = { fill: "var(--primary)" } as const;
@@ -57,7 +58,17 @@ function Flower({ x, y, r, c }: { x: number; y: number; r: number; c: string }) 
 
 export interface Art {
   layer: "back" | "front";
+  /** Ropa que se ajusta al cuerpo: se recorta con la silueta del personaje y deja ver sus líneas y sombras. */
+  fit?: boolean;
   render: (c: ArtCtx) => ReactNode;
+}
+
+/** El molde de una camisa: más ancha que el torso (la silueta la recorta), con cuello redondo y un poco más corta abajo. */
+function shirt({ tx, tt, tw, h }: ArtCtx) {
+  const x0 = tx - tw * 0.62, x1 = tx + tw * 0.62, y0 = tt - 0.02 * h, y1 = tt + 0.9 * h;
+  const neck = `M${x0} ${y0} L${tx - 0.2 * tw} ${y0} Q${tx} ${y0 + 0.16 * h} ${tx + 0.2 * tw} ${y0} L${x1} ${y0} L${x1} ${y1} L${x0} ${y1} Z`;
+  const collar = `M${tx - 0.2 * tw} ${y0} Q${tx} ${y0 + 0.16 * h} ${tx + 0.2 * tw} ${y0}`;
+  return { x0, x1, y0, y1, w: x1 - x0, neck, collar };
 }
 
 export const ART: Record<string, Art> = {
@@ -152,7 +163,7 @@ export const ART: Record<string, Art> = {
   // ---------- Cara ----------
   "wear:rubor": {
     layer: "front",
-    render: ({ cx, ey, u }) => (
+    render: ({ ex: cx, ey, u }) => (
       <g fill="#ff7ba6" opacity={0.55}>
         <circle cx={cx - 0.27 * u} cy={ey + 0.17 * u} r={0.065 * u} />
         <circle cx={cx + 0.27 * u} cy={ey + 0.17 * u} r={0.065 * u} />
@@ -161,7 +172,7 @@ export const ART: Record<string, Art> = {
   },
   "wear:pecas": {
     layer: "front",
-    render: ({ cx, ey, u }) => (
+    render: ({ ex: cx, ey, u }) => (
       <g fill="#8a5a3c" opacity={0.75}>
         {[-1, 1].flatMap((s) => [[0.12, 0.17], [0.2, 0.15], [0.16, 0.22]].map(([dx, dy], i) => <circle key={`${s}${i}`} cx={cx + s * dx * u} cy={ey + dy * u} r={0.014 * u} />))}
       </g>
@@ -169,7 +180,7 @@ export const ART: Record<string, Art> = {
   },
   "wear:lentes": {
     layer: "front",
-    render: ({ cx, ey, u }) => (
+    render: ({ ex: cx, ey, u }) => (
       <g fill="rgba(255,255,255,.14)" stroke="#3a2a2f" strokeWidth={0.03 * u}>
         <circle cx={cx - 0.17 * u} cy={ey} r={0.15 * u} />
         <circle cx={cx + 0.17 * u} cy={ey} r={0.15 * u} />
@@ -181,7 +192,7 @@ export const ART: Record<string, Art> = {
   },
   "wear:sol": {
     layer: "front",
-    render: ({ cx, ey, u }) => (
+    render: ({ ex: cx, ey, u }) => (
       <g>
         <rect x={cx - 0.33 * u} y={ey - 0.1 * u} width={0.31 * u} height={0.21 * u} rx={0.07 * u} fill="#241c22" fillOpacity={0.92} />
         <rect x={cx + 0.02 * u} y={ey - 0.1 * u} width={0.31 * u} height={0.21 * u} rx={0.07 * u} fill="#241c22" fillOpacity={0.92} />
@@ -235,17 +246,24 @@ export const ART: Record<string, Art> = {
   // ---------- Cuerpo ----------
   "wear:rayas": {
     layer: "front",
-    render: ({ tx, tt, tw, h }) => (
-      <g>
-        <clipPath id="clip-rayas"><rect x={tx - tw / 2} y={tt} width={tw} height={h} rx={tw * 0.12} /></clipPath>
-        <g clipPath="url(#clip-rayas)" {...P} opacity={0.55}>
-          {Array.from({ length: Math.ceil(h / (h * 0.13)) }, (_, i) => (i % 2 === 0 ? <rect key={i} x={tx - tw / 2} y={tt + i * h * 0.13} width={tw} height={h * 0.13} /> : null))}
+    fit: true,
+    render: (c) => {
+      const s = shirt(c);
+      const step = c.h * 0.14;
+      return (
+        <g>
+          <path d={s.neck} fill="#fbf7ef" />
+          {Array.from({ length: 7 }, (_, i) => <rect key={i} x={s.x0} y={s.y0 + 0.1 * c.h + i * step} width={s.w} height={step * 0.45} {...P} />)}
+          <rect x={s.x0} y={s.y1 - 0.07 * c.h} width={s.w} height={0.07 * c.h} {...P} />
+          <rect x={s.x0} y={s.y1 - 0.07 * c.h} width={s.w} height={0.07 * c.h} fill="rgba(0,0,0,.18)" />
+          <path d={s.collar} fill="none" {...PS} strokeWidth={0.05 * c.h} />
         </g>
-      </g>
-    ),
+      );
+    },
   },
   "wear:delantal": {
     layer: "front",
+    fit: true,
     render: ({ tx, tt, tb, tw, h }) => {
       const y1 = tt + 0.1 * h;
       return (
@@ -441,13 +459,13 @@ ART["wear:antenas"] = {
 };
 ART["wear:bigote"] = {
   layer: "front",
-  render: ({ cx, ey, u }) => (
+  render: ({ ex: cx, ey, u }) => (
     <path d={`M${cx} ${ey + 0.3 * u} Q${cx - 0.1 * u} ${ey + 0.22 * u} ${cx - 0.26 * u} ${ey + 0.3 * u} Q${cx - 0.2 * u} ${ey + 0.4 * u} ${cx} ${ey + 0.34 * u} Q${cx + 0.2 * u} ${ey + 0.4 * u} ${cx + 0.26 * u} ${ey + 0.3 * u} Q${cx + 0.1 * u} ${ey + 0.22 * u} ${cx} ${ey + 0.3 * u} Z`} fill={NAVY} stroke={LINE} strokeWidth={0.2} />
   ),
 };
 ART["wear:antifaz"] = {
   layer: "front",
-  render: ({ cx, ey, u }) => (
+  render: ({ ex: cx, ey, u }) => (
     <g stroke={LINE} strokeWidth={0.3}>
       <path d={`M${cx - 0.34 * u} ${ey - 0.04 * u} Q${cx} ${ey - 0.16 * u} ${cx + 0.34 * u} ${ey - 0.04 * u} L${cx + 0.3 * u} ${ey + 0.1 * u} Q${cx} ${ey + 0.02 * u} ${cx - 0.3 * u} ${ey + 0.1 * u} Z`} {...P} />
       <ellipse cx={cx - 0.13 * u} cy={ey + 0.02 * u} rx={0.07 * u} ry={0.045 * u} fill="rgba(255,255,255,.85)" stroke="none" />
@@ -457,7 +475,7 @@ ART["wear:antifaz"] = {
 };
 ART["wear:nariz"] = {
   layer: "front",
-  render: ({ cx, ey, u }) => <circle cx={cx} cy={ey + 0.2 * u} r={0.07 * u} fill="#e0433f" stroke={LINE} strokeWidth={0.25} />,
+  render: ({ ex: cx, ey, u }) => <circle cx={cx} cy={ey + 0.2 * u} r={0.07 * u} fill="#e0433f" stroke={LINE} strokeWidth={0.25} />,
 };
 ART["wear:lazocuello"] = {
   layer: "front",
@@ -481,38 +499,56 @@ ART["wear:collar"] = {
 };
 ART["wear:pijama"] = {
   layer: "front",
-  render: ({ tx, tt, tw, h }) => (
-    <g>
-      <clipPath id="clip-pijama"><rect x={tx - tw / 2} y={tt} width={tw} height={h} rx={tw * 0.14} /></clipPath>
-      <g clipPath="url(#clip-pijama)">
-        <rect x={tx - tw / 2} y={tt} width={tw} height={h} {...P} opacity={0.6} />
-        {[0.22, 0.5, 0.78].map((a, i) => <polygon key={i} points={star(tx - tw / 2 + a * tw, tt + (0.3 + (i % 2) * 0.3) * h, tw * 0.07)} fill="#fff" opacity={0.9} />)}
+  fit: true,
+  render: (c) => {
+    const s = shirt(c);
+    const { tx, tt, tw, h } = c;
+    return (
+      <g>
+        <path d={s.neck} {...P} />
+        <path d={s.neck} fill="#fff" opacity={0.35} />
+        {[[-0.3, 0.3], [0.05, 0.55], [0.32, 0.25], [-0.15, 0.75], [0.3, 0.72], [-0.45, 0.55]].map(([a, b], i) => <polygon key={i} points={star(tx + a * tw, tt + b * h, tw * 0.06)} fill="#fff7d6" />)}
+        <path d={`M${tx} ${s.y0 + 0.13 * h} V${s.y1}`} stroke="rgba(0,0,0,.15)" strokeWidth={0.3} />
+        {[0.3, 0.5, 0.7].map((a) => <circle key={a} cx={tx + 0.04 * tw} cy={tt + a * h} r={tw * 0.025} fill="#fff" />)}
+        <path d={s.collar} fill="none" stroke="#fff" strokeWidth={0.05 * h} />
       </g>
-    </g>
-  ),
+    );
+  },
 };
 ART["wear:uniforme"] = {
   layer: "front",
-  render: ({ tx, tt, tw, h }) => (
-    <g stroke="#cfcfcf" strokeWidth={0.3}>
-      <rect x={tx - tw / 2} y={tt} width={tw} height={h} rx={tw * 0.14} fill="#fff" />
-      <line x1={tx} y1={tt} x2={tx} y2={tt + h} />
-      {[0.25, 0.5, 0.75].map((a) => <g key={a}><circle cx={tx - tw * 0.1} cy={tt + a * h} r={tw * 0.04} {...P} stroke="none" /><circle cx={tx + tw * 0.1} cy={tt + a * h} r={tw * 0.04} {...P} stroke="none" /></g>)}
-    </g>
-  ),
+  fit: true,
+  render: (c) => {
+    const s = shirt(c);
+    const { tx, tt, tw, h } = c;
+    return (
+      <g>
+        <path d={s.neck} fill="#fdfdfb" />
+        <path d={`M${tx - 0.2 * tw} ${s.y0} L${tx + 0.22 * tw} ${s.y1}`} stroke="rgba(0,0,0,.12)" strokeWidth={0.4} />
+        {[0.3, 0.5, 0.7].map((a) => <g key={a}><circle cx={tx - tw * 0.08} cy={tt + a * h} r={tw * 0.035} {...P} /><circle cx={tx + tw * 0.16} cy={tt + a * h} r={tw * 0.035} {...P} /></g>)}
+        <path d={s.collar} fill="none" stroke="#e6e2da" strokeWidth={0.06 * h} />
+      </g>
+    );
+  },
 };
 ART["wear:sueter"] = {
   layer: "front",
-  render: ({ tx, tt, tw, h }) => (
-    <g>
-      <clipPath id="clip-sueter"><rect x={tx - tw / 2} y={tt} width={tw} height={h} rx={tw * 0.14} /></clipPath>
-      <g clipPath="url(#clip-sueter)">
-        <rect x={tx - tw / 2} y={tt} width={tw} height={h} {...P} opacity={0.75} />
-        {Array.from({ length: 7 }, (_, i) => <line key={i} x1={tx - tw / 2} y1={tt + h * 0.14 * (i + 1)} x2={tx + tw / 2} y2={tt + h * 0.14 * (i + 1)} stroke="rgba(255,255,255,.35)" strokeWidth={h * 0.025} />)}
-        <rect x={tx - tw / 2} y={tt + h * 0.88} width={tw} height={h * 0.12} fill="rgba(0,0,0,.18)" />
+  fit: true,
+  render: (c) => {
+    const s = shirt(c);
+    const { tx, tw, h } = c;
+    return (
+      <g>
+        <path d={s.neck} {...P} />
+        {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${s.x0 + (i + 0.5) * (s.w / 13)} ${s.y0} V${s.y1}`} stroke="rgba(0,0,0,.08)" strokeWidth={0.5} />)}
+        <path d={`M${tx - 0.45 * tw} ${s.y0 + 0.4 * h} l${0.15 * tw} ${0.08 * h} l${0.15 * tw} ${-0.08 * h} l${0.15 * tw} ${0.08 * h} l${0.15 * tw} ${-0.08 * h} l${0.15 * tw} ${0.08 * h} l${0.15 * tw} ${-0.08 * h}`} fill="none" stroke="rgba(255,255,255,.7)" strokeWidth={0.035 * h} />
+        <rect x={s.x0} y={s.y1 - 0.1 * h} width={s.w} height={0.1 * h} {...P} />
+        <rect x={s.x0} y={s.y1 - 0.1 * h} width={s.w} height={0.1 * h} fill="rgba(0,0,0,.2)" />
+        <path d={s.collar} fill="none" {...PS} strokeWidth={0.07 * h} />
+        <path d={s.collar} fill="none" stroke="rgba(0,0,0,.2)" strokeWidth={0.07 * h} />
       </g>
-    </g>
-  ),
+    );
+  },
 };
 ART["wear:cucharon"] = {
   layer: "front",
@@ -677,7 +713,7 @@ ART["wear:m-capa"] = {
 };
 ART["wear:m-aviador"] = {
   layer: "front",
-  render: ({ cx, ey, u }) => (
+  render: ({ ex: cx, ey, u }) => (
     <g stroke="#7a5a1e" strokeWidth={0.45}>
       <path d={`M${cx - 0.36 * u} ${ey - 0.06 * u} Q${cx - 0.2 * u} ${ey - 0.1 * u} ${cx - 0.05 * u} ${ey - 0.05 * u} Q${cx - 0.08 * u} ${ey + 0.14 * u} ${cx - 0.22 * u} ${ey + 0.12 * u} Q${cx - 0.36 * u} ${ey + 0.08 * u} ${cx - 0.36 * u} ${ey - 0.06 * u} Z`} fill="#2e5e4e" fillOpacity={0.78} />
       <path d={`M${cx + 0.36 * u} ${ey - 0.06 * u} Q${cx + 0.2 * u} ${ey - 0.1 * u} ${cx + 0.05 * u} ${ey - 0.05 * u} Q${cx + 0.08 * u} ${ey + 0.14 * u} ${cx + 0.22 * u} ${ey + 0.12 * u} Q${cx + 0.36 * u} ${ey + 0.08 * u} ${cx + 0.36 * u} ${ey - 0.06 * u} Z`} fill="#2e5e4e" fillOpacity={0.78} />
@@ -687,6 +723,7 @@ ART["wear:m-aviador"] = {
 };
 ART["wear:m-rescate"] = {
   layer: "front",
+  fit: true,
   render: ({ tx, tt, tb, tw, h }) => (
     <g>
       <path d={`M${tx - 0.46 * tw} ${tt + 0.1 * h} L${tx + 0.46 * tw} ${tt + 0.1 * h} L${tx + 0.42 * tw} ${tb - 0.12 * h} L${tx - 0.42 * tw} ${tb - 0.12 * h} Z`} fill="#ff7a1a" stroke={LINE} strokeWidth={0.35} />
