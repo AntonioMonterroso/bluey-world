@@ -90,7 +90,8 @@ export type LogEvent =
   | { kind: "market"; items: string[] } | { kind: "dig"; part: string; dino: string; done: boolean } | { kind: "picnic"; friends: string[]; left: number } | { kind: "race"; place: number; time: number }
   | { kind: "farm"; eggs: number; golden: boolean } | { kind: "night"; moon: string; found: string[]; wishes: number } | { kind: "pool"; rings: number; floatie: string } | { kind: "carwash"; spots: number }
   | { kind: "zoo"; animals: string[] } | { kind: "cinema"; movie: string; right: number } | { kind: "fire"; cat: boolean } | { kind: "balloon"; photos: string[] }
-  | { kind: "library"; book: string; neat: number } | { kind: "museum"; dinos: string[] } | { kind: "aquarium"; fish: string[]; fed: boolean } | { kind: "snow"; hits: number; hat: string };
+  | { kind: "library"; book: string; neat: number } | { kind: "museum"; dinos: string[] } | { kind: "aquarium"; fish: string[]; fed: boolean } | { kind: "snow"; hits: number; hat: string }
+  | { kind: "shop"; item: string; exact: boolean } | { kind: "train"; stations: string[] } | { kind: "music"; song: string; perfect: boolean } | { kind: "fort"; who: string };
 
 const listOf = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}`);
 
@@ -149,6 +150,10 @@ export function logLine(ev: LogEvent): string {
     case "cinema": return `Fuimos al cine a ver «${ev.movie}». Comí palomitas y ${ev.right === 2 ? "me acordé de todo" : "me quedé dormido un ratito"}.`;
     case "fire": return `Fuimos a la estación de bomberos, apagamos los fuegos${ev.cat ? " y bajamos un gatito de un árbol" : ""}. ¡Qué valientes!`;
     case "balloon": return ev.photos.length ? `Paseamos en globo y desde arriba fotografiamos ${listOf(ev.photos.map((x) => x.toLowerCase()))}.` : "Paseamos en globo por encima del pueblo. ¡Todo se veía chiquito!";
+    case "shop": return `Fuimos a la tienda de ropa, me probé tallas en el probador y compré ${ev.item.toLowerCase()}.${ev.exact ? " ¡Pagamos exacto!" : ""}`;
+    case "train": return `Viajamos en tren y pasamos por ${listOf(ev.stations)}. Yo saqué la cabeza por la ventana.`;
+    case "music": return `En la clase de música aprendimos «${ev.song}» en el xilófono${ev.perfect ? " sin equivocarnos ni una vez" : ""}.`;
+    case "fort": return `Armamos un fuerte de cojines y adentro, con linterna, inventamos un cuento sobre ${ev.who}.`;
     case "library": return `Fuimos a la biblioteca y leímos «${ev.book}».${ev.neat === 3 ? " ¡Y regresamos todos los libros del carrito a su lugar!" : ""}`;
     case "museum": return `Fuimos al museo de dinosaurios y reconocimos ${listOf(ev.dinos)}.`;
     case "aquarium": return `Fuimos al acuario con linterna y encontramos ${listOf(ev.fish.map((x) => x.toLowerCase()))}.${ev.fed ? " Les dimos de comer justo lo necesario." : ""}`;

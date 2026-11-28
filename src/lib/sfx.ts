@@ -80,6 +80,15 @@ export function sfxForLog(log: string): Sfx | null {
   return null;
 }
 
+/** Una barra del xilófono. */
+export function xylo(freq: number) {
+  if (!enabled) return;
+  unlockAudio();
+  if (!audioCtx()) return;
+  tone(freq, 0, 0.55, "sine", 0.2);
+  tone(freq * 2, 0, 0.12, "triangle", 0.05);
+}
+
 const DRUM_NOTES = [261.63, 329.63, 392, 523.25];
 /** Un golpe de tambor (0 a 3): cada tambor tiene su nota. */
 export function drum(i: number) {
