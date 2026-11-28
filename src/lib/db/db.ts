@@ -79,6 +79,10 @@ export interface Profile extends SyncRow {
   mochito_cinema?: import("../mochito-extra-9").Cinema; // cine: último día, películas vistas y preguntas perfectas
   mochito_fire?: import("../mochito-extra-9").FireStation; // bomberos: último día, llamadas y gatitos rescatados
   mochito_balloon?: import("../mochito-extra-9").Balloon; // paseo en globo: último día y fotos de lugares
+  mochito_library?: import("../mochito-extra-10").Library; // biblioteca: último día y libros leídos
+  mochito_museum?: import("../mochito-extra-10").Museum; // museo: último día y dinosaurios reconocidos
+  mochito_aquarium?: import("../mochito-extra-10").Aquarium; // acuario: último día y animales encontrados
+  mochito_snow?: import("../mochito-extra-10").Snow; // día de nieve: último día y mejor puntería
   mochito_house?: { style?: string; roof?: string; wall?: string; flowers?: string; sign?: string }; // su casita en el jardín
   mochito_stats?: import("../mochito-play").MochitoStats; // nivel, cuentas y días que lo cuidaste
   mochito_tricks?: string[]; // trucos que ya aprendió

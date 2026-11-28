@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { AQUA_COINS, BOOKS, FISH, LIBRARY_COINS, MUSEUM_COINS, dinoOf, snowCoins, type BookId, type DinoId, type FishId } from "@/lib/mochito-extra-10";
 import { BALLOON_COINS, CINEMA_COINS, FIRE_COINS, FIRE_PERFECT, MOVIES, PHOTO_COINS, PLACES_UP, QUIZ_COIN, ZOO_ANIMALS, ZOO_COINS, type MovieId, type PlaceUp, type ZooAnimal } from "@/lib/mochito-extra-9";
 import { CAR_COINS, CAR_PERFECT, FARM_COINS, FLOATIES, FARM_PERFECT_COINS, MOON_PHASES, RINGS, STARS_COINS, WISH_COIN, poolCoins, skyName, type Floatie, type SkyThing } from "@/lib/mochito-extra-8";
 import { CHANGE_BONUS, DINO_DONE_COINS, DINO_PARTS, MARKET_COINS, PICNIC_HEART, RACE_COINS, digCoins, nextPart, picnicCoins, type Derby } from "@/lib/mochito-extra-7";
@@ -47,6 +48,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     exactChange: p.mochito_market?.exact ?? 0, dinoParts: p.mochito_dig?.found ?? 0, perfectPicnic: (p.mochito_picnic?.perfect ?? 0) > 0, raceWins: p.mochito_derby?.wins ?? 0,
     farmEggs: p.mochito_farm?.eggs ?? 0, skyKinds: Object.values(p.mochito_sky?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, allRings: (p.mochito_pool?.allRings ?? 0) > 0,
     zooKinds: Object.values(p.mochito_zoo?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, perfectMovies: p.mochito_cinema?.perfect ?? 0, catsSaved: p.mochito_fire?.cats ?? 0, placesUp: Object.values(p.mochito_balloon?.photos ?? {}).filter((n) => (n ?? 0) > 0).length,
+    booksRead: Object.values(p.mochito_library?.read ?? {}).filter((n) => (n ?? 0) > 0).length, dinoKinds: Object.values(p.mochito_museum?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
+    fishKinds: Object.values(p.mochito_aquarium?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, snowBest: p.mochito_snow?.best ?? 0,
     teethBest: p.mochito_teeth?.best ?? 0, treeParts: (p.mochito_tree?.built ?? []).length, bigPrizes: p.mochito_fair?.big ?? 0, fbdayFriends: Object.keys(p.mochito_fbdays ?? {}).length,
     buddyHearts: p.mochito_buddy?.hearts ?? 0, stars: new Set(p.mochito_camp?.stars ?? []).size, perfectStand: (p.mochito_stand?.perfect ?? 0) > 0,
   };
@@ -951,5 +954,88 @@ export async function finishBalloon(photos: PlaceUp[]) {
   const coins = BALLOON_COINS + photos.length * PHOTO_COINS;
   await writeAwards([{ id: `mochito-globo:${d}`, kind: "mochito", label: "Paseo en globo", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("balloon");
+  return { ...r, coins };
+}
+
+// ── Biblioteca ──────────────────────────────────────────────────────
+
+/** Salieron de la biblioteca (una visita al día): el libro va al librero y cada libro bien regresado da una moneda. */
+export async function finishLibrary(book: BookId, neat: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_library?.last === d) return null;
+  const l = p.mochito_library;
+  const read = { ...l?.read, [book]: (l?.read?.[book] ?? 0) + 1 };
+  const b = BOOKS.find((x) => x.id === book)!;
+  await updateProfile({
+    mochito_library: { last: d, visits: (l?.visits ?? 0) + 1, read, neat: (l?.neat ?? 0) + neat },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "library", book: b.title, neat })),
+  });
+  const coins = LIBRARY_COINS + neat;
+  await writeAwards([{ id: `mochito-biblioteca:${d}`, kind: "mochito", label: "Visita a la biblioteca", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("library");
+  return { ...r, coins };
+}
+
+// ── Museo de dinosaurios ────────────────────────────────────────────
+
+/** Terminaron el recorrido del museo (uno al día): monedas, y una más por cada esqueleto reconocido al primer intento. */
+export async function finishMuseum(ids: DinoId[], firstTry: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_museum?.last === d) return null;
+  const m = p.mochito_museum;
+  const seen = { ...m?.seen };
+  for (const id of ids) seen[id] = (seen[id] ?? 0) + 1;
+  await updateProfile({
+    mochito_museum: { last: d, visits: (m?.visits ?? 0) + 1, seen },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "museum", dinos: ids.map((id) => `al ${dinoOf(id).name.toLowerCase()}`) })),
+  });
+  const coins = MUSEUM_COINS + firstTry;
+  await writeAwards([{ id: `mochito-museo:${d}`, kind: "mochito", label: "Museo de dinosaurios", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("museum");
+  return { ...r, coins };
+}
+
+// ── Acuario ─────────────────────────────────────────────────────────
+
+/** Salieron del acuario (una visita al día): cada animal nuevo da una moneda y comer justo lo necesario, dos. */
+export async function finishAquarium(ids: FishId[], fedWell: boolean) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_aquarium?.last === d) return null;
+  const a = p.mochito_aquarium;
+  const seen = { ...a?.seen };
+  const fresh = ids.filter((id) => !seen[id]);
+  for (const id of ids) seen[id] = (seen[id] ?? 0) + 1;
+  await updateProfile({
+    mochito_aquarium: { last: d, visits: (a?.visits ?? 0) + 1, seen, fed: (a?.fed ?? 0) + (fedWell ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "aquarium", fish: ids.map((id) => FISH.find((f) => f.id === id)!.name), fed: fedWell })),
+  });
+  const coins = AQUA_COINS + fresh.length + (fedWell ? 2 : 0);
+  await writeAwards([{ id: `mochito-acuario:${d}`, kind: "mochito", label: "Visita al acuario", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("aquarium");
+  return { ...r, coins, fresh: fresh.length };
+}
+
+// ── Día de nieve ────────────────────────────────────────────────────
+
+/** Terminó el día de nieve (uno al día): monedas por el muñeco y por la puntería en la guerrita. */
+export async function finishSnow(hits: number, hat: string) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_snow?.last === d) return null;
+  const s = p.mochito_snow;
+  await updateProfile({
+    mochito_snow: { last: d, days: (s?.days ?? 0) + 1, best: Math.max(s?.best ?? 0, hits) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "snow", hits, hat })),
+  });
+  const coins = snowCoins(hits);
+  await writeAwards([{ id: `mochito-nieve:${d}`, kind: "mochito", label: "Día de nieve", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("snow");
   return { ...r, coins };
 }
