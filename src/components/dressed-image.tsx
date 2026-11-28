@@ -69,9 +69,9 @@ export function DressedImage({
 
   /** La ropa que se ajusta: recortada con la silueta del dibujo y con sus líneas y sombras encima, para que se vea puesta. */
   const fitLayer = () => {
-    const items = arts.filter((x) => x.art.fit);
+    const items = arts.filter((x) => x.art.fit || x.art.fitPart);
     if (!ctx || items.length === 0) return null;
-    const body = items.map((x) => <g key={x.id} {...place(x.id, x.tweak, ctx)}>{x.art.render(ctx)}</g>);
+    const body = items.map((x) => <g key={x.id} {...place(x.id, x.tweak, ctx)}>{(x.art.fitPart ?? x.art.render)(ctx)}</g>);
     return (
       <svg
         viewBox={`0 0 ${ctx.W} ${ctx.H}`}
