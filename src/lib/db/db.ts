@@ -98,6 +98,10 @@ export interface Profile extends SyncRow {
   mochito_robot?: import("../mochito-extra-16").RobotShop; // taller de robots: estante de robots
   mochito_fishing?: import("../mochito-extra-16").Fishing; // día de pesca: récord por pez
   mochito_planet?: import("../mochito-extra-16").Planetarium; // planetario: planetas visitados
+  mochito_hike?: import("../mochito-extra-17").Hike; // caminata: cumbres alcanzadas
+  mochito_laundry?: import("../mochito-extra-17").Laundry; // lavandería: cargas perfectas
+  mochito_parade?: import("../mochito-extra-17").Parade; // desfile: carrozas guardadas
+  mochito_bees?: import("../mochito-extra-17").Bees; // apicultor: frascos por miel
   mochito_birdhouse?: import("../mochito-extra-15").Birdhouse; // casita para pájaros: aves que llegaron
   mochito_grand?: import("../mochito-extra-14").Grand; // visita a los abuelos: último día y recetas horneadas
   mochito_pottery?: import("../mochito-extra-14").Pottery; // cerámica: último día y estante de piezas

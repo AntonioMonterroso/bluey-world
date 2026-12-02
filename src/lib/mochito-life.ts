@@ -97,7 +97,7 @@ export type LogEvent =
   | { kind: "boat"; animals: string[]; bumps: number } | { kind: "rain"; splashes: number; drink: string } | { kind: "butterfly"; names: string[] } | { kind: "costume"; costume: string | null; right: number }
   | { kind: "grand"; recipe: string } | { kind: "pottery"; piece: string; stars: number } | { kind: "pizza"; right: number; golden: number } | { kind: "yoga"; poses: number; calm: boolean }
   | { kind: "icecream"; right: number; cold: number } | { kind: "bike"; right: number } | { kind: "dance"; name: string; perfect: boolean } | { kind: "birdhouse"; birds: string[] }
-  | { kind: "magic"; stars: number } | { kind: "robot"; tasks: number } | { kind: "fishing"; fish: string[] } | { kind: "planet"; planets: string[] };
+  | { kind: "magic"; stars: number } | { kind: "robot"; tasks: number } | { kind: "fishing"; fish: string[] } | { kind: "planet"; planets: string[] } | { kind: "hike"; peak: string; missing: number } | { kind: "laundry"; stars: number } | { kind: "parade"; shape: string; hits: number } | { kind: "bees"; honey: string; jars: number };
 
 const listOf = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}`);
 
@@ -170,6 +170,10 @@ export function logLine(ev: LogEvent): string {
     case "robot": return `Armamos un robot en el taller y cumplió ${ev.tasks} de 3 tareas.`;
     case "fishing": return ev.fish.length ? `Fuimos de pesca y sacamos ${listOf(ev.fish.map((x) => x.toLowerCase()))}.` : "Fuimos de pesca. No picó nada, pero el lago estaba precioso.";
     case "planet": return `En el planetario visitamos ${listOf(ev.planets)}.`;
+    case "hike": return ev.missing ? `Subimos hasta ${ev.peak.toLowerCase()}. Algo se nos olvidó en la mochila, pero llegamos.` : `Subimos hasta ${ev.peak.toLowerCase()} con la mochila completa. ¡Qué vista!`;
+    case "laundry": return ev.stars === 3 ? "Lavamos la ropa: separada, tendida y con todos los calcetines en pareja." : "Lavamos la ropa y la tendimos al sol. Huele a limpio.";
+    case "parade": return `Salimos en el desfile de carnaval con una carroza de ${ev.shape.toLowerCase()} y saludamos en ${ev.hits} de 8 tiempos.`;
+    case "bees": return ev.jars ? `Visitamos al apicultor y llenamos ${ev.jars} ${ev.jars === 1 ? "frasco" : "frascos"} de ${ev.honey.toLowerCase()}.` : `Visitamos al apicultor. Los frascos se derramaron, pero probamos ${ev.honey.toLowerCase()}.`;
     case "birdhouse": return ev.birds.length ? `Armamos una casita para pájaros y llegaron ${listOf(ev.birds.map((x) => x.toLowerCase()))}.` : "Armamos una casita para pájaros. Pronto llegarán vecinos con plumas.";
     case "grand": return `Visitamos a los abuelos: regamos el jardín, armamos una foto vieja y horneamos ${ev.recipe.toLowerCase()} con la abuela.`;
     case "pottery": return `En el taller de cerámica hice ${ev.piece.toLowerCase()} con mis patas llenas de barro${ev.stars === 3 ? ". ¡Quedó perfecta!" : "."}`;

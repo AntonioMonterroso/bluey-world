@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Code, Shuffle, Music4, ChartPie, CaseSensitive, Snowflake, Earth, Eye, FlipHorizontal2, Scale, Sailboat, SearchX, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, Hand, Code, Shuffle, Music4, ChartPie, CaseSensitive, Snowflake, Earth, Eye, FlipHorizontal2, Scale, Sailboat, SearchX, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CakeGame } from "@/components/cake-game";
 import { GuessGame, MemoryGame, Result, StepsGame, type Play } from "@/components/mini-games";
@@ -24,6 +24,7 @@ import { ArrowsGame, ClockGame, DotsGame, ShapeGame } from "@/components/mochito
 import { BalanceGame, MirrorGame, OddGame, RiverGame } from "@/components/mochito-games-21";
 import { CountGame, IceGame, LettersGame, MapGame } from "@/components/mochito-games-22";
 import { ChangeGame as WhatChangedGame, FractionGame, ProgramGame, RhymeGame } from "@/components/mochito-games-23";
+import { CalendarGame, OppositesGame, PayGame, SyllableGame } from "@/components/mochito-games-24";
 import { BoxesGame, ShipsGame, SudokuGame, WormGame } from "@/components/mochito-games-13";
 import { BonesGame, CheckersGame, DominoGame, MolesGame } from "@/components/mochito-games-12";
 import { ConnectFourGame, LaddersGame, RpsGame, SumsGame } from "@/components/mochito-games-11";
@@ -121,6 +122,10 @@ const LIST: { id: MiniGame; text: string; icon: typeof Brain }[] = [
   { id: "quecambio", text: "Mira bien: algo va a cambiar. ¿Qué fue?", icon: Shuffle },
   { id: "rimas", text: "Escoge la palabra que rima.", icon: Music4 },
   { id: "fracciones", text: "¿Qué parte de la pizza quedó?", icon: ChartPie },
+  { id: "paga", text: "Paga justo con lo que traes en el monedero.", icon: Coins },
+  { id: "opuestos", text: "Une cada palabra con su contrario.", icon: ArrowLeftRight },
+  { id: "calendario", text: "Días de la semana y meses del año.", icon: CalendarDays },
+  { id: "silabas", text: "Aplaude las sílabas de cada palabra.", icon: Hand },
   { id: "pasos", text: "Pon en orden los pasos de tus recetas.", icon: ListOrdered },
   { id: "memoria", text: "Encuentra las parejas de ingredientes.", icon: Brain },
   { id: "adivina", text: "Pistas de ingredientes y a adivinar.", icon: Search },
@@ -245,6 +250,10 @@ function Inner() {
   if (game === "quecambio") return <WhatChangedGame key={k} play={play} onExit={exit} />;
   if (game === "rimas") return <RhymeGame key={k} play={play} onExit={exit} />;
   if (game === "fracciones") return <FractionGame key={k} play={play} onExit={exit} />;
+  if (game === "paga") return <PayGame key={k} play={play} onExit={exit} />;
+  if (game === "opuestos") return <OppositesGame key={k} play={play} onExit={exit} />;
+  if (game === "calendario") return <CalendarGame key={k} play={play} onExit={exit} />;
+  if (game === "silabas") return <SyllableGame key={k} play={play} onExit={exit} />;
   if (game === "cuenta") return <CountGame key={k} play={play} onExit={exit} />;
 
   return (
