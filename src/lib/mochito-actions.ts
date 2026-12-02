@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { POTTERY, POTTERY_COINS, RECIPES_GRAND, SHELF_MAX, grandCoins, pizzaCoins, yogaCoins, type GrandRecipe, type PotPiece } from "@/lib/mochito-extra-14";
 import { BOAT_COINS, BUTTERFLIES, COSTUMES, LAKE_ANIMALS, RAIN_DRINKS, butterflyCoins, costumeCoins, rainCoins, type ButterflyId, type CostumeId, type LakeAnimal } from "@/lib/mochito-extra-13";
 import { AGILITY_COINS, CIRCUS_COINS, EXPERIMENTS, MURAL_COINS, MURAL_PANELS, SCIENCE_COINS, TEMPLATES, ribbonOf, type ExperimentId, type MuralPanel } from "@/lib/mochito-extra-12";
 import { FORT_COINS, MUSIC_COINS, SHOP_COINS, SONGS, STORE, TRAIN_COINS, stationOf, type SongId, type StationId, type StoreItem } from "@/lib/mochito-extra-11";
@@ -58,6 +59,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     circusPerfect: p.mochito_circus?.perfect ?? 0, experiments: Object.values(p.mochito_science?.done ?? {}).filter((n) => (n ?? 0) > 0).length, agilityClean: p.mochito_agility?.clean ?? 0,
     boatKinds: Object.values(p.mochito_boat?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, rainPerfect: p.mochito_rain?.perfect ?? 0,
     butterflyKinds: Object.values(p.mochito_butterfly?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, costumeKinds: Object.values(p.mochito_costume?.worn ?? {}).filter((n) => (n ?? 0) > 0).length,
+    grandRecipes: Object.values(p.mochito_grand?.baked ?? {}).filter((n) => (n ?? 0) > 0).length, potteryKinds: Object.values(p.mochito_pottery?.kinds ?? {}).filter((n) => (n ?? 0) > 0).length,
+    pizzaPerfect: p.mochito_pizza?.perfect ?? 0, yogaCalm: p.mochito_yoga?.calm ?? 0,
     teethBest: p.mochito_teeth?.best ?? 0, treeParts: (p.mochito_tree?.built ?? []).length, bigPrizes: p.mochito_fair?.big ?? 0, fbdayFriends: Object.keys(p.mochito_fbdays ?? {}).length,
     buddyHearts: p.mochito_buddy?.hearts ?? 0, stars: new Set(p.mochito_camp?.stars ?? []).size, perfectStand: (p.mochito_stand?.perfect ?? 0) > 0,
   };
@@ -1286,5 +1289,75 @@ export async function finishCostume(costume: CostumeId | null, right: number) {
   const coins = costumeCoins(!!costume, right);
   await writeAwards([{ id: `mochito-disfraces:${d}`, kind: "mochito", label: "Fiesta de disfraces", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("costume");
+  return { ...r, coins };
+}
+
+// ── Abuelos, cerámica, pizzería y yoga ──────────────────────────────
+
+/** Terminó la visita a los abuelos (una al día). */
+export async function finishGrand(recipe: GrandRecipe, perfectWater: boolean, perfectRecipe: boolean) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_grand?.last === d) return null;
+  const g = p.mochito_grand;
+  await updateProfile({
+    mochito_grand: { last: d, visits: (g?.visits ?? 0) + 1, baked: { ...g?.baked, [recipe]: (g?.baked?.[recipe] ?? 0) + 1 } },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "grand", recipe: RECIPES_GRAND.find((x) => x.id === recipe)!.name })),
+  });
+  const coins = grandCoins(perfectWater, perfectRecipe);
+  await writeAwards([{ id: `mochito-abuelos:${d}`, kind: "mochito", label: "Visita a los abuelos", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("grand");
+  return { ...r, coins };
+}
+
+/** Salió la pieza del horno (una al día): va al estante. */
+export async function finishPottery(piece: PotPiece) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_pottery?.last === d) return null;
+  const t = p.mochito_pottery;
+  await updateProfile({
+    mochito_pottery: { last: d, made: (t?.made ?? 0) + 1, shelf: [...(t?.shelf ?? []), piece].slice(-SHELF_MAX), kinds: { ...t?.kinds, [piece.kind]: (t?.kinds?.[piece.kind] ?? 0) + 1 } },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "pottery", piece: `un${piece.kind === "taza" || piece.kind === "maceta" ? "a" : ""} ${POTTERY.find((x) => x.id === piece.kind)!.name}`, stars: piece.stars })),
+  });
+  const coins = POTTERY_COINS + piece.stars;
+  await writeAwards([{ id: `mochito-ceramica:${d}`, kind: "mochito", label: "Taller de cerámica", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("pottery");
+  return { ...r, coins };
+}
+
+/** Terminó el turno en la pizzería (uno al día). */
+export async function finishPizza(right: number, golden: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_pizza?.last === d) return null;
+  const z = p.mochito_pizza;
+  await updateProfile({
+    mochito_pizza: { last: d, shifts: (z?.shifts ?? 0) + 1, served: (z?.served ?? 0) + right, perfect: (z?.perfect ?? 0) + (right === 3 && golden === 3 ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "pizza", right, golden })),
+  });
+  const coins = pizzaCoins(right, golden);
+  await writeAwards([{ id: `mochito-pizza:${d}`, kind: "mochito", label: "Pizzería", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("pizza");
+  return { ...r, coins };
+}
+
+/** Terminó la clase de yoga (una al día). */
+export async function finishYoga(poses: number, breaths: number, calm: boolean) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_yoga?.last === d) return null;
+  const y = p.mochito_yoga;
+  await updateProfile({
+    mochito_yoga: { last: d, classes: (y?.classes ?? 0) + 1, calm: (y?.calm ?? 0) + (calm ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "yoga", poses, calm })),
+  });
+  const coins = yogaCoins(poses, breaths);
+  await writeAwards([{ id: `mochito-yoga:${d}`, kind: "mochito", label: "Clase de yoga", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("yoga");
   return { ...r, coins };
 }

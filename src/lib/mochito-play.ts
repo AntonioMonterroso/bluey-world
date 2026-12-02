@@ -63,6 +63,10 @@ export interface MochitoStats {
   rains?: number;
   butterflies?: number;
   costumes?: number;
+  grands?: number;
+  potteries?: number;
+  pizzas?: number;
+  yogas?: number;
   days: string[]; // días en que lo cuidaste
   walk_day?: string; // último día que salió de paseo
   xp_day?: string;
@@ -71,11 +75,11 @@ export interface MochitoStats {
   count?: Partial<Record<CareKind, number>>; // lo que hicieron hoy (para las misiones)
 }
 
-export type CareKind = "pet" | "treat" | "game" | "walk" | "trick" | "bath" | "photo" | "vet" | "story" | "show" | "groom" | "trip" | "party" | "garden" | "street" | "school" | "bake" | "buddy" | "letter" | "camp" | "stand" | "teeth" | "tree" | "fair" | "fbday" | "daycare" | "theater" | "clean" | "repair" | "kite" | "beach" | "sleepover" | "chores" | "market" | "dig" | "picnic" | "race" | "farm" | "night" | "pool" | "carwash" | "zoo" | "cinema" | "fire" | "balloon" | "library" | "museum" | "aquarium" | "snow" | "shop" | "train" | "music" | "fort" | "circus" | "science" | "mural" | "agility" | "boat" | "rain" | "butterfly" | "costume";
+export type CareKind = "pet" | "treat" | "game" | "walk" | "trick" | "bath" | "photo" | "vet" | "story" | "show" | "groom" | "trip" | "party" | "garden" | "street" | "school" | "bake" | "buddy" | "letter" | "camp" | "stand" | "teeth" | "tree" | "fair" | "fbday" | "daycare" | "theater" | "clean" | "repair" | "kite" | "beach" | "sleepover" | "chores" | "market" | "dig" | "picnic" | "race" | "farm" | "night" | "pool" | "carwash" | "zoo" | "cinema" | "fire" | "balloon" | "library" | "museum" | "aquarium" | "snow" | "shop" | "train" | "music" | "fort" | "circus" | "science" | "mural" | "agility" | "boat" | "rain" | "butterfly" | "costume" | "grand" | "pottery" | "pizza" | "yoga";
 
 export const EMPTY_STATS: MochitoStats = { xp: 0, pets: 0, treats: 0, games: 0, walks: 0, days: [] };
 
-export const CARE_XP: Record<CareKind, number> = { pet: 2, treat: 4, game: 6, walk: 8, trick: 10, bath: 6, photo: 2, vet: 6, story: 4, show: 10, groom: 6, trip: 12, party: 15, garden: 3, street: 8, school: 8, bake: 5, buddy: 3, letter: 4, camp: 12, stand: 8, teeth: 4, tree: 6, fair: 12, fbday: 8, daycare: 10, theater: 6, clean: 8, repair: 8, kite: 8, beach: 10, sleepover: 12, chores: 4, market: 8, dig: 8, picnic: 10, race: 12, farm: 10, night: 8, pool: 10, carwash: 8, zoo: 10, cinema: 8, fire: 12, balloon: 10, library: 8, museum: 10, aquarium: 10, snow: 10, shop: 8, train: 10, music: 8, fort: 8, circus: 8, science: 8, mural: 6, agility: 10, boat: 10, rain: 8, butterfly: 6, costume: 10 };
+export const CARE_XP: Record<CareKind, number> = { pet: 2, treat: 4, game: 6, walk: 8, trick: 10, bath: 6, photo: 2, vet: 6, story: 4, show: 10, groom: 6, trip: 12, party: 15, garden: 3, street: 8, school: 8, bake: 5, buddy: 3, letter: 4, camp: 12, stand: 8, teeth: 4, tree: 6, fair: 12, fbday: 8, daycare: 10, theater: 6, clean: 8, repair: 8, kite: 8, beach: 10, sleepover: 12, chores: 4, market: 8, dig: 8, picnic: 10, race: 12, farm: 10, night: 8, pool: 10, carwash: 8, zoo: 10, cinema: 8, fire: 12, balloon: 10, library: 8, museum: 10, aquarium: 10, snow: 10, shop: 8, train: 10, music: 8, fort: 8, circus: 8, science: 8, mural: 6, agility: 10, boat: 10, rain: 8, butterfly: 6, costume: 10, grand: 12, pottery: 8, pizza: 10, yoga: 6 };
 /** Tope de experiencia por día con cariños, galletas y juegos (el paseo y los trucos no cuentan). */
 export const DAILY_XP = 40;
 export const PET_XP_EVERY_MS = 5 * 60_000;
@@ -146,6 +150,10 @@ export function applyCare(stats: MochitoStats | undefined, kind: CareKind, now: 
   if (kind === "rain") s.rains = (s.rains ?? 0) + 1;
   if (kind === "butterfly") s.butterflies = (s.butterflies ?? 0) + 1;
   if (kind === "costume") s.costumes = (s.costumes ?? 0) + 1;
+  if (kind === "grand") s.grands = (s.grands ?? 0) + 1;
+  if (kind === "pottery") s.potteries = (s.potteries ?? 0) + 1;
+  if (kind === "pizza") s.pizzas = (s.pizzas ?? 0) + 1;
+  if (kind === "yoga") s.yogas = (s.yogas ?? 0) + 1;
 
   let gain = CARE_XP[kind];
   if (kind === "pet" && lastPet && now - lastPet < PET_XP_EVERY_MS) gain = 0;
@@ -193,7 +201,7 @@ export const trickReady = (t: Trick, level: number) => level >= t.level;
 
 // ── Medallas ────────────────────────────────────────────────────────
 
-export interface MedalInput { boatKinds?: number; rainPerfect?: number; butterflyKinds?: number; costumeKinds?: number; circusPerfect?: number; experiments?: number; agilityClean?: number; shopKinds?: number; stationKinds?: number; songs?: number; booksRead?: number; dinoKinds?: number; fishKinds?: number; snowBest?: number; stats: MochitoStats; tricks: string[]; level: number; things: number; friends?: number; stickers?: number; weathers?: number; storiesRead?: number; blue?: number; harvests?: number; seedKinds?: number; places?: number; cozy?: number; treasures?: number; diplomas?: number; bakedKinds?: number; buddyHearts?: number; stars?: number; perfectStand?: boolean; teethBest?: number; treeParts?: number; bigPrizes?: number; fbdayFriends?: number; recycled?: number; toyKinds?: number; perfectDaycare?: boolean; kiteBest?: number; shellKinds?: number; sleepFriends?: number; choreStars?: number; exactChange?: number; dinoParts?: number; perfectPicnic?: boolean; raceWins?: number; farmEggs?: number; skyKinds?: number; allRings?: boolean; zooKinds?: number; perfectMovies?: number; catsSaved?: number; placesUp?: number }
+export interface MedalInput { grandRecipes?: number; potteryKinds?: number; pizzaPerfect?: number; yogaCalm?: number; boatKinds?: number; rainPerfect?: number; butterflyKinds?: number; costumeKinds?: number; circusPerfect?: number; experiments?: number; agilityClean?: number; shopKinds?: number; stationKinds?: number; songs?: number; booksRead?: number; dinoKinds?: number; fishKinds?: number; snowBest?: number; stats: MochitoStats; tricks: string[]; level: number; things: number; friends?: number; stickers?: number; weathers?: number; storiesRead?: number; blue?: number; harvests?: number; seedKinds?: number; places?: number; cozy?: number; treasures?: number; diplomas?: number; bakedKinds?: number; buddyHearts?: number; stars?: number; perfectStand?: boolean; teethBest?: number; treeParts?: number; bigPrizes?: number; fbdayFriends?: number; recycled?: number; toyKinds?: number; perfectDaycare?: boolean; kiteBest?: number; shellKinds?: number; sleepFriends?: number; choreStars?: number; exactChange?: number; dinoParts?: number; perfectPicnic?: boolean; raceWins?: number; farmEggs?: number; skyKinds?: number; allRings?: boolean; zooKinds?: number; perfectMovies?: number; catsSaved?: number; placesUp?: number }
 export interface Medal { id: string; name: string; desc: string; coins: number; check: (m: MedalInput) => boolean }
 
 export const MEDALS: Medal[] = [
@@ -325,6 +333,14 @@ export const MEDALS: Medal[] = [
   { id: "mariposa-1", name: "Primera mariposa", desc: "Atrae una mariposa a tu jardín.", coins: 5, check: (m) => (m.stats.butterflies ?? 0) >= 1 },
   { id: "mariposa-todas", name: "Jardín de mariposas", desc: "Atrae a las 8 mariposas.", coins: 25, check: (m) => (m.butterflyKinds ?? 0) >= 8 },
   { id: "disfraz-1", name: "¡Sorpresa!", desc: "Ve a una fiesta de disfraces.", coins: 5, check: (m) => (m.stats.costumes ?? 0) >= 1 },
+  { id: "abuelos-1", name: "Nietos consentidos", desc: "Visita a los abuelos.", coins: 5, check: (m) => (m.stats.grands ?? 0) >= 1 },
+  { id: "abuelos-recetas", name: "Recetario de la abuela", desc: "Hornea las 4 recetas de la abuela.", coins: 25, check: (m) => (m.grandRecipes ?? 0) >= 4 },
+  { id: "ceramica-1", name: "Manos de barro", desc: "Haz una pieza en el taller de cerámica.", coins: 5, check: (m) => (m.stats.potteries ?? 0) >= 1 },
+  { id: "ceramica-todas", name: "Alfarero completo", desc: "Haz una taza, un plato, una maceta y un jarrón.", coins: 20, check: (m) => (m.potteryKinds ?? 0) >= 4 },
+  { id: "pizza-1", name: "Pizzero", desc: "Atiende un turno en la pizzería.", coins: 5, check: (m) => (m.stats.pizzas ?? 0) >= 1 },
+  { id: "pizza-perfecta", name: "Turno perfecto", desc: "Sirve las 3 pizzas como las pidieron y doraditas.", coins: 15, check: (m) => (m.pizzaPerfect ?? 0) >= 1 },
+  { id: "yoga-1", name: "Respira hondo", desc: "Toma una clase de yoga.", coins: 5, check: (m) => (m.stats.yogas ?? 0) >= 1 },
+  { id: "yoga-calma", name: "Calma total", desc: "Haz una clase de yoga sin un solo error.", coins: 15, check: (m) => (m.yogaCalm ?? 0) >= 1 },
   { id: "disfraz-todos", name: "Baúl completo", desc: "Ponte los 6 disfraces completos.", coins: 25, check: (m) => (m.costumeKinds ?? 0) >= 6 },
   { id: "globo-lugares", name: "Mapa desde arriba", desc: "Fotografía los 8 lugares del pueblo desde el globo.", coins: 25, check: (m) => (m.placesUp ?? 0) >= 8 },
   { id: "amigos-todos", name: "Amigo de todos", desc: "Hazte amigo de todos los perritos del parque.", coins: 30, check: (m) => (m.friends ?? 0) >= FRIENDS.length },
