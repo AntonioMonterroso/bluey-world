@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { FISHES as CATCH_FISH, MAGIC_COINS, PLANETS, ROBOT_COINS, SHELF_ROBOTS, fishCoins, planetCoins, type FishId as CatchId, type PlanetId, type Robot } from "@/lib/mochito-extra-16";
 import { BIRDS, DANCES, BIKE_STOPS, ICE_ORDERS, birdCoins, bikeCoins, danceCoins, iceCoins, type BirdId, type DanceId, type HouseColor } from "@/lib/mochito-extra-15";
 import { POTTERY, POTTERY_COINS, RECIPES_GRAND, SHELF_MAX, grandCoins, pizzaCoins, yogaCoins, type GrandRecipe, type PotPiece } from "@/lib/mochito-extra-14";
 import { BOAT_COINS, BUTTERFLIES, COSTUMES, LAKE_ANIMALS, RAIN_DRINKS, butterflyCoins, costumeCoins, rainCoins, type ButterflyId, type CostumeId, type LakeAnimal } from "@/lib/mochito-extra-13";
@@ -64,6 +65,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     pizzaPerfect: p.mochito_pizza?.perfect ?? 0, yogaCalm: p.mochito_yoga?.calm ?? 0,
     icePerfect: p.mochito_icecream?.perfect ?? 0, bikeSafe: p.mochito_bike?.safe ?? 0, dancesLearned: Object.values(p.mochito_dance?.learned ?? {}).filter((n) => (n ?? 0) > 0).length,
     birdKinds: Object.values(p.mochito_birdhouse?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
+    magicPerfect: p.mochito_magic?.perfect ?? 0, robotPerfect: p.mochito_robot?.perfect ?? 0,
+    caughtKinds: Object.values(p.mochito_fishing?.best ?? {}).filter((n) => (n ?? 0) > 0).length, planetKinds: Object.values(p.mochito_planet?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
     teethBest: p.mochito_teeth?.best ?? 0, treeParts: (p.mochito_tree?.built ?? []).length, bigPrizes: p.mochito_fair?.big ?? 0, fbdayFriends: Object.keys(p.mochito_fbdays ?? {}).length,
     buddyHearts: p.mochito_buddy?.hearts ?? 0, stars: new Set(p.mochito_camp?.stars ?? []).size, perfectStand: (p.mochito_stand?.perfect ?? 0) > 0,
   };
@@ -1436,4 +1439,68 @@ export async function finishBirdhouse(birds: BirdId[], color: HouseColor, perfec
   await writeAwards([{ id: `mochito-pajaros:${d}`, kind: "mochito", label: "Casita para pájaros", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("birdhouse");
   return { ...r, coins, fresh };
+}
+
+// ── Magia, robots, pesca y planetario ───────────────────────────────
+
+/** Terminó el show de magia (uno al día): una moneda por estrella. */
+export async function finishMagic(stars: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_magic?.last === d) return null;
+  const m = p.mochito_magic;
+  await updateProfile({ mochito_magic: { last: d, shows: (m?.shows ?? 0) + 1, perfect: (m?.perfect ?? 0) + (stars === 3 ? 1 : 0) }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "magic", stars })) });
+  const coins = MAGIC_COINS + stars;
+  await writeAwards([{ id: `mochito-magia:${d}`, kind: "mochito", label: "Clase de magia", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("magic");
+  return { ...r, coins };
+}
+
+/** Probaron el robot (uno al día): va al estante. */
+export async function finishRobot(robot: Robot, tasks: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_robot?.last === d) return null;
+  const t = p.mochito_robot;
+  await updateProfile({ mochito_robot: { last: d, built: (t?.built ?? 0) + 1, perfect: (t?.perfect ?? 0) + (tasks === 3 ? 1 : 0), shelf: [...(t?.shelf ?? []), robot].slice(-SHELF_ROBOTS) }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "robot", tasks })) });
+  const coins = ROBOT_COINS + tasks;
+  await writeAwards([{ id: `mochito-robot:${d}`, kind: "mochito", label: "Taller de robots", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("robot");
+  return { ...r, coins };
+}
+
+/** Terminó el día de pesca: guarda el récord de cada pez. */
+export async function finishFishing(caught: { id: CatchId; size: number }[]) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_fishing?.last === d) return null;
+  const f = p.mochito_fishing;
+  const best = { ...f?.best };
+  let fresh = 0;
+  for (const c of caught) { if (!(best[c.id] ?? 0)) fresh++; best[c.id] = Math.max(best[c.id] ?? 0, c.size); }
+  await updateProfile({ mochito_fishing: { last: d, trips: (f?.trips ?? 0) + 1, best }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "fishing", fish: caught.map((c) => CATCH_FISH.find((x) => x.id === c.id)!.name) })) });
+  const coins = fishCoins(caught.length, fresh);
+  await writeAwards([{ id: `mochito-pesca:${d}`, kind: "mochito", label: "Día de pesca", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("fishing");
+  return { ...r, coins, fresh };
+}
+
+/** Terminó la visita al planetario. */
+export async function finishPlanet(visited: PlanetId[], right: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_planet?.last === d) return null;
+  const pl = p.mochito_planet;
+  const seen = { ...pl?.seen };
+  const fresh = visited.filter((v) => !(seen[v] ?? 0)).length;
+  for (const v of visited) seen[v] = (seen[v] ?? 0) + 1;
+  await updateProfile({ mochito_planet: { last: d, visits: (pl?.visits ?? 0) + 1, seen }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "planet", planets: visited.map((v) => PLANETS.find((x) => x.id === v)!.name) })) });
+  const coins = planetCoins(right, fresh);
+  await writeAwards([{ id: `mochito-planetario:${d}`, kind: "mochito", label: "Planetario", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("planet");
+  return { ...r, coins };
 }

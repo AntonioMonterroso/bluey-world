@@ -94,6 +94,10 @@ export interface Profile extends SyncRow {
   mochito_icecream?: import("../mochito-extra-15").IceShop; // heladería: último día y turnos perfectos
   mochito_bike?: import("../mochito-extra-15").Bike; // paseo en bicicleta: último día y paseos sin error
   mochito_dance?: import("../mochito-extra-15").Dance; // clase de baile: bailes aprendidos
+  mochito_magic?: import("../mochito-extra-16").Magic; // clase de magia: último día y shows perfectos
+  mochito_robot?: import("../mochito-extra-16").RobotShop; // taller de robots: estante de robots
+  mochito_fishing?: import("../mochito-extra-16").Fishing; // día de pesca: récord por pez
+  mochito_planet?: import("../mochito-extra-16").Planetarium; // planetario: planetas visitados
   mochito_birdhouse?: import("../mochito-extra-15").Birdhouse; // casita para pájaros: aves que llegaron
   mochito_grand?: import("../mochito-extra-14").Grand; // visita a los abuelos: último día y recetas horneadas
   mochito_pottery?: import("../mochito-extra-14").Pottery; // cerámica: último día y estante de piezas
