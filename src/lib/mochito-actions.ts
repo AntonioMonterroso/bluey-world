@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { BIRDS, DANCES, BIKE_STOPS, ICE_ORDERS, birdCoins, bikeCoins, danceCoins, iceCoins, type BirdId, type DanceId, type HouseColor } from "@/lib/mochito-extra-15";
 import { POTTERY, POTTERY_COINS, RECIPES_GRAND, SHELF_MAX, grandCoins, pizzaCoins, yogaCoins, type GrandRecipe, type PotPiece } from "@/lib/mochito-extra-14";
 import { BOAT_COINS, BUTTERFLIES, COSTUMES, LAKE_ANIMALS, RAIN_DRINKS, butterflyCoins, costumeCoins, rainCoins, type ButterflyId, type CostumeId, type LakeAnimal } from "@/lib/mochito-extra-13";
 import { AGILITY_COINS, CIRCUS_COINS, EXPERIMENTS, MURAL_COINS, MURAL_PANELS, SCIENCE_COINS, TEMPLATES, ribbonOf, type ExperimentId, type MuralPanel } from "@/lib/mochito-extra-12";
@@ -61,6 +62,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     butterflyKinds: Object.values(p.mochito_butterfly?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, costumeKinds: Object.values(p.mochito_costume?.worn ?? {}).filter((n) => (n ?? 0) > 0).length,
     grandRecipes: Object.values(p.mochito_grand?.baked ?? {}).filter((n) => (n ?? 0) > 0).length, potteryKinds: Object.values(p.mochito_pottery?.kinds ?? {}).filter((n) => (n ?? 0) > 0).length,
     pizzaPerfect: p.mochito_pizza?.perfect ?? 0, yogaCalm: p.mochito_yoga?.calm ?? 0,
+    icePerfect: p.mochito_icecream?.perfect ?? 0, bikeSafe: p.mochito_bike?.safe ?? 0, dancesLearned: Object.values(p.mochito_dance?.learned ?? {}).filter((n) => (n ?? 0) > 0).length,
+    birdKinds: Object.values(p.mochito_birdhouse?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
     teethBest: p.mochito_teeth?.best ?? 0, treeParts: (p.mochito_tree?.built ?? []).length, bigPrizes: p.mochito_fair?.big ?? 0, fbdayFriends: Object.keys(p.mochito_fbdays ?? {}).length,
     buddyHearts: p.mochito_buddy?.hearts ?? 0, stars: new Set(p.mochito_camp?.stars ?? []).size, perfectStand: (p.mochito_stand?.perfect ?? 0) > 0,
   };
@@ -1360,4 +1363,77 @@ export async function finishYoga(poses: number, breaths: number, calm: boolean) 
   await writeAwards([{ id: `mochito-yoga:${d}`, kind: "mochito", label: "Clase de yoga", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("yoga");
   return { ...r, coins };
+}
+
+// ── Heladería, bicicleta, baile y casita para pájaros ───────────────
+
+/** Terminó el turno en la heladería (uno al día). */
+export async function finishIceCream(right: number, cold: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_icecream?.last === d) return null;
+  const h = p.mochito_icecream;
+  await updateProfile({
+    mochito_icecream: { last: d, shifts: (h?.shifts ?? 0) + 1, perfect: (h?.perfect ?? 0) + (right === ICE_ORDERS && cold === ICE_ORDERS ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "icecream", right, cold })),
+  });
+  const coins = iceCoins(right, cold);
+  await writeAwards([{ id: `mochito-helados:${d}`, kind: "mochito", label: "Heladería", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("icecream");
+  return { ...r, coins };
+}
+
+/** Terminó el paseo en bicicleta (uno al día). */
+export async function finishBike(right: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_bike?.last === d) return null;
+  const b = p.mochito_bike;
+  await updateProfile({
+    mochito_bike: { last: d, rides: (b?.rides ?? 0) + 1, safe: (b?.safe ?? 0) + (right === BIKE_STOPS ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "bike", right })),
+  });
+  const coins = bikeCoins(right);
+  await writeAwards([{ id: `mochito-bici:${d}`, kind: "mochito", label: "Paseo en bicicleta", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("bike");
+  return { ...r, coins };
+}
+
+/** Terminó la clase de baile (una al día): sin errores, el baile queda aprendido. */
+export async function finishDance(dance: DanceId, right: number, perfect: boolean) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_dance?.last === d) return null;
+  const c = p.mochito_dance;
+  await updateProfile({
+    mochito_dance: { last: d, classes: (c?.classes ?? 0) + 1, learned: perfect ? { ...c?.learned, [dance]: (c?.learned?.[dance] ?? 0) + 1 } : { ...c?.learned } },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "dance", name: DANCES.find((x) => x.id === dance)!.name, perfect })),
+  });
+  const coins = danceCoins(right);
+  await writeAwards([{ id: `mochito-baile:${d}`, kind: "mochito", label: "Clase de baile", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("dance");
+  return { ...r, coins };
+}
+
+/** Llegaron los pájaros a la casita (una al día). */
+export async function finishBirdhouse(birds: BirdId[], color: HouseColor, perfect: boolean) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_birdhouse?.last === d) return null;
+  const h = p.mochito_birdhouse;
+  const seen = { ...h?.seen };
+  const fresh = birds.filter((b) => !(seen[b] ?? 0)).length;
+  for (const b of birds) seen[b] = (seen[b] ?? 0) + 1;
+  await updateProfile({
+    mochito_birdhouse: { last: d, built: (h?.built ?? 0) + 1, seen, color },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "birdhouse", birds: birds.map((b) => BIRDS.find((x) => x.id === b)!.name) })),
+  });
+  const coins = birdCoins(fresh, perfect);
+  await writeAwards([{ id: `mochito-pajaros:${d}`, kind: "mochito", label: "Casita para pájaros", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("birdhouse");
+  return { ...r, coins, fresh };
 }

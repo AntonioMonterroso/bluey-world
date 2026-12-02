@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FlipHorizontal2, Scale, Sailboat, SearchX, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
+import { CaseSensitive, Snowflake, Earth, Eye, FlipHorizontal2, Scale, Sailboat, SearchX, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CakeGame } from "@/components/cake-game";
 import { GuessGame, MemoryGame, Result, StepsGame, type Play } from "@/components/mini-games";
@@ -22,6 +22,7 @@ import { BeamGame, KnightGame, MagicGame, Match3Game } from "@/components/mochit
 import { BreakoutGame, FloodGame, PatternGame, SumTenGame } from "@/components/mochito-games-19";
 import { ArrowsGame, ClockGame, DotsGame, ShapeGame } from "@/components/mochito-games-20";
 import { BalanceGame, MirrorGame, OddGame, RiverGame } from "@/components/mochito-games-21";
+import { CountGame, IceGame, LettersGame, MapGame } from "@/components/mochito-games-22";
 import { BoxesGame, ShipsGame, SudokuGame, WormGame } from "@/components/mochito-games-13";
 import { BonesGame, CheckersGame, DominoGame, MolesGame } from "@/components/mochito-games-12";
 import { ConnectFourGame, LaddersGame, RpsGame, SumsGame } from "@/components/mochito-games-11";
@@ -111,6 +112,10 @@ const LIST: { id: MiniGame; text: string; icon: typeof Brain }[] = [
   { id: "balanza", text: "Pon pesas hasta que la balanza quede derecha.", icon: Scale },
   { id: "rio", text: "Cruza a todos sin dejar solos a los que se pelean.", icon: Sailboat },
   { id: "nova", text: "De cuatro cosas, encuentra la que no va.", icon: SearchX },
+  { id: "letras", text: "Ordena las letras revueltas para formar la palabra.", icon: CaseSensitive },
+  { id: "hielo", text: "Resbala por el hielo hasta llegar al hueso.", icon: Snowflake },
+  { id: "mapa", text: "Pinta el mapa sin que dos vecinas se repitan.", icon: Earth },
+  { id: "cuenta", text: "Mira un momento y cuenta cuántas había.", icon: Eye },
   { id: "pasos", text: "Pon en orden los pasos de tus recetas.", icon: ListOrdered },
   { id: "memoria", text: "Encuentra las parejas de ingredientes.", icon: Brain },
   { id: "adivina", text: "Pistas de ingredientes y a adivinar.", icon: Search },
@@ -228,6 +233,10 @@ function Inner() {
   if (game === "balanza") return <BalanceGame key={k} play={play} onExit={exit} />;
   if (game === "rio") return <RiverGame key={k} play={play} onExit={exit} />;
   if (game === "nova") return <OddGame key={k} play={play} onExit={exit} />;
+  if (game === "letras") return <LettersGame key={k} play={play} onExit={exit} />;
+  if (game === "hielo") return <IceGame key={k} play={play} onExit={exit} />;
+  if (game === "mapa") return <MapGame key={k} play={play} onExit={exit} />;
+  if (game === "cuenta") return <CountGame key={k} play={play} onExit={exit} />;
 
   return (
     <div className="flex max-w-5xl flex-col gap-6">

@@ -95,7 +95,8 @@ export type LogEvent =
   | { kind: "shop"; item: string; exact: boolean } | { kind: "train"; stations: string[] } | { kind: "music"; song: string; perfect: boolean } | { kind: "fort"; who: string }
   | { kind: "circus"; stars: number } | { kind: "science"; name: string; ribbon: string } | { kind: "mural"; name: string } | { kind: "agility"; time: number; clean: boolean }
   | { kind: "boat"; animals: string[]; bumps: number } | { kind: "rain"; splashes: number; drink: string } | { kind: "butterfly"; names: string[] } | { kind: "costume"; costume: string | null; right: number }
-  | { kind: "grand"; recipe: string } | { kind: "pottery"; piece: string; stars: number } | { kind: "pizza"; right: number; golden: number } | { kind: "yoga"; poses: number; calm: boolean };
+  | { kind: "grand"; recipe: string } | { kind: "pottery"; piece: string; stars: number } | { kind: "pizza"; right: number; golden: number } | { kind: "yoga"; poses: number; calm: boolean }
+  | { kind: "icecream"; right: number; cold: number } | { kind: "bike"; right: number } | { kind: "dance"; name: string; perfect: boolean } | { kind: "birdhouse"; birds: string[] };
 
 const listOf = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}`);
 
@@ -161,6 +162,10 @@ export function logLine(ev: LogEvent): string {
     case "boat": return ev.animals.length ? `Paseamos en bote por el lago y vimos ${listOf(ev.animals.map((x) => x.toLowerCase()))}.${ev.bumps ? "" : " ¡Sin chocar con ni un tronco!"}` : "Paseamos en bote por el lago. Yo iba adelante con las orejas al viento.";
     case "rain": return `Llovió y salimos con botas a saltar charcos: ${ev.splashes} ${ev.splashes === 1 ? "chapuzón" : "chapuzones"}. Después, ${ev.drink.toLowerCase()} viendo el arcoíris.`;
     case "butterfly": return ev.names.length ? `Sembramos flores y llegaron mariposas: ${listOf(ev.names.map((x) => x.toLowerCase()))}.` : "Sembramos flores de colores en el jardín. Otro día vendrán más mariposas.";
+    case "icecream": return `Atendimos la heladería: ${ev.right} de 3 helados salieron como los pidieron${ev.cold === 3 ? " y ninguno se derritió" : ""}.`;
+    case "bike": return `Paseamos en bicicleta por el pueblo e hicimos bien ${ev.right} de 8 paradas.${ev.right === 8 ? " ¡Ciclistas de verdad!" : ""}`;
+    case "dance": return ev.perfect ? `En la clase de baile aprendimos «${ev.name}» sin equivocarnos.` : `En la clase de baile practicamos «${ev.name}». Mañana me sale mejor.`;
+    case "birdhouse": return ev.birds.length ? `Armamos una casita para pájaros y llegaron ${listOf(ev.birds.map((x) => x.toLowerCase()))}.` : "Armamos una casita para pájaros. Pronto llegarán vecinos con plumas.";
     case "grand": return `Visitamos a los abuelos: regamos el jardín, armamos una foto vieja y horneamos ${ev.recipe.toLowerCase()} con la abuela.`;
     case "pottery": return `En el taller de cerámica hice ${ev.piece.toLowerCase()} con mis patas llenas de barro${ev.stars === 3 ? ". ¡Quedó perfecta!" : "."}`;
     case "pizza": return `Trabajamos en la pizzería: ${ev.right} de 3 pedidos salieron como los pidieron y ${ev.golden} pizzas quedaron doraditas.`;
