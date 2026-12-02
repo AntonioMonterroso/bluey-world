@@ -1,3 +1,4 @@
+import { CumpleCard } from "@/components/cumple";
 import { Greeting } from "@/components/greeting";
 import { HeroCharacter } from "@/components/hero-character";
 import { HomeToday } from "@/components/home-today";
@@ -14,6 +15,7 @@ export default function Home() {
         <HeroCharacter />
       </section>
 
+      <CumpleCard />
       <MochitoHomeCard />
       <HomeToday />
       <LevelCard />

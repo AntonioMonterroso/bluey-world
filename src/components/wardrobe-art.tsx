@@ -802,3 +802,21 @@ ART["wear:x-paraguas"] = {
     );
   },
 };
+
+ART["wear:x-cumple"] = {
+  layer: "front",
+  render: ({ tx, tt, tw, h }) => {
+    const x0 = tx - 0.5 * tw, y0 = tt + 0.02 * h, x1 = tx + 0.45 * tw, y1 = tt + 0.85 * h;
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    const ang = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+    const band = 0.18 * tw;
+    return (
+      <g transform={`translate(${x0} ${y0}) rotate(${ang})`}>
+        <rect x={0} y={-band / 2} width={len} height={band} {...P} stroke={LINE} strokeWidth={0.3} />
+        <rect x={0} y={-band / 2} width={len} height={band * 0.18} fill="#fff" opacity={0.45} />
+        <text x={len / 2} y={band * 0.22} textAnchor="middle" fontSize={band * 0.62} fontWeight="800" fill="#fff">¡CUMPLE!</text>
+        <circle cx={len * 0.92} cy={0} r={band * 0.55} fill={GOLD} stroke={GOLD_D} strokeWidth={0.3} />
+      </g>
+    );
+  },
+};

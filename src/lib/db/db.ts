@@ -83,6 +83,7 @@ export interface Profile extends SyncRow {
   mochito_museum?: import("../mochito-extra-10").Museum; // museo: último día y dinosaurios reconocidos
   mochito_aquarium?: import("../mochito-extra-10").Aquarium; // acuario: último día y animales encontrados
   mochito_snow?: import("../mochito-extra-10").Snow; // día de nieve: último día y mejor puntería
+  cumple?: import("../cumple").CumpleState; // semana de cumpleaños (10 de diciembre): regalos, preparativos y fiesta
   mochito_shop?: import("../mochito-extra-11").Shop; // tienda de ropa: último día y prendas compradas
   mochito_train?: import("../mochito-extra-11").Train; // tren: último día y estaciones visitadas
   mochito_music?: import("../mochito-extra-11").Music; // clase de música: último día y canciones aprendidas

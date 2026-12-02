@@ -36,6 +36,7 @@ export const WEAR_ITEMS: WearItem[] = [
   ev("head", "diadema", "Diadema de corazones", "Día del Cariño"),
   ev("head", "flor", "Flor en el pelo", "Día de la Madre"),
   ev("body", "banda", "Banda de la patria", "Independencia"),
+  ev("body", "x-cumple", "Banda de cumpleaños", "Tu cumpleaños (10 de diciembre)"),
 
   w("face", "rubor", "Rubor", 20),
   w("face", "pecas", "Pecas", 25),

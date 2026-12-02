@@ -40,6 +40,7 @@ export function festiveOf(now: number, mochitoBdayToday = false): Festive | null
   if (mochitoBdayToday) return "cumple";
   const d = new Date(now);
   const m = d.getMonth() + 1, day = d.getDate();
+  if (m === 12 && day === 10) return "cumple";
   if (m === 12 && day >= 20 && day <= 26) return "navidad";
   if ((m === 12 && day === 31) || (m === 1 && day === 1)) return "anio";
   if (m === 2 && day === 14) return "carino";
