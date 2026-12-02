@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { AGILITY_COINS, CIRCUS_COINS, EXPERIMENTS, MURAL_COINS, MURAL_PANELS, SCIENCE_COINS, TEMPLATES, ribbonOf, type ExperimentId, type MuralPanel } from "@/lib/mochito-extra-12";
 import { FORT_COINS, MUSIC_COINS, SHOP_COINS, SONGS, STORE, TRAIN_COINS, stationOf, type SongId, type StationId, type StoreItem } from "@/lib/mochito-extra-11";
 import { AQUA_COINS, BOOKS, FISH, LIBRARY_COINS, MUSEUM_COINS, dinoOf, snowCoins, type BookId, type DinoId, type FishId } from "@/lib/mochito-extra-10";
 import { BALLOON_COINS, CINEMA_COINS, FIRE_COINS, FIRE_PERFECT, MOVIES, PHOTO_COINS, PLACES_UP, QUIZ_COIN, ZOO_ANIMALS, ZOO_COINS, type MovieId, type PlaceUp, type ZooAnimal } from "@/lib/mochito-extra-9";
@@ -53,6 +54,7 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     fishKinds: Object.values(p.mochito_aquarium?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, snowBest: p.mochito_snow?.best ?? 0,
     shopKinds: Object.values(p.mochito_shop?.bought ?? {}).filter((n) => (n ?? 0) > 0).length, stationKinds: Object.values(p.mochito_train?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
     songs: Object.values(p.mochito_music?.learned ?? {}).filter((n) => (n ?? 0) > 0).length,
+    circusPerfect: p.mochito_circus?.perfect ?? 0, experiments: Object.values(p.mochito_science?.done ?? {}).filter((n) => (n ?? 0) > 0).length, agilityClean: p.mochito_agility?.clean ?? 0,
     teethBest: p.mochito_teeth?.best ?? 0, treeParts: (p.mochito_tree?.built ?? []).length, bigPrizes: p.mochito_fair?.big ?? 0, fbdayFriends: Object.keys(p.mochito_fbdays ?? {}).length,
     buddyHearts: p.mochito_buddy?.hearts ?? 0, stars: new Set(p.mochito_camp?.stars ?? []).size, perfectStand: (p.mochito_stand?.perfect ?? 0) > 0,
   };
@@ -1119,4 +1121,83 @@ export async function finishFort(who: string, noFalls: boolean) {
   await writeAwards([{ id: `mochito-fuerte:${d}`, kind: "mochito", label: "Fuerte de cojines", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("fort");
   return { ...r, coins };
+}
+
+// ── Circo ───────────────────────────────────────────────────────────
+
+/** Terminó la función (una al día): monedas por cada estrella. */
+export async function finishCircus(stars: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_circus?.last === d) return null;
+  const c = p.mochito_circus;
+  await updateProfile({
+    mochito_circus: { last: d, shows: (c?.shows ?? 0) + 1, stars: (c?.stars ?? 0) + stars, perfect: (c?.perfect ?? 0) + (stars >= 3 ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "circus", stars })),
+  });
+  const coins = CIRCUS_COINS + stars;
+  await writeAwards([{ id: `mochito-circo:${d}`, kind: "mochito", label: "Función de circo", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("circus");
+  return { ...r, coins };
+}
+
+// ── Feria de ciencias ───────────────────────────────────────────────
+
+/** Terminó el experimento (uno al día): monedas por cada predicción buena y su listón. */
+export async function finishScience(id: ExperimentId, right: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_science?.last === d) return null;
+  const s = p.mochito_science;
+  const e = EXPERIMENTS.find((x) => x.id === id)!;
+  await updateProfile({
+    mochito_science: { last: d, fairs: (s?.fairs ?? 0) + 1, done: { ...s?.done, [id]: (s?.done?.[id] ?? 0) + 1 }, blue: (s?.blue ?? 0) + (right >= 3 ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "science", name: e.name, ribbon: ribbonOf(right).name })),
+  });
+  const coins = SCIENCE_COINS + right;
+  await writeAwards([{ id: `mochito-ciencia:${d}`, kind: "mochito", label: "Feria de ciencias", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("science");
+  return { ...r, coins };
+}
+
+// ── Mural ───────────────────────────────────────────────────────────
+
+/** Pintaron un panel (uno al día). Con la pared llena, el siguiente empieza una pared nueva. */
+export async function finishMural(panel: MuralPanel) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_mural?.last === d) return null;
+  const m = p.mochito_mural;
+  const full = (m?.panels?.length ?? 0) >= MURAL_PANELS;
+  await updateProfile({
+    mochito_mural: { last: d, panels: full ? [panel] : [...(m?.panels ?? []), panel], walls: (m?.walls ?? 0) + (full ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "mural", name: TEMPLATES.find((t) => t.id === panel.tpl)!.name })),
+  });
+  const coins = MURAL_COINS;
+  await writeAwards([{ id: `mochito-mural:${d}`, kind: "mochito", label: "Mural", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("mural");
+  return { ...r, coins };
+}
+
+// ── Circuito de agilidad ────────────────────────────────────────────
+
+/** Terminó el circuito (uno al día): monedas, más sin tropezones y si rompió su récord. */
+export async function finishAgility(time: number, clean: boolean) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_agility?.last === d) return null;
+  const a = p.mochito_agility;
+  const record = a?.best === undefined || time < a.best;
+  await updateProfile({
+    mochito_agility: { last: d, runs: (a?.runs ?? 0) + 1, best: record ? time : a!.best, clean: (a?.clean ?? 0) + (clean ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "agility", time, clean })),
+  });
+  const coins = AGILITY_COINS + (clean ? 2 : 0) + (record && a?.best !== undefined ? 1 : 0);
+  await writeAwards([{ id: `mochito-agilidad:${d}`, kind: "mochito", label: "Circuito de agilidad", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("agility");
+  return { ...r, coins, record: record && a?.best !== undefined };
 }
