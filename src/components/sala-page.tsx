@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
+import { Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CakeGame } from "@/components/cake-game";
 import { GuessGame, MemoryGame, Result, StepsGame, type Play } from "@/components/mini-games";
@@ -20,6 +20,7 @@ import { FlowGame, HanoiGame, HiLoGame, SticksGame } from "@/components/mochito-
 import { BallSortGame, BridgesGame, PuddlesGame, SokobanGame } from "@/components/mochito-games-17";
 import { BeamGame, KnightGame, MagicGame, Match3Game } from "@/components/mochito-games-18";
 import { BreakoutGame, FloodGame, PatternGame, SumTenGame } from "@/components/mochito-games-19";
+import { ArrowsGame, ClockGame, DotsGame, ShapeGame } from "@/components/mochito-games-20";
 import { BoxesGame, ShipsGame, SudokuGame, WormGame } from "@/components/mochito-games-13";
 import { BonesGame, CheckersGame, DominoGame, MolesGame } from "@/components/mochito-games-12";
 import { ConnectFourGame, LaddersGame, RpsGame, SumsGame } from "@/components/mochito-games-11";
@@ -101,6 +102,10 @@ const LIST: { id: MiniGame; text: string; icon: typeof Brain }[] = [
   { id: "inunda", text: "Cambia el color de la esquina hasta pintar todo el tablero.", icon: PaintBucket },
   { id: "sumadiez", text: "Junta números que sumen 10 antes de que lleguen arriba.", icon: Plus },
   { id: "quesigue", text: "Mira la serie y escoge lo que sigue.", icon: Shapes },
+  { id: "figura", text: "Acomoda las piezas hasta llenar toda la figura.", icon: Puzzle },
+  { id: "hora", text: "Lee el reloj de agujas o ponlo en la hora.", icon: Clock },
+  { id: "puntos", text: "Toca los números en orden y descubre el dibujo.", icon: PencilLine },
+  { id: "flechas", text: "Sigue las flechas: ¿qué casita llega al hueso?", icon: Signpost },
   { id: "pasos", text: "Pon en orden los pasos de tus recetas.", icon: ListOrdered },
   { id: "memoria", text: "Encuentra las parejas de ingredientes.", icon: Brain },
   { id: "adivina", text: "Pistas de ingredientes y a adivinar.", icon: Search },
@@ -210,6 +215,10 @@ function Inner() {
   if (game === "inunda") return <FloodGame key={k} play={play} onExit={exit} />;
   if (game === "sumadiez") return <SumTenGame key={k} play={play} onExit={exit} />;
   if (game === "quesigue") return <PatternGame key={k} play={play} onExit={exit} />;
+  if (game === "figura") return <ShapeGame key={k} play={play} onExit={exit} />;
+  if (game === "hora") return <ClockGame key={k} play={play} onExit={exit} />;
+  if (game === "puntos") return <DotsGame key={k} play={play} onExit={exit} />;
+  if (game === "flechas") return <ArrowsGame key={k} play={play} onExit={exit} />;
 
   return (
     <div className="flex max-w-5xl flex-col gap-6">

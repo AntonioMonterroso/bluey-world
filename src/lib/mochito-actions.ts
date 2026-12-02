@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { BOAT_COINS, BUTTERFLIES, COSTUMES, LAKE_ANIMALS, RAIN_DRINKS, butterflyCoins, costumeCoins, rainCoins, type ButterflyId, type CostumeId, type LakeAnimal } from "@/lib/mochito-extra-13";
 import { AGILITY_COINS, CIRCUS_COINS, EXPERIMENTS, MURAL_COINS, MURAL_PANELS, SCIENCE_COINS, TEMPLATES, ribbonOf, type ExperimentId, type MuralPanel } from "@/lib/mochito-extra-12";
 import { FORT_COINS, MUSIC_COINS, SHOP_COINS, SONGS, STORE, TRAIN_COINS, stationOf, type SongId, type StationId, type StoreItem } from "@/lib/mochito-extra-11";
 import { AQUA_COINS, BOOKS, FISH, LIBRARY_COINS, MUSEUM_COINS, dinoOf, snowCoins, type BookId, type DinoId, type FishId } from "@/lib/mochito-extra-10";
@@ -55,6 +56,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     shopKinds: Object.values(p.mochito_shop?.bought ?? {}).filter((n) => (n ?? 0) > 0).length, stationKinds: Object.values(p.mochito_train?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
     songs: Object.values(p.mochito_music?.learned ?? {}).filter((n) => (n ?? 0) > 0).length,
     circusPerfect: p.mochito_circus?.perfect ?? 0, experiments: Object.values(p.mochito_science?.done ?? {}).filter((n) => (n ?? 0) > 0).length, agilityClean: p.mochito_agility?.clean ?? 0,
+    boatKinds: Object.values(p.mochito_boat?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, rainPerfect: p.mochito_rain?.perfect ?? 0,
+    butterflyKinds: Object.values(p.mochito_butterfly?.seen ?? {}).filter((n) => (n ?? 0) > 0).length, costumeKinds: Object.values(p.mochito_costume?.worn ?? {}).filter((n) => (n ?? 0) > 0).length,
     teethBest: p.mochito_teeth?.best ?? 0, treeParts: (p.mochito_tree?.built ?? []).length, bigPrizes: p.mochito_fair?.big ?? 0, fbdayFriends: Object.keys(p.mochito_fbdays ?? {}).length,
     buddyHearts: p.mochito_buddy?.hearts ?? 0, stars: new Set(p.mochito_camp?.stars ?? []).size, perfectStand: (p.mochito_stand?.perfect ?? 0) > 0,
   };
@@ -1200,4 +1203,88 @@ export async function finishAgility(time: number, clean: boolean) {
   await writeAwards([{ id: `mochito-agilidad:${d}`, kind: "mochito", label: "Circuito de agilidad", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("agility");
   return { ...r, coins, record: record && a?.best !== undefined };
+}
+
+// ── Paseo en bote ───────────────────────────────────────────────────
+
+/** Terminó el paseo (uno al día): monedas por los animales que vio y por no chocar. */
+export async function finishBoat(seen: LakeAnimal[], bumps: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_boat?.last === d) return null;
+  const b = p.mochito_boat;
+  const counts = { ...b?.seen };
+  for (const a of seen) counts[a] = (counts[a] ?? 0) + 1;
+  await updateProfile({
+    mochito_boat: { last: d, trips: (b?.trips ?? 0) + 1, seen: counts, clean: (b?.clean ?? 0) + (bumps === 0 ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "boat", animals: seen.map((a) => LAKE_ANIMALS.find((x) => x.id === a)!.name), bumps })),
+  });
+  const coins = BOAT_COINS + seen.length + (bumps === 0 ? 2 : 0);
+  await writeAwards([{ id: `mochito-bote:${d}`, kind: "mochito", label: "Paseo en bote", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("boat");
+  return { ...r, coins };
+}
+
+// ── Día de lluvia ───────────────────────────────────────────────────
+
+/** Terminó el día de lluvia (uno al día): monedas por los charcos saltados a tiempo. */
+export async function finishRain(splashes: number, perfect: boolean, drink: string) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_rain?.last === d) return null;
+  const r0 = p.mochito_rain;
+  const name = RAIN_DRINKS.find((x) => x.id === drink)?.name ?? drink;
+  await updateProfile({
+    mochito_rain: { last: d, days: (r0?.days ?? 0) + 1, perfect: (r0?.perfect ?? 0) + (perfect ? 1 : 0) },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "rain", splashes, drink: name })),
+  });
+  const coins = rainCoins(splashes) + (perfect ? 2 : 0);
+  await writeAwards([{ id: `mochito-lluvia:${d}`, kind: "mochito", label: "Día de lluvia", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("rain");
+  return { ...r, coins };
+}
+
+// ── Jardín de mariposas ─────────────────────────────────────────────
+
+/** Llegaron las mariposas (una vez al día): monedas por cada una y extra por las nuevas. */
+export async function finishButterflies(came: ButterflyId[]) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_butterfly?.last === d) return null;
+  const g = p.mochito_butterfly;
+  const seen = { ...g?.seen };
+  const fresh = came.filter((b) => !(seen[b] ?? 0)).length;
+  for (const b of came) seen[b] = (seen[b] ?? 0) + 1;
+  await updateProfile({
+    mochito_butterfly: { last: d, visits: (g?.visits ?? 0) + 1, seen },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "butterfly", names: came.map((b) => BUTTERFLIES.find((x) => x.id === b)!.name) })),
+  });
+  const coins = butterflyCoins(came.length, fresh);
+  await writeAwards([{ id: `mochito-mariposas:${d}`, kind: "mochito", label: "Jardín de mariposas", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("butterfly");
+  return { ...r, coins, fresh };
+}
+
+// ── Fiesta de disfraces ─────────────────────────────────────────────
+
+/** Terminó la fiesta (una al día): monedas por el disfraz completo y por adivinar los de los invitados. */
+export async function finishCostume(costume: CostumeId | null, right: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_costume?.last === d) return null;
+  const c = p.mochito_costume;
+  const worn = { ...c?.worn };
+  if (costume) worn[costume] = (worn[costume] ?? 0) + 1;
+  await updateProfile({
+    mochito_costume: { last: d, parties: (c?.parties ?? 0) + 1, worn },
+    mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "costume", costume: costume ? COSTUMES.find((x) => x.id === costume)!.a : null, right })),
+  });
+  const coins = costumeCoins(!!costume, right);
+  await writeAwards([{ id: `mochito-disfraces:${d}`, kind: "mochito", label: "Fiesta de disfraces", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("costume");
+  return { ...r, coins };
 }
