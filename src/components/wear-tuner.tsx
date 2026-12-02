@@ -14,15 +14,15 @@ const AXES: { id: Axis; label: string; step: number; unit: string; show: (v: num
 ];
 
 /** Colores y ajustes finos de una prenda que ya tienes puesta. `value` es la prenda tal como se guarda. */
-export function WearTuner({ name, value, onChange }: { name: string; value: string; onChange: (next: string) => void }) {
+export function WearTuner({ name, value, onChange, bare = false }: { name: string; value: string; onChange: (next: string) => void; bare?: boolean }) {
   const { tweak } = parseWear(value);
   const changed = JSON.stringify(tweak) !== JSON.stringify(DEFAULT_TWEAK);
   const set = (patch: Partial<Tweak>) => onChange(withTweak(value, patch));
 
   return (
-    <section aria-label={`Personalizar ${name}`} className="flex flex-col gap-4 rounded-3xl border-2 border-primary bg-card p-4">
+    <section aria-label={`Personalizar ${name}`} className={cn("flex flex-col gap-4", !bare && "rounded-3xl border-2 border-primary bg-card p-4")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl">Personalizar: {name}</h2>
+        {!bare && <h2 className="text-xl">Personalizar: {name}</h2>}
         <Button variant="outline" disabled={!changed} className="h-11 rounded-2xl" onClick={() => onChange(parseWear(value).id)}><RotateCcw aria-hidden /> Restablecer</Button>
       </div>
 

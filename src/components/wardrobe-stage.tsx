@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Maximize2, Minus, Plus, RotateCcw, RotateCw } from "lucide-react";
+import { Maximize2, RotateCw } from "lucide-react";
 import { DressedImage } from "@/components/dressed-image";
 import { parseWear, withTweak } from "@/lib/game/outfit";
 import { cn } from "@/lib/utils";
@@ -23,8 +23,9 @@ const angle = (ax: number, ay: number, bx: number, by: number) => (Math.atan2(by
  * agrandarla o girarla (o pellizca con dos dedos). También acepta prendas soltadas encima.
  */
 export function WardrobeStage({
-  charId, outfit, slot, onSelect, onChange, onDropItem, label,
+  charId, outfit, slot, onSelect, onChange, onDropItem, label, editable = true,
 }: {
+  editable?: boolean;
   charId: string;
   outfit: Outfit;
   slot: string;
@@ -42,7 +43,7 @@ export function WardrobeStage({
   const [dropping, setDropping] = useState(false);
 
   const shown: Outfit = live ? { ...outfit, [live.slot]: live.value } : outfit;
-  const active = shown[slot];
+  const active = editable ? shown[slot] : undefined;
 
   // Marco alrededor de la prenda elegida (se mide después de pintar).
   useLayoutEffect(() => {
@@ -97,7 +98,7 @@ export function WardrobeStage({
       return;
     }
     const picked = handle === "move" ? slot : hit(e.clientX, e.clientY) ?? (active ? slot : null);
-    if (!picked || !shown[picked]) return;
+    if (!editable || !picked || !shown[picked]) return;
     if (picked !== slot) onSelect(picked);
     mode.current = { kind: "move", slot: picked, value: shown[picked], px: e.clientX, py: e.clientY, k: unit() };
   }
@@ -135,50 +136,13 @@ export function WardrobeStage({
     setLive(null);
   }
 
-  /** Botones de abajo: mover, agrandar o girar un poquito; si los dejas apretados, se repiten. */
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const valueRef = useRef<string | undefined>(undefined);
-  function nudge(patch: (t: ReturnType<typeof parseWear>["tweak"]) => Parameters<typeof withTweak>[1]) {
-    const v = valueRef.current;
-    if (!v) return;
-    const next = withTweak(v, patch(parseWear(v).tweak));
-    valueRef.current = next;
-    onChange(slot, next);
-  }
-  function hold(patch: Parameters<typeof nudge>[0]) {
-    return {
-      onPointerDown: (e: React.PointerEvent) => {
-        e.preventDefault();
-        valueRef.current = active;
-        nudge(patch);
-        stop();
-        timer.current = setInterval(() => nudge(patch), 120);
-      },
-      onPointerUp: stop, onPointerLeave: stop, onPointerCancel: stop,
-      onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); valueRef.current = active; nudge(patch); } },
-    };
-  }
-  function stop() { if (timer.current) clearInterval(timer.current); timer.current = null; }
-
-  const tools: { label: string; icon: React.ReactNode; patch: Parameters<typeof nudge>[0] }[] = [
-    { label: "Mover a la izquierda", icon: <ArrowLeft />, patch: (t) => ({ x: t.x - 1 }) },
-    { label: "Mover a la derecha", icon: <ArrowRight />, patch: (t) => ({ x: t.x + 1 }) },
-    { label: "Subir", icon: <ArrowUp />, patch: (t) => ({ y: t.y - 1 }) },
-    { label: "Bajar", icon: <ArrowDown />, patch: (t) => ({ y: t.y + 1 }) },
-    { label: "Achicar", icon: <Minus />, patch: (t) => ({ s: Math.round((t.s - 0.05) * 100) / 100 }) },
-    { label: "Agrandar", icon: <Plus />, patch: (t) => ({ s: Math.round((t.s + 0.05) * 100) / 100 }) },
-    { label: "Girar a la izquierda", icon: <RotateCcw />, patch: (t) => ({ r: t.r - 5 }) },
-    { label: "Girar a la derecha", icon: <RotateCw />, patch: (t) => ({ r: t.r + 5 }) },
-  ];
-
   return (
-    <div className="flex flex-col gap-2">
     <div
       ref={stageRef}
       tabIndex={0}
       aria-label={label}
       className={cn(
-        "relative flex h-80 touch-none select-none items-center justify-center overflow-visible rounded-[2rem] bg-secondary p-6 outline-none focus-visible:ring-4 focus-visible:ring-ring/40",
+        "relative flex h-full touch-none select-none items-center justify-center overflow-visible rounded-[2rem] bg-secondary p-6 outline-none focus-visible:ring-4 focus-visible:ring-ring/40",
         dropping && "ring-4 ring-primary/50",
         Object.keys(outfit).length > 0 && "cursor-grab active:cursor-grabbing",
       )}
@@ -221,7 +185,7 @@ export function WardrobeStage({
             onPointerMove={move}
             onPointerUp={end}
             onPointerCancel={end}
-            className="pointer-events-auto absolute -top-12 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center"
+            className="pointer-events-auto absolute -top-6 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center"
           >
             <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"><RotateCw className="size-4" /></span>
           </button>
@@ -232,22 +196,12 @@ export function WardrobeStage({
             onPointerMove={move}
             onPointerUp={end}
             onPointerCancel={end}
-            className="pointer-events-auto absolute -bottom-11 -right-11 flex size-11 items-center justify-center"
+            className="pointer-events-auto absolute -bottom-6 -right-6 flex size-11 items-center justify-center"
           >
             <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"><Maximize2 className="size-4" /></span>
           </button>
         </div>
       )}
-    </div>
-    {active && (
-      <div role="toolbar" aria-label="Ajustar la prenda elegida" className="grid grid-cols-4 gap-1.5 rounded-3xl bg-card p-2 sm:grid-cols-8 md:grid-cols-4">
-        {tools.map((t) => (
-          <button key={t.label} type="button" aria-label={t.label} title={t.label} {...hold(t.patch)} className="flex h-11 touch-none items-center justify-center rounded-2xl bg-secondary text-foreground transition-transform duration-100 active:scale-[0.97] [&_svg]:size-5">
-            {t.icon}
-          </button>
-        ))}
-      </div>
-    )}
     </div>
   );
 }

@@ -66,16 +66,42 @@ export interface Art {
 }
 
 /** Calzado que toma la forma del pie: una caña de `tall` de alto (en ancho de cabeza) que la silueta recorta. */
-function footwear({ fl, fr, fy, u }: ArtCtx, tall: number, color: string, cuff: string | null) {
+/** Un zapato visto de frente sobre cada pata: suela, empeine redondo y punta; `shaft` sube la caña (botas). */
+function shoe(x: number, fy: number, u: number, o: { color: string; sole: string; tall?: number; shaft?: number; toe?: string | null; laces?: boolean; gloss?: boolean; cuff?: string | null }) {
+  const w = 0.44 * u, h = (o.tall ?? 0.2) * u, sole = 0.055 * u;
+  const L = x - w / 2, R = x + w / 2, base = fy - sole;
+  const shaftW = 0.34 * u, sh = (o.shaft ?? 0) * u;
   return (
     <g>
-      {[fl, fr].map((x, i) => (
-        <g key={i}>
-          <rect x={x - 0.17 * u} y={fy - tall * u} width={0.34 * u} height={tall * u} fill={color} />
-          {cuff && <rect x={x - 0.17 * u} y={fy - tall * u} width={0.34 * u} height={0.05 * u} fill={cuff} />}
-          <rect x={x - 0.17 * u} y={fy - 0.045 * u} width={0.34 * u} height={0.045 * u} fill="rgba(0,0,0,.35)" />
-        </g>
-      ))}
+      {sh > 0 && <rect x={x - shaftW / 2} y={base - h * 0.55 - sh} width={shaftW} height={sh + h * 0.3} rx={0.04 * u} fill={o.color} stroke={LINE} strokeWidth={0.3} />}
+      {sh > 0 && o.cuff && <rect x={x - shaftW / 2 - 0.015 * u} y={base - h * 0.55 - sh} width={shaftW + 0.03 * u} height={0.07 * u} rx={0.03 * u} fill={o.cuff} stroke={LINE} strokeWidth={0.25} />}
+      <path d={`M${L} ${base} C${L} ${base - h} ${R} ${base - h} ${R} ${base} Z`} fill={o.color} stroke={LINE} strokeWidth={0.3} />
+      {o.toe && <path d={`M${L + 0.04 * u} ${base} C${L + 0.05 * u} ${base - h * 0.45} ${R - 0.05 * u} ${base - h * 0.45} ${R - 0.04 * u} ${base} Z`} fill={o.toe} />}
+      {o.laces && [0.62, 0.78].map((k) => <path key={k} d={`M${x - 0.07 * u} ${base - h * k} L${x + 0.07 * u} ${base - h * k}`} stroke="#fff" strokeWidth={0.025 * u} strokeLinecap="round" />)}
+      {o.gloss && <path d={`M${L + 0.08 * u} ${base - h * 0.55} Q${L + 0.1 * u} ${base - h * 0.78} ${x - 0.02 * u} ${base - h * 0.82}`} stroke="rgba(255,255,255,.7)" strokeWidth={0.025 * u} fill="none" strokeLinecap="round" />}
+      {o.gloss && sh > 0 && <path d={`M${x - shaftW / 2 + 0.06 * u} ${base - h * 0.5 - sh + 0.1 * u} V${base - h * 0.6}`} stroke="rgba(255,255,255,.6)" strokeWidth={0.025 * u} strokeLinecap="round" />}
+      <rect x={L - 0.01 * u} y={base - 0.005 * u} width={w + 0.02 * u} height={sole} rx={sole / 2} fill={o.sole} stroke={LINE} strokeWidth={0.3} />
+    </g>
+  );
+}
+const pair = ({ fl, fr, fy, u }: ArtCtx, o: Parameters<typeof shoe>[3]) => <g>{[fl, fr].map((x, i) => <g key={i}>{shoe(x, fy, u, o)}</g>)}</g>;
+
+/** Costuras de una camisa: pespunte en el cuello y en el ruedo, y una sombra suave a los lados para que se vea de tela. */
+function seams(s: ReturnType<typeof shirt>, c: ArtCtx) {
+  const stitch = { fill: "none", stroke: "rgba(255,255,255,.55)", strokeWidth: 0.012 * c.h, strokeDasharray: `${0.03 * c.h} ${0.025 * c.h}` } as const;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="tela-lados" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#000" stopOpacity="0.14" />
+          <stop offset="0.22" stopColor="#000" stopOpacity="0" />
+          <stop offset="0.78" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.14" />
+        </linearGradient>
+      </defs>
+      <rect x={s.x0} y={s.y0} width={s.w} height={s.y1 - s.y0} fill="url(#tela-lados)" />
+      <path d={`M${s.x0} ${s.y1 - 0.11 * c.h} H${s.x1}`} {...stitch} />
+      <path d={`M${c.tx - 0.27 * c.tw} ${s.y0} Q${c.tx} ${s.y0 + 0.24 * c.h} ${c.tx + 0.27 * c.tw} ${s.y0}`} {...stitch} />
     </g>
   );
 }
@@ -274,6 +300,7 @@ export const ART: Record<string, Art> = {
           <rect x={s.x0} y={s.y1 - 0.07 * c.h} width={s.w} height={0.07 * c.h} {...P} />
           <rect x={s.x0} y={s.y1 - 0.07 * c.h} width={s.w} height={0.07 * c.h} fill="rgba(0,0,0,.18)" />
           <path d={s.collar} fill="none" {...PS} strokeWidth={0.05 * c.h} />
+          {seams(s, c)}
         </g>
       );
     },
@@ -288,6 +315,8 @@ export const ART: Record<string, Art> = {
           <path d={`M${tx - 0.15 * tw} ${tt - 0.02 * h} L${tx - 0.24 * tw} ${y1} M${tx + 0.15 * tw} ${tt - 0.02 * h} L${tx + 0.24 * tw} ${y1}`} {...PS} strokeWidth={0.8} fill="none" />
           <polygon points={`${tx - 0.24 * tw},${y1} ${tx + 0.24 * tw},${y1} ${tx + 0.36 * tw},${tb} ${tx - 0.36 * tw},${tb}`} fill="#fff" fillOpacity={0.96} stroke="var(--primary)" strokeWidth={0.6} />
           <rect x={tx - 0.14 * tw} y={tt + 0.55 * h} width={0.28 * tw} height={0.2 * h} rx={1} fill="none" stroke="var(--primary)" strokeWidth={0.5} />
+          <path d={`M${tx - 0.32 * tw} ${tb - 0.05 * h} H${tx + 0.32 * tw}`} stroke="var(--primary)" strokeWidth={0.25} strokeDasharray="0.8 0.6" opacity={0.7} />
+          <path d={`M${tx - 0.2 * tw} ${y1 + 0.04 * h} L${tx - 0.26 * tw} ${tb}`} stroke="rgba(0,0,0,.08)" strokeWidth={0.6} />
         </g>
       );
     },
@@ -573,6 +602,7 @@ ART["wear:pijama"] = {
         <path d={`M${tx} ${s.y0 + 0.13 * h} V${s.y1}`} stroke="rgba(0,0,0,.15)" strokeWidth={0.3} />
         {[0.3, 0.5, 0.7].map((a) => <circle key={a} cx={tx + 0.04 * tw} cy={tt + a * h} r={tw * 0.025} fill="#fff" />)}
         <path d={s.collar} fill="none" stroke="#fff" strokeWidth={0.05 * h} />
+        {seams(s, c)}
       </g>
     );
   },
@@ -589,6 +619,7 @@ ART["wear:uniforme"] = {
         <path d={`M${tx - 0.2 * tw} ${s.y0} L${tx + 0.22 * tw} ${s.y1}`} stroke="rgba(0,0,0,.12)" strokeWidth={0.4} />
         {[0.3, 0.5, 0.7].map((a) => <g key={a}><circle cx={tx - tw * 0.08} cy={tt + a * h} r={tw * 0.035} {...P} /><circle cx={tx + tw * 0.16} cy={tt + a * h} r={tw * 0.035} {...P} /></g>)}
         <path d={s.collar} fill="none" stroke="#e6e2da" strokeWidth={0.06 * h} />
+        {seams(s, c)}
       </g>
     );
   },
@@ -608,6 +639,7 @@ ART["wear:sueter"] = {
         <rect x={s.x0} y={s.y1 - 0.1 * h} width={s.w} height={0.1 * h} fill="rgba(0,0,0,.2)" />
         <path d={s.collar} fill="none" {...PS} strokeWidth={0.07 * h} />
         <path d={s.collar} fill="none" stroke="rgba(0,0,0,.2)" strokeWidth={0.07 * h} />
+        {seams(s, c)}
       </g>
     );
   },
@@ -653,27 +685,58 @@ ART["wear:piruleta"] = {
 };
 ART["wear:zapatos"] = {
   layer: "front",
-  fit: true,
-  render: (c) => (
-    <g>
-      {footwear(c, 0.11, "var(--primary)", null)}
-      {[c.fl, c.fr].map((x, i) => <rect key={i} x={x - 0.08 * c.u} y={c.fy - 0.1 * c.u} width={0.16 * c.u} height={0.02 * c.u} fill="#fff" opacity={0.8} />)}
-    </g>
-  ),
+  render: (c) => pair(c, { color: "var(--primary)", sole: "#f4f1ea", toe: "rgba(255,255,255,.35)", laces: true }),
 };
 ART["wear:botas"] = {
   layer: "front",
-  fit: true,
-  render: (c) => footwear(c, 0.32, "var(--primary)", "rgba(255,255,255,.55)"),
+  render: (c) => pair(c, { color: "var(--primary)", sole: "#5a3a24", tall: 0.22, shaft: 0.3, cuff: "#f4efe6" }),
 };
 ART["wear:pantuflas"] = {
   layer: "front",
-  fitPart: (c) => footwear(c, 0.13, "#ffd0de", null),
-  render: ({ fl, fr, fy, u }) => (
-    <g stroke={LINE} strokeWidth={0.25}>
-      {[fl, fr].map((x, i) => <circle key={i} cx={x} cy={fy - 0.12 * u} r={0.06 * u} {...P} />)}
+  render: (c) => (
+    <g>
+      {pair(c, { color: "#ffd0de", sole: "#f7b6c9", tall: 0.2 })}
+      {[c.fl, c.fr].map((x, i) => (
+        <g key={i}>
+          {[-0.14, -0.07, 0, 0.07, 0.14].map((d) => <circle key={d} cx={x + d * c.u} cy={c.fy - 0.17 * c.u + Math.abs(d) * 0.3 * c.u} r={0.045 * c.u} fill="#fff" stroke={LINE} strokeWidth={0.2} />)}
+          <circle cx={x} cy={c.fy - 0.13 * c.u} r={0.06 * c.u} {...P} stroke={LINE} strokeWidth={0.25} />
+        </g>
+      ))}
     </g>
   ),
+};
+ART["wear:tenis"] = {
+  layer: "front",
+  render: (c) => (
+    <g>
+      {pair(c, { color: "#fbfaf6", sole: "#e8e4da", toe: null, laces: false })}
+      {[c.fl, c.fr].map((x, i) => (
+        <g key={i}>
+          <path d={`M${x - 0.17 * c.u} ${c.fy - 0.07 * c.u} Q${x} ${c.fy - 0.2 * c.u} ${x + 0.17 * c.u} ${c.fy - 0.07 * c.u}`} {...PS} strokeWidth={0.05 * c.u} fill="none" strokeLinecap="round" />
+          {[0.15, 0.19].map((k) => <path key={k} d={`M${x - 0.06 * c.u} ${c.fy - k * c.u} H${x + 0.06 * c.u}`} stroke="#9a948a" strokeWidth={0.02 * c.u} strokeLinecap="round" />)}
+        </g>
+      ))}
+    </g>
+  ),
+};
+ART["wear:sandalias"] = {
+  layer: "front",
+  render: ({ fl, fr, fy, u }) => (
+    <g>
+      {[fl, fr].map((x, i) => (
+        <g key={i} stroke={LINE} strokeWidth={0.25}>
+          <rect x={x - 0.22 * u} y={fy - 0.05 * u} width={0.44 * u} height={0.05 * u} rx={0.025 * u} fill="#c9a27a" />
+          <rect x={x - 0.19 * u} y={fy - 0.13 * u} width={0.38 * u} height={0.045 * u} rx={0.02 * u} {...P} />
+          <rect x={x - 0.15 * u} y={fy - 0.2 * u} width={0.3 * u} height={0.04 * u} rx={0.02 * u} {...P} />
+          <circle cx={x + 0.12 * u} cy={fy - 0.18 * u} r={0.022 * u} fill={GOLD} />
+        </g>
+      ))}
+    </g>
+  ),
+};
+ART["wear:lluvia"] = {
+  layer: "front",
+  render: (c) => pair(c, { color: "var(--primary)", sole: "#3a3a44", tall: 0.22, shaft: 0.28, gloss: true }),
 };
 ART["wear:noche"] = {
   layer: "back",
@@ -751,8 +814,7 @@ ART["wear:m-chef"] = {
 };
 ART["wear:m-botitas"] = {
   layer: "front",
-  fit: true,
-  render: (c) => footwear(c, 0.26, "#f5c518", "#e0a800"),
+  render: (c) => pair(c, { color: "#f5c518", sole: "#a87a00", tall: 0.2, shaft: 0.18, gloss: true }),
 };
 ART["wear:m-capa"] = {
   layer: "back",
@@ -819,4 +881,104 @@ ART["wear:x-cumple"] = {
       </g>
     );
   },
+};
+
+ART["wear:lana"] = {
+  layer: "front",
+  render: ({ cx, top, u }) => (
+    <g stroke={LINE} strokeWidth={0.3}>
+      <path d={`M${cx - 0.34 * u} ${top + 0.06 * u} Q${cx - 0.34 * u} ${top - 0.34 * u} ${cx} ${top - 0.36 * u} Q${cx + 0.34 * u} ${top - 0.34 * u} ${cx + 0.34 * u} ${top + 0.06 * u} Z`} {...P} />
+      {[-0.22, -0.11, 0, 0.11, 0.22].map((d) => <path key={d} d={`M${cx + d * u} ${top - 0.28 * u + Math.abs(d) * 0.3 * u} V${top - 0.04 * u}`} stroke="rgba(0,0,0,.12)" strokeWidth={0.03 * u} />)}
+      <rect x={cx - 0.37 * u} y={top - 0.06 * u} width={0.74 * u} height={0.14 * u} rx={0.05 * u} {...P} />
+      <rect x={cx - 0.37 * u} y={top - 0.06 * u} width={0.74 * u} height={0.14 * u} rx={0.05 * u} fill="rgba(255,255,255,.25)" />
+      {[-0.27, -0.18, -0.09, 0, 0.09, 0.18, 0.27].map((d) => <path key={d} d={`M${cx + d * u} ${top - 0.05 * u} v${0.12 * u}`} stroke="rgba(0,0,0,.15)" strokeWidth={0.02 * u} />)}
+      <circle cx={cx} cy={top - 0.4 * u} r={0.1 * u} fill="#fff" />
+    </g>
+  ),
+};
+ART["wear:paja"] = {
+  layer: "front",
+  render: ({ cx, top, u }) => (
+    <g stroke="#b08a3a" strokeWidth={0.3}>
+      <ellipse cx={cx} cy={top + 0.03 * u} rx={0.62 * u} ry={0.12 * u} fill="#e8c878" />
+      <path d={`M${cx - 0.28 * u} ${top + 0.03 * u} Q${cx - 0.28 * u} ${top - 0.3 * u} ${cx} ${top - 0.3 * u} Q${cx + 0.28 * u} ${top - 0.3 * u} ${cx + 0.28 * u} ${top + 0.03 * u} Z`} fill="#f0d68f" />
+      <rect x={cx - 0.28 * u} y={top - 0.07 * u} width={0.56 * u} height={0.08 * u} {...P} stroke={LINE} />
+      {[-0.45, -0.3, 0.3, 0.45].map((d) => <path key={d} d={`M${cx + d * u} ${top - 0.02 * u} l${0.04 * u} ${0.09 * u}`} stroke="#c9a24f" strokeWidth={0.02 * u} />)}
+      <Flower x={cx + 0.2 * u} y={top - 0.03 * u} r={0.07 * u} c="#fff" />
+    </g>
+  ),
+};
+ART["wear:panuelo"] = {
+  layer: "front",
+  render: ({ tx, tt, tw, h, u }) => {
+    const y = tt - 0.02 * h;
+    return (
+      <g stroke={LINE} strokeWidth={0.3}>
+        <path d={`M${tx - tw * 0.42} ${y} L${tx + tw * 0.42} ${y} L${tx} ${y + 0.42 * u} Z`} {...P} />
+        {[[-0.15, 0.08], [0.12, 0.1], [0, 0.22], [-0.05, 0.05]].map(([a, b], i) => <circle key={i} cx={tx + a * tw} cy={y + b * u} r={0.025 * u} fill="#fff" stroke="none" />)}
+        <circle cx={tx + tw * 0.4} cy={y + 0.02 * u} r={0.05 * u} {...P} />
+      </g>
+    );
+  },
+};
+ART["wear:overol"] = {
+  layer: "front",
+  fit: true,
+  render: (c) => {
+    const { tx, tt, tb, tw, h } = c;
+    const bibTop = tt + 0.22 * h, waist = tt + 0.55 * h;
+    const denim = "var(--primary)";
+    return (
+      <g>
+        <rect x={tx - tw} y={waist} width={2 * tw} height={tb - waist + 0.2 * h} fill={denim} />
+        <rect x={tx - 0.32 * tw} y={bibTop} width={0.64 * tw} height={waist - bibTop + 0.02 * h} rx={0.02 * tw} fill={denim} />
+        <path d={`M${tx - 0.28 * tw} ${bibTop} L${tx - 0.36 * tw} ${tt - 0.05 * h} M${tx + 0.28 * tw} ${bibTop} L${tx + 0.36 * tw} ${tt - 0.05 * h}`} stroke={denim} strokeWidth={0.12 * tw} />
+        {[-1, 1].map((k) => <circle key={k} cx={tx + k * 0.24 * tw} cy={bibTop + 0.04 * h} r={0.04 * tw} fill={GOLD} stroke={GOLD_D} strokeWidth={0.3} />)}
+        <rect x={tx - 0.16 * tw} y={bibTop + 0.1 * h} width={0.32 * tw} height={0.16 * h} rx={0.02 * tw} fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.5)" strokeWidth={0.25} strokeDasharray="0.7 0.5" />
+        <path d={`M${tx - tw} ${waist + 0.02 * h} H${tx + tw}`} stroke="rgba(255,255,255,.5)" strokeWidth={0.25} strokeDasharray="0.7 0.5" />
+        <path d={`M${tx} ${waist + 0.1 * h} V${tb + 0.2 * h}`} stroke="rgba(0,0,0,.18)" strokeWidth={0.4} />
+      </g>
+    );
+  },
+};
+ART["wear:sudadera"] = {
+  layer: "front",
+  fit: true,
+  render: (c) => {
+    const s = shirt(c);
+    const { tx, tt, tw, h } = c;
+    return (
+      <g>
+        <path d={s.neck} {...P} />
+        <path d={`M${tx - 0.42 * tw} ${s.y0} Q${tx} ${s.y0 + 0.34 * h} ${tx + 0.42 * tw} ${s.y0}`} fill="rgba(0,0,0,.18)" />
+        <path d={`M${tx - 0.06 * tw} ${tt + 0.12 * h} v${0.2 * h} M${tx + 0.06 * tw} ${tt + 0.12 * h} v${0.2 * h}`} stroke="#fff" strokeWidth={0.02 * tw} strokeLinecap="round" />
+        <path d={`M${tx - 0.3 * tw} ${tt + 0.62 * h} H${tx + 0.3 * tw} L${tx + 0.36 * tw} ${tt + 0.85 * h} H${tx - 0.36 * tw} Z`} fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.4)" strokeWidth={0.25} />
+        <rect x={s.x0} y={s.y1 - 0.1 * h} width={s.w} height={0.1 * h} fill="rgba(0,0,0,.18)" />
+        {seams(s, c)}
+      </g>
+    );
+  },
+};
+ART["wear:helado"] = {
+  layer: "front",
+  render: ({ hr, hy, u }) => (
+    <g stroke={LINE} strokeWidth={0.3}>
+      <path d={`M${hr - 0.1 * u} ${hy - 0.3 * u} L${hr + 0.1 * u} ${hy - 0.3 * u} L${hr} ${hy + 0.02 * u} Z`} fill="#d9a25a" />
+      <path d={`M${hr - 0.07 * u} ${hy - 0.24 * u} l${0.12 * u} ${0.08 * u} M${hr - 0.05 * u} ${hy - 0.14 * u} l${0.08 * u} ${0.05 * u}`} stroke="#b07a3a" strokeWidth={0.015 * u} />
+      <circle cx={hr} cy={hy - 0.36 * u} r={0.12 * u} fill="#f2a7b8" />
+      <circle cx={hr} cy={hy - 0.52 * u} r={0.1 * u} fill="#f7ecc8" />
+      <circle cx={hr + 0.03 * u} cy={hy - 0.63 * u} r={0.035 * u} fill="#d6453d" />
+    </g>
+  ),
+};
+ART["wear:girasol"] = {
+  layer: "front",
+  render: ({ hr, hy, u }) => (
+    <g stroke={LINE} strokeWidth={0.25}>
+      <path d={`M${hr} ${hy} V${hy - 0.5 * u}`} stroke="#4a9a5b" strokeWidth={0.04 * u} />
+      <ellipse cx={hr + 0.07 * u} cy={hy - 0.25 * u} rx={0.08 * u} ry={0.04 * u} fill="#4a9a5b" transform={`rotate(-30 ${hr + 0.07 * u} ${hy - 0.25 * u})`} />
+      {Array.from({ length: 10 }, (_, i) => <ellipse key={i} cx={hr} cy={hy - 0.71 * u} rx={0.04 * u} ry={0.09 * u} fill="#f6c744" transform={`rotate(${i * 36} ${hr} ${hy - 0.6 * u})`} />)}
+      <circle cx={hr} cy={hy - 0.6 * u} r={0.08 * u} fill="#6b4423" />
+    </g>
+  ),
 };

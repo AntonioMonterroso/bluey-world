@@ -77,6 +77,17 @@ export const WEAR_ITEMS: WearItem[] = [
   w("feet", "zapatos", "Zapatos", 30),
   w("feet", "botas", "Botas", 45),
   w("feet", "pantuflas", "Pantuflas", 35),
+  w("feet", "tenis", "Tenis", 40),
+  w("feet", "sandalias", "Sandalias", 30),
+  w("feet", "lluvia", "Botas de lluvia", 45),
+
+  w("head", "lana", "Gorro de lana", 35),
+  w("head", "paja", "Sombrero de paja", 45),
+  w("neck", "panuelo", "Pañuelo", 25),
+  w("body", "overol", "Overol", 55),
+  w("body", "sudadera", "Sudadera", 60),
+  w("hand", "helado", "Helado", 30),
+  w("hand", "girasol", "Girasol", 30),
 
   w("back", "noche", "Noche estrellada", 50),
   w("back", "atardecer", "Atardecer", 50),
