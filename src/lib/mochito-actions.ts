@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { CARPENTRY_COINS, MARSH_COINS, PROJECTS, tortillaCoins, type ProjectId } from "@/lib/mochito-extra-18";
 import { BEATS, FLOAT_SHAPES, HONEYS, SHELF_FLOATS, TRAILS, beeCoins, hikeCoins, paradeCoins, LAUNDRY_COINS, type Float, type HoneyId, type TrailId } from "@/lib/mochito-extra-17";
 import { FISHES as CATCH_FISH, MAGIC_COINS, PLANETS, ROBOT_COINS, SHELF_ROBOTS, fishCoins, planetCoins, type FishId as CatchId, type PlanetId, type Robot } from "@/lib/mochito-extra-16";
 import { BIRDS, DANCES, BIKE_STOPS, ICE_ORDERS, birdCoins, bikeCoins, danceCoins, iceCoins, type BirdId, type DanceId, type HouseColor } from "@/lib/mochito-extra-15";
@@ -67,6 +68,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     icePerfect: p.mochito_icecream?.perfect ?? 0, bikeSafe: p.mochito_bike?.safe ?? 0, dancesLearned: Object.values(p.mochito_dance?.learned ?? {}).filter((n) => (n ?? 0) > 0).length,
     birdKinds: Object.values(p.mochito_birdhouse?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
     peakKinds: Object.values(p.mochito_hike?.peaks ?? {}).filter((n) => (n ?? 0) > 0).length, laundryPerfect: p.mochito_laundry?.perfect ?? 0,
+    projectKinds: Object.values(p.mochito_carpentry?.built ?? {}).filter((n) => (n ?? 0) > 0).length, marshPerfect: p.mochito_marsh?.perfect ?? 0,
+    tortillaPerfect: p.mochito_tortilla?.perfect ?? 0, tortillasMade: p.mochito_tortilla?.made ?? 0,
     paradePerfect: p.mochito_parade?.perfect ?? 0, honeyKinds: Object.values(p.mochito_bees?.jars ?? {}).filter((n) => (n ?? 0) > 0).length,
     magicPerfect: p.mochito_magic?.perfect ?? 0, robotPerfect: p.mochito_robot?.perfect ?? 0,
     caughtKinds: Object.values(p.mochito_fishing?.best ?? {}).filter((n) => (n ?? 0) > 0).length, planetKinds: Object.values(p.mochito_planet?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
@@ -1566,5 +1569,50 @@ export async function finishBees(honey: HoneyId, calm: number, jars: number) {
   const coins = beeCoins(calm, jars);
   await writeAwards([{ id: `mochito-apicultor:${d}`, kind: "mochito", label: "Visita al apicultor", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("bees");
+  return { ...r, coins };
+}
+
+// ── Carpintería, malvaviscos en el volcán y tortillería ─────────────
+
+/** Terminó el mueble de la carpintería (uno al día). */
+export async function finishCarpentry(project: ProjectId, exact: number, pieces: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_carpentry?.last === d) return null;
+  const c = p.mochito_carpentry;
+  const built = { ...c?.built, [project]: (c?.built?.[project] ?? 0) + 1 };
+  await updateProfile({ mochito_carpentry: { last: d, built, exact: (c?.exact ?? 0) + (exact === pieces ? 1 : 0) }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "carpentry", project: PROJECTS.find((x) => x.id === project)!.lo, exact, pieces })) });
+  const coins = CARPENTRY_COINS + exact;
+  await writeAwards([{ id: `mochito-carpinteria:${d}`, kind: "mochito", label: "Carpintería", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("carpentry");
+  return { ...r, coins };
+}
+
+/** Terminó la tarde de malvaviscos en el volcán. */
+export async function finishMarsh(right: number, burnt: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_marsh?.last === d) return null;
+  const m = p.mochito_marsh;
+  await updateProfile({ mochito_marsh: { last: d, trips: (m?.trips ?? 0) + 1, perfect: (m?.perfect ?? 0) + (right === 4 ? 1 : 0) }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "marsh", right, burnt })) });
+  const coins = MARSH_COINS + right;
+  await writeAwards([{ id: `mochito-malvaviscos:${d}`, kind: "mochito", label: "Malvaviscos en el volcán", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("marsh");
+  return { ...r, coins };
+}
+
+/** Cerró la tortillería del día. */
+export async function finishTortilla(good: number, burnt: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_tortilla?.last === d) return null;
+  const t = p.mochito_tortilla;
+  await updateProfile({ mochito_tortilla: { last: d, days: (t?.days ?? 0) + 1, perfect: (t?.perfect ?? 0) + (burnt === 0 ? 1 : 0), made: (t?.made ?? 0) + good }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "tortilla", good, burnt })) });
+  const coins = tortillaCoins(good, burnt);
+  await writeAwards([{ id: `mochito-tortilleria:${d}`, kind: "mochito", label: "Tortillería", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("tortilla");
   return { ...r, coins };
 }

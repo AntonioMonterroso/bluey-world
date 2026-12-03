@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeftRight, CalendarDays, Mountain, WashingMachine, Hexagon, WandSparkles, Bot, FishSymbol, Orbit, Code, Shuffle, Music4, ChartPie, IceCreamCone, Bike, Music2, Bird, CaseSensitive, Earth, Eye, Amphora, Pizza as PizzaIcon, PersonStanding, FlipHorizontal2, Scale, SearchX, Sailboat, Umbrella, VenetianMask, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, FlaskConical, Paintbrush, Candy, Zap, Sigma, ChessKnight, Music, Sofa, Package, Droplet, TestTubes, Network, Library, Snowflake, Spline, ArrowUpDown, Disc, Minus, PawPrint, Clapperboard, FireExtinguisher, CloudSun, Bean, Move, Lightbulb, CircleDashed, Tractor, Telescope, Waves, SprayCan, ShoppingBasket, Sandwich, CarFront, Contrast, Rainbow, Waypoints, Image as ImageIcon, Wind as WindIcon, Shell as ShellIcon, Flashlight, House, Grid2x2, SquareDot, Ship, Worm, Baby, Drama, Recycle, Wrench, Shovel as ShovelIcon, RectangleHorizontal as Domino, Crown as CrownIcon, Bone as BoneIcon, Smile, TreeDeciduous, FerrisWheel, Cake as CakeIcon, Columns4, Calculator, Dices, Scissors as ScissorsIcon, Cat, Mail as MailIcon, Tent, GlassWater, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Armchair, ChefHat, GraduationCap, Map as MapIcon, Hash, Layers, Cylinder, Target as TargetIcon, Drum, TrainFront, Fish, Disc3, SearchCheck, Type, Sprout, Scissors, Luggage, PartyPopper, BookOpen, CloudRain, Leaf, Palette, Puzzle, Route, Stethoscope, Sun, Trophy, Wind, Award, Check, Star, Target, BookHeart, Cake, Gift, Moon, Bath, Bell, Bone, Camera, Coins, Cookie, Dog, Droplets, Flower2, Footprints, Gamepad2, Hand, Heart, Home, Lock, Shirt, Sparkles, TreePine, Users, Wand2 } from "lucide-react";
+import { Hammer, Flame, Wheat, Grid3x3 as CrossIcon, TextQuote, Ruler, Link2, ChartColumn, ArrowLeftRight, CalendarDays, Mountain, WashingMachine, Hexagon, WandSparkles, Bot, FishSymbol, Orbit, Code, Shuffle, Music4, ChartPie, IceCreamCone, Bike, Music2, Bird, CaseSensitive, Earth, Eye, Amphora, Pizza as PizzaIcon, PersonStanding, FlipHorizontal2, Scale, SearchX, Sailboat, Umbrella, VenetianMask, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, FlaskConical, Paintbrush, Candy, Zap, Sigma, ChessKnight, Music, Sofa, Package, Droplet, TestTubes, Network, Library, Snowflake, Spline, ArrowUpDown, Disc, Minus, PawPrint, Clapperboard, FireExtinguisher, CloudSun, Bean, Move, Lightbulb, CircleDashed, Tractor, Telescope, Waves, SprayCan, ShoppingBasket, Sandwich, CarFront, Contrast, Rainbow, Waypoints, Image as ImageIcon, Wind as WindIcon, Shell as ShellIcon, Flashlight, House, Grid2x2, SquareDot, Ship, Worm, Baby, Drama, Recycle, Wrench, Shovel as ShovelIcon, RectangleHorizontal as Domino, Crown as CrownIcon, Bone as BoneIcon, Smile, TreeDeciduous, FerrisWheel, Cake as CakeIcon, Columns4, Calculator, Dices, Scissors as ScissorsIcon, Cat, Mail as MailIcon, Tent, GlassWater, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Armchair, ChefHat, GraduationCap, Map as MapIcon, Hash, Layers, Cylinder, Target as TargetIcon, Drum, TrainFront, Fish, Disc3, SearchCheck, Type, Sprout, Scissors, Luggage, PartyPopper, BookOpen, CloudRain, Leaf, Palette, Puzzle, Route, Stethoscope, Sun, Trophy, Wind, Award, Check, Star, Target, BookHeart, Cake, Gift, Moon, Bath, Bell, Bone, Camera, Coins, Cookie, Dog, Droplets, Flower2, Footprints, Gamepad2, Hand, Heart, Home, Lock, Shirt, Sparkles, TreePine, Users, Wand2 } from "lucide-react";
 import { DressedImage } from "@/components/dressed-image";
 import { MochitoFigure } from "@/components/mochito-figure";
 import { goTo, type MochitoGoto } from "@/lib/mochito-goto";
@@ -36,6 +36,7 @@ import { BoatScene, ButterflyScene, CostumeScene, RainScene } from "@/components
 import { GrandScene, PizzaScene, PotteryScene, YogaScene } from "@/components/mochito-care-16";
 import { FishingScene, MagicScene, PlanetScene, RobotScene } from "@/components/mochito-care-18";
 import { BeesScene, HikeScene, LaundryScene, ParadeScene } from "@/components/mochito-care-19";
+import { CarpentryScene, MarshScene, TortillaScene } from "@/components/mochito-care-20";
 import { BikeScene, BirdhouseScene, DanceScene, IceCreamScene } from "@/components/mochito-care-17";
 import { BeachScene, ChoresScene, KiteScene, SleepoverScene } from "@/components/mochito-care-8";
 import { choresOf } from "@/lib/mochito-extra-6";
@@ -153,6 +154,11 @@ const GAMES: { goto: MochitoGoto; name: string; icon: typeof Bone }[] = [
   { goto: "juego:opuestos", name: "Opuestos", icon: ArrowLeftRight },
   { goto: "juego:calendario", name: "Calendario", icon: CalendarDays },
   { goto: "juego:silabas", name: "Sílabas", icon: Hand },
+  { goto: "juego:crucigrama", name: "Crucigrama", icon: CrossIcon },
+  { goto: "juego:oracion", name: "Oraciones", icon: TextQuote },
+  { goto: "juego:mide", name: "¿Cuánto mide?", icon: Ruler },
+  { goto: "juego:encadena", name: "Encadena", icon: Link2 },
+  { goto: "juego:grafica", name: "Gráfica", icon: ChartColumn },
 ];
 
 const WEATHER_ICON: Record<Weather, typeof Sun> = { sol: Sun, lluvia: CloudRain, viento: Wind, hojas: Leaf };
@@ -189,7 +195,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
   const [practice, setPractice] = useState<Record<string, number>>({});
   const [games, setGames] = useState(false);
   const [bath, setBath] = useState(false);
-  const [scene, setScene] = useState<"vet" | "story" | "show" | "garden" | "salon" | "trip" | "party" | "room" | "street" | "school" | "bake" | "buddy" | "mail" | "camp" | "stand" | "teeth" | "tree" | "fair" | "fbday" | "daycare" | "theater" | "clean" | "workshop" | "kite" | "beach" | "sleep" | "chores" | "market" | "dig" | "picnic" | "derby" | "farm" | "night" | "pool" | "carwash" | "zoo" | "cinema" | "fire" | "balloon" | "library" | "museum" | "aquarium" | "snow" | "shop" | "train" | "music" | "fort" | "circus" | "science" | "mural" | "agility" | "boat" | "rain" | "butterfly" | "costume" | "grand" | "pottery" | "pizza" | "yoga" | "icecream" | "bike" | "dance" | "birdhouse" | "magic" | "robot" | "fishing" | "planet" | "hike" | "laundry" | "parade" | "bees" | null>(null);
+  const [scene, setScene] = useState<"vet" | "story" | "show" | "garden" | "salon" | "trip" | "party" | "room" | "street" | "school" | "bake" | "buddy" | "mail" | "camp" | "stand" | "teeth" | "tree" | "fair" | "fbday" | "daycare" | "theater" | "clean" | "workshop" | "kite" | "beach" | "sleep" | "chores" | "market" | "dig" | "picnic" | "derby" | "farm" | "night" | "pool" | "carwash" | "zoo" | "cinema" | "fire" | "balloon" | "library" | "museum" | "aquarium" | "snow" | "shop" | "train" | "music" | "fort" | "circus" | "science" | "mural" | "agility" | "boat" | "rain" | "butterfly" | "costume" | "grand" | "pottery" | "pizza" | "yoga" | "icecream" | "bike" | "dance" | "birdhouse" | "magic" | "robot" | "fishing" | "planet" | "hike" | "laundry" | "parade" | "bees" | "carpentry" | "marsh" | "tortilla" | null>(null);
   const [walk, setWalk] = useState<{ phase: "going" | "done"; find?: Awaited<ReturnType<typeof mochitoWalk>> } | null>(null);
   const walkRef = useRef<{ arrived: boolean; find?: Awaited<ReturnType<typeof mochitoWalk>> }>({ arrived: false });
   const did = useMochitoDid(open ? now : 0);
@@ -353,7 +359,13 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
 
         {tab === "cuidar" && (
           <div role="tabpanel" className="flex flex-col gap-4">
-            {scene === "hike" ? (
+            {scene === "carpentry" ? (
+              <CarpentryScene day={dayKey(now)} shop={profile.mochito_carpentry} onLine={setLine} onClose={() => setScene(null)} />
+            ) : scene === "marsh" ? (
+              <MarshScene day={dayKey(now)} marsh={profile.mochito_marsh} onLine={setLine} onClose={() => setScene(null)} />
+            ) : scene === "tortilla" ? (
+              <TortillaScene day={dayKey(now)} shop={profile.mochito_tortilla} onLine={setLine} onClose={() => setScene(null)} />
+            ) : scene === "hike" ? (
               <HikeScene day={dayKey(now)} hike={profile.mochito_hike} onLine={setLine} onClose={() => setScene(null)} />
             ) : scene === "laundry" ? (
               <LaundryScene day={dayKey(now)} laundry={profile.mochito_laundry} onLine={setLine} onClose={() => setScene(null)} />
@@ -602,6 +614,9 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
                   <button type="button" className={cn(action, profile.mochito_laundry?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("laundry"); sfx("click"); setLine(profile.mochito_laundry?.last === dayKey(now) ? "La ropa sigue secándose al sol." : "¿Lavamos la ropa? Yo busco los calcetines perdidos."); }}><WashingMachine className="size-6 text-primary" aria-hidden /> Lavandería</button>
                   <button type="button" className={cn(action, profile.mochito_parade?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("parade"); sfx("click"); setLine(profile.mochito_parade?.last === dayKey(now) ? "¿Vemos las carrozas que armamos?" : "¡Hoy hay desfile de carnaval! ¿Armamos la carroza?"); }}><PartyPopper className="size-6 text-primary" aria-hidden /> Desfile</button>
                   <button type="button" className={cn(action, profile.mochito_bees?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("bees"); sfx("click"); setLine(profile.mochito_bees?.last === dayKey(now) ? "¿Vemos la despensa de miel?" : "¿Visitamos al apicultor? Prometo no meter la nariz en la colmena."); }}><Hexagon className="size-6 text-primary" aria-hidden /> Apicultor</button>
+                  <button type="button" className={cn(action, profile.mochito_carpentry?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("carpentry"); sfx("click"); setLine(profile.mochito_carpentry?.last === dayKey(now) ? "¿Vemos los muebles que hemos armado?" : "¿Vamos a la carpintería? Yo detengo la tabla."); }}><Hammer className="size-6 text-primary" aria-hidden /> Carpintería</button>
+                  <button type="button" className={cn(action, profile.mochito_marsh?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("marsh"); sfx("click"); setLine(profile.mochito_marsh?.last === dayKey(now) ? "Todavía tengo malvavisco en los bigotes." : "¿Asamos malvaviscos en el volcán? Ya llevo los palitos."); }}><Flame className="size-6 text-primary" aria-hidden /> Malvaviscos</button>
+                  <button type="button" className={cn(action, profile.mochito_tortilla?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("tortilla"); sfx("click"); setLine(profile.mochito_tortilla?.last === dayKey(now) ? "La tortillería ya cerró por hoy." : "¿Abrimos la tortillería? ¡Huele a comal calientito!"); }}><Wheat className="size-6 text-primary" aria-hidden /> Tortillería</button>
                   <button type="button" className={action} onClick={talk}><Sparkles className="size-6 text-primary" aria-hidden /> Otra frase</button>
                 </div>
                 {games && (
