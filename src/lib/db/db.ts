@@ -105,6 +105,10 @@ export interface Profile extends SyncRow {
   mochito_carpentry?: import("../mochito-extra-18").Carpentry; // carpintería: muebles armados
   mochito_marsh?: import("../mochito-extra-18").Marsh; // malvaviscos en el volcán: tardes perfectas
   mochito_tortilla?: import("../mochito-extra-18").Tortilla; // tortillería: tortillas hechas
+  mochito_lighthouse?: import("../mochito-extra-19").Lighthouse; // faro: barcos guiados
+  mochito_plushie?: import("../mochito-extra-19").PlushHospital; // hospital de peluches: peluches curados
+  mochito_moving?: import("../mochito-extra-19").Moving; // mudanza: mudanzas perfectas
+  mochito_radio?: import("../mochito-extra-19").Radio; // radio: canciones que sonaron
   mochito_birdhouse?: import("../mochito-extra-15").Birdhouse; // casita para pájaros: aves que llegaron
   mochito_grand?: import("../mochito-extra-14").Grand; // visita a los abuelos: último día y recetas horneadas
   mochito_pottery?: import("../mochito-extra-14").Pottery; // cerámica: último día y estante de piezas

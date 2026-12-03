@@ -98,7 +98,7 @@ export type LogEvent =
   | { kind: "grand"; recipe: string } | { kind: "pottery"; piece: string; stars: number } | { kind: "pizza"; right: number; golden: number } | { kind: "yoga"; poses: number; calm: boolean }
   | { kind: "icecream"; right: number; cold: number } | { kind: "bike"; right: number } | { kind: "dance"; name: string; perfect: boolean } | { kind: "birdhouse"; birds: string[] }
   | { kind: "magic"; stars: number } | { kind: "robot"; tasks: number } | { kind: "fishing"; fish: string[] } | { kind: "planet"; planets: string[] } | { kind: "hike"; peak: string; missing: number } | { kind: "laundry"; stars: number } | { kind: "parade"; shape: string; hits: number } | { kind: "bees"; honey: string; jars: number }
-  | { kind: "carpentry"; project: string; exact: number; pieces: number } | { kind: "marsh"; right: number; burnt: number } | { kind: "tortilla"; good: number; burnt: number };
+  | { kind: "carpentry"; project: string; exact: number; pieces: number } | { kind: "marsh"; right: number; burnt: number } | { kind: "tortilla"; good: number; burnt: number } | { kind: "lighthouse"; saved: number } | { kind: "plushie"; names: string[]; cured: number } | { kind: "moving"; stars: number } | { kind: "radio"; song: string; total: number };
 
 const listOf = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}`);
 
@@ -177,6 +177,10 @@ export function logLine(ev: LogEvent): string {
     case "carpentry": return `En la carpintería armamos ${ev.project}${ev.exact === ev.pieces ? " con todos los cortes exactos" : ` y ${ev.exact} de ${ev.pieces} cortes salieron exactos`}.`;
     case "marsh": return `Asamos malvaviscos en el volcán: ${ev.right} de 4 amigos lo recibieron como lo pidieron${ev.burnt ? ` y se nos ${ev.burnt === 1 ? "quemó uno" : `quemaron ${ev.burnt}`}` : ""}.`;
     case "tortilla": return `Atendimos la tortillería: salieron ${ev.good} ${ev.good === 1 ? "tortilla calientita" : "tortillas calientitas"}${ev.burnt ? ` y se quemaron ${ev.burnt}` : " y ninguna se quemó"}.`;
+    case "lighthouse": return `Cuidamos el faro de noche y guiamos ${ev.saved} ${ev.saved === 1 ? "barco" : "barcos"} lejos de las rocas.`;
+    case "plushie": return `Atendimos el hospital de peluches: curamos a ${listOf(ev.names.map((x) => x.toLowerCase()))}${ev.cured === ev.names.length ? " a la primera" : ""}.`;
+    case "moving": return ev.stars === 3 ? "Ayudamos con una mudanza: todo en su caja, lo frágil marcado y no se rompió nada." : "Ayudamos con una mudanza. ¡Cuántas cajas!";
+    case "radio": return `Hicimos un programa en radio Mochito y sonó «${ev.song}».`;
     case "bees": return ev.jars ? `Visitamos al apicultor y llenamos ${ev.jars} ${ev.jars === 1 ? "frasco" : "frascos"} de ${ev.honey.toLowerCase()}.` : `Visitamos al apicultor. Los frascos se derramaron, pero probamos ${ev.honey.toLowerCase()}.`;
     case "birdhouse": return ev.birds.length ? `Armamos una casita para pájaros y llegaron ${listOf(ev.birds.map((x) => x.toLowerCase()))}.` : "Armamos una casita para pájaros. Pronto llegarán vecinos con plumas.";
     case "grand": return `Visitamos a los abuelos: regamos el jardín, armamos una foto vieja y horneamos ${ev.recipe.toLowerCase()} con la abuela.`;

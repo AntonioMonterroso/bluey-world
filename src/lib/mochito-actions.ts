@@ -12,6 +12,7 @@ import {
   type CourseId, type RoomSlot, type Treasure, type Treat,
 } from "@/lib/mochito-extra-2";
 import type { GameEvent } from "@/lib/db/db";
+import { LIGHTHOUSE_COINS, MOVING_COINS, PLUSHIES, PLUSH_COINS, RADIO_COINS, SONGS as RADIO_SONGS, type PlushId, type SongId as RadioSongId } from "@/lib/mochito-extra-19";
 import { CARPENTRY_COINS, MARSH_COINS, PROJECTS, tortillaCoins, type ProjectId } from "@/lib/mochito-extra-18";
 import { BEATS, FLOAT_SHAPES, HONEYS, SHELF_FLOATS, TRAILS, beeCoins, hikeCoins, paradeCoins, LAUNDRY_COINS, type Float, type HoneyId, type TrailId } from "@/lib/mochito-extra-17";
 import { FISHES as CATCH_FISH, MAGIC_COINS, PLANETS, ROBOT_COINS, SHELF_ROBOTS, fishCoins, planetCoins, type FishId as CatchId, type PlanetId, type Robot } from "@/lib/mochito-extra-16";
@@ -69,6 +70,8 @@ export function medalInputOf(p: Partial<typeof DEFAULT_PROFILE>): MedalInput {
     birdKinds: Object.values(p.mochito_birdhouse?.seen ?? {}).filter((n) => (n ?? 0) > 0).length,
     peakKinds: Object.values(p.mochito_hike?.peaks ?? {}).filter((n) => (n ?? 0) > 0).length, laundryPerfect: p.mochito_laundry?.perfect ?? 0,
     projectKinds: Object.values(p.mochito_carpentry?.built ?? {}).filter((n) => (n ?? 0) > 0).length, marshPerfect: p.mochito_marsh?.perfect ?? 0,
+    shipsSaved: p.mochito_lighthouse?.saved ?? 0, plushKinds: Object.values(p.mochito_plushie?.healed ?? {}).filter((n) => (n ?? 0) > 0).length,
+    movingPerfect: p.mochito_moving?.perfect ?? 0, songKinds: Object.values(p.mochito_radio?.played ?? {}).filter((n) => (n ?? 0) > 0).length,
     tortillaPerfect: p.mochito_tortilla?.perfect ?? 0, tortillasMade: p.mochito_tortilla?.made ?? 0,
     paradePerfect: p.mochito_parade?.perfect ?? 0, honeyKinds: Object.values(p.mochito_bees?.jars ?? {}).filter((n) => (n ?? 0) > 0).length,
     magicPerfect: p.mochito_magic?.perfect ?? 0, robotPerfect: p.mochito_robot?.perfect ?? 0,
@@ -1614,5 +1617,67 @@ export async function finishTortilla(good: number, burnt: number) {
   const coins = tortillaCoins(good, burnt);
   await writeAwards([{ id: `mochito-tortilleria:${d}`, kind: "mochito", label: "Tortillería", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("tortilla");
+  return { ...r, coins };
+}
+
+// ── Faro, hospital de peluches, mudanza y radio ─────────────────────
+
+/** Terminó la noche en el faro (una al día). */
+export async function finishLighthouse(saved: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_lighthouse?.last === d) return null;
+  const h = p.mochito_lighthouse;
+  await updateProfile({ mochito_lighthouse: { last: d, nights: (h?.nights ?? 0) + 1, saved: (h?.saved ?? 0) + saved }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "lighthouse", saved })) });
+  const coins = LIGHTHOUSE_COINS + saved;
+  await writeAwards([{ id: `mochito-faro:${d}`, kind: "mochito", label: "Visita al faro", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("lighthouse");
+  return { ...r, coins };
+}
+
+/** Terminó el turno en el hospital de peluches (uno al día). */
+export async function finishPlush(patients: PlushId[], cured: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_plushie?.last === d) return null;
+  const h = p.mochito_plushie;
+  const healed = { ...h?.healed };
+  const fresh = patients.filter((x) => !(healed[x] ?? 0)).length;
+  for (const x of patients) healed[x] = (healed[x] ?? 0) + 1;
+  await updateProfile({ mochito_plushie: { last: d, days: (h?.days ?? 0) + 1, healed }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "plushie", names: patients.map((x) => PLUSHIES.find((y) => y.id === x)!.name), cured })) });
+  const coins = PLUSH_COINS + cured + fresh;
+  await writeAwards([{ id: `mochito-peluches:${d}`, kind: "mochito", label: "Hospital de peluches", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("plushie");
+  return { ...r, coins };
+}
+
+/** Terminó la mudanza (una al día). */
+export async function finishMoving(stars: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_moving?.last === d) return null;
+  const m = p.mochito_moving;
+  await updateProfile({ mochito_moving: { last: d, moves: (m?.moves ?? 0) + 1, perfect: (m?.perfect ?? 0) + (stars === 3 ? 1 : 0) }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "moving", stars })) });
+  const coins = MOVING_COINS + stars;
+  await writeAwards([{ id: `mochito-mudanza:${d}`, kind: "mochito", label: "Día de mudanza", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("moving");
+  return { ...r, coins };
+}
+
+/** Terminó el programa de radio (uno al día): la canción queda en la lista. */
+export async function finishRadio(song: RadioSongId, total: number) {
+  const now = Date.now();
+  const d = dayKey(now);
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_radio?.last === d) return null;
+  const m = p.mochito_radio;
+  const played = { ...m?.played, [song]: (m?.played?.[song] ?? 0) + 1 };
+  await updateProfile({ mochito_radio: { last: d, shows: (m?.shows ?? 0) + 1, played }, mochito_log: appendLog(p.mochito_log, now, logLine({ kind: "radio", song: RADIO_SONGS.find((s) => s.id === song)!.name, total })) });
+  const coins = RADIO_COINS + total;
+  await writeAwards([{ id: `mochito-radio:${d}`, kind: "mochito", label: "Estudio de radio", xp: 0, coins, at: now }], await db.game_events.toArray());
+  const r = await mochitoDo("radio");
   return { ...r, coins };
 }

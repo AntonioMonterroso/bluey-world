@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TextQuote, Ruler, Link2, ChartColumn, ArrowLeftRight, CalendarDays, Hand, Code, Shuffle, Music4, ChartPie, CaseSensitive, Snowflake, Earth, Eye, FlipHorizontal2, Scale, Sailboat, SearchX, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
+import { Boxes, Cookie, Compass, CircleQuestionMark, TextQuote, Ruler, Link2, ChartColumn, ArrowLeftRight, CalendarDays, Hand, Code, Shuffle, Music4, ChartPie, CaseSensitive, Snowflake, Earth, Eye, FlipHorizontal2, Scale, Sailboat, SearchX, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, Candy, Zap, Sigma, ChessKnight, Package, Droplet, TestTubes, Network, Spline, ArrowUpDown, Disc, Minus, Bean, Move, Lightbulb, CircleDashed, Contrast, Rainbow, Waypoints, Image as ImageIcon, Grid2x2, SquareDot, Ship, Worm, Shovel, RectangleHorizontal as Domino, Crown, Columns4, Calculator, Dices, Scissors, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Hash, Layers, Cylinder, Target, TrainFront, Drum, Fish, Disc3, SearchCheck, Type, Palette, Puzzle, Route, CloudRain, Bone, Brain, ChefHat, Music, ScanSearch, CircleDot, Grid3x3, Dog, EyeOff, Footprints, LayoutGrid, Wand2, Cake, Coins, ListOrdered, Search, ShoppingBasket, Timer, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CakeGame } from "@/components/cake-game";
 import { GuessGame, MemoryGame, Result, StepsGame, type Play } from "@/components/mini-games";
@@ -26,6 +26,7 @@ import { CountGame, IceGame, LettersGame, MapGame } from "@/components/mochito-g
 import { ChangeGame as WhatChangedGame, FractionGame, ProgramGame, RhymeGame } from "@/components/mochito-games-23";
 import { CalendarGame, OppositesGame, PayGame, SyllableGame } from "@/components/mochito-games-24";
 import { ChainGame, CrosswordGame, GraphGame, MeasureGame, SentenceGame } from "@/components/mochito-games-25";
+import { CompassGame, GroupsGame, RiddleGame, SubtractGame } from "@/components/mochito-games-26";
 import { BoxesGame, ShipsGame, SudokuGame, WormGame } from "@/components/mochito-games-13";
 import { BonesGame, CheckersGame, DominoGame, MolesGame } from "@/components/mochito-games-12";
 import { ConnectFourGame, LaddersGame, RpsGame, SumsGame } from "@/components/mochito-games-11";
@@ -132,6 +133,10 @@ const LIST: { id: MiniGame; text: string; icon: typeof Brain }[] = [
   { id: "mide", text: "Mide con huesitos o con la regla.", icon: Ruler },
   { id: "encadena", text: "Cada palabra empieza con la última sílaba de la otra.", icon: Link2 },
   { id: "grafica", text: "Cuenta, sube las barras y lee tu gráfica.", icon: ChartColumn },
+  { id: "grupos", text: "Platos con los mismos huesitos: cuenta de grupo en grupo.", icon: Boxes },
+  { id: "restas", text: "Tacha las galletas que se comió Mochito.", icon: Cookie },
+  { id: "brujula", text: "Norte, sur, este y oeste en el mapa.", icon: Compass },
+  { id: "adivinanzas", text: "Lee la adivinanza y escoge el dibujo.", icon: CircleQuestionMark },
   { id: "pasos", text: "Pon en orden los pasos de tus recetas.", icon: ListOrdered },
   { id: "memoria", text: "Encuentra las parejas de ingredientes.", icon: Brain },
   { id: "adivina", text: "Pistas de ingredientes y a adivinar.", icon: Search },
@@ -265,6 +270,10 @@ function Inner() {
   if (game === "mide") return <MeasureGame key={k} play={play} onExit={exit} />;
   if (game === "encadena") return <ChainGame key={k} play={play} onExit={exit} />;
   if (game === "grafica") return <GraphGame key={k} play={play} onExit={exit} />;
+  if (game === "grupos") return <GroupsGame key={k} play={play} onExit={exit} />;
+  if (game === "restas") return <SubtractGame key={k} play={play} onExit={exit} />;
+  if (game === "brujula") return <CompassGame key={k} play={play} onExit={exit} />;
+  if (game === "adivinanzas") return <RiddleGame key={k} play={play} onExit={exit} />;
   if (game === "cuenta") return <CountGame key={k} play={play} onExit={exit} />;
 
   return (
