@@ -148,6 +148,17 @@ async function snapshot(stage: HTMLElement, caption: string) {
 /** La foto de recuerdo: tú, Mochito y tus invitados en la fiesta. Con `save`, se guarda sola en el álbum de Mochito (una vez). */
 export function SouvenirPhoto({ s, now, name, character, outfit, save }: { s: CumpleState; now: number; name?: string; character: string; outfit?: Record<string, string>; save: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(1);
+  useEffect(() => {
+    const box = stage.current, r = row.current;
+    if (!box || !r) return;
+    const measure = () => setFit(Math.min(1, (box.clientWidth - 16) / Math.max(1, r.scrollWidth)));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box); ro.observe(r);
+    return () => ro.disconnect();
+  }, []);
   const [saved, setSaved] = useState<"no" | "si" | "error">("no");
   const guests = (s.invited ?? []).map((id) => FRIENDS.find((f) => f.id === id)).filter((f): f is (typeof FRIENDS)[number] => !!f).slice(0, 4);
   const year = new Date(now).getFullYear();
@@ -171,11 +182,13 @@ export function SouvenirPhoto({ s, now, name, character, outfit, save }: { s: Cu
         </svg>
         <span className="absolute left-2 top-10 block h-20 sm:h-24"><KitBalloon color="rojo" float={false} /></span>
         <span className="absolute right-2 top-12 block h-16 sm:h-20"><KitBalloon color="azul" float={false} /></span>
-        <div className="absolute inset-x-0 bottom-2 flex items-end justify-center gap-1 px-2">
+        <div className="absolute inset-x-0 bottom-2 flex justify-center">
+        <div ref={row} className="flex w-max items-end gap-1" style={{ transform: `scale(${fit})`, transformOrigin: "50% 100%" }}>
           <span className="block h-28 shrink-0 sm:h-32"><DressedImage char={character} outfit={{ ...outfit, head: "wear:x-corona-cumple" }} className="h-28 sm:h-32" alt="" /></span>
           <span className="block h-24 shrink-0 sm:h-28"><DressedImage char="mochito" outfit={{ head: "wear:fiesta" }} className="h-24 sm:h-28" alt="" /></span>
           <span className="block h-20 w-20 shrink-0"><KitCake cake={s.cake ?? { flavor: "vainilla", frosting: "rosa", top: "chispas", tiers: 2 }} name={name} candles={3} lit={[true, true, true]} /></span>
           {guests.map((f) => <span key={f.id} className={cn("block shrink-0", f.art ? "h-16 w-11 sm:h-20 sm:w-14" : "size-12 sm:size-14")}><PuppyArt friend={f} /></span>)}
+        </div>
         </div>
       </div>
       <figcaption className="text-xs text-muted-foreground" aria-live="polite">
