@@ -2,8 +2,10 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { DressedImage } from "@/components/dressed-image";
+import { MochitoRig } from "@/components/mochito-rig";
 import type { Festive } from "@/lib/mochito-life";
 import type { Groom } from "@/lib/mochito-extra";
+import type { RigAction, RigMood } from "@/lib/mochito-rig";
 import { cn } from "@/lib/utils";
 
 /** Lo que se pone solo en fiestas. Dibujado sobre la cabeza de Mochito (centro 60, arriba 6 en un lienzo de 100×143). */
@@ -92,23 +94,38 @@ export function GroomArt({ g }: { g: Pick<Groom, "style" | "color"> }) {
   }
 }
 
-/** Mochito con su ropa, más lo que se pone solo en fiestas, y con «zzz» cuando duerme. */
-export function MochitoFigure({ outfit, festive, groom, sleeping = false, className, children }: {
-  outfit?: Record<string, string>; festive?: Festive | null; groom?: Pick<Groom, "style" | "color"> | null; sleeping?: boolean; className?: string; children?: React.ReactNode;
+/** Mochito con su ropa, más lo que se pone solo en fiestas, y con «zzz» cuando duerme. Siempre está vivo; mood y action le cambian la cara y el cuerpo. */
+export function MochitoFigure({ outfit, festive, groom, sleeping = false, mood, action, actionKey, onActionEnd, still, className, children }: {
+  outfit?: Record<string, string>; festive?: Festive | null; groom?: Pick<Groom, "style" | "color"> | null; sleeping?: boolean;
+  mood?: RigMood; action?: RigAction | null; actionKey?: number | string; onActionEnd?: (a: RigAction) => void; still?: boolean;
+  className?: string; children?: React.ReactNode;
 }) {
   const reduce = useReducedMotion();
   return (
     <span className={cn("relative inline-block h-full", className)}>
-      <DressedImage char="mochito" outfit={outfit} alt="" className={cn("h-full transition-[filter] duration-500", sleeping && "brightness-[0.82] saturate-[0.85]")} />
-      {(festive || groom) && (
-        <svg viewBox="0 0 100 143" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-          {groom && <GroomArt g={groom} />}
-          {festive && <FestiveArt kind={festive} />}
-        </svg>
-      )}
-      {children}
+      <MochitoRig
+        mood={mood}
+        action={action}
+        actionKey={actionKey}
+        onActionEnd={onActionEnd}
+        sleeping={sleeping}
+        still={still}
+        className={cn("h-full transition-[filter] duration-500", sleeping && "brightness-[0.82] saturate-[0.85]")}
+        behind={outfit && <DressedImage char="mochito" outfit={outfit} part="back" follow />}
+      >
+        {outfit && <DressedImage char="mochito" outfit={outfit} part="front" follow />}
+        {(festive || groom) && (
+          <svg viewBox="0 0 100 143" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+            <g style={{ transform: "var(--mochi-head, none)" }}>
+              {groom && <GroomArt g={groom} />}
+              {festive && <FestiveArt kind={festive} />}
+            </g>
+          </svg>
+        )}
+        {children}
+      </MochitoRig>
       {sleeping && (
-        <span aria-hidden className="pointer-events-none absolute -top-[6%] right-[-10%] flex flex-col items-start font-heading font-semibold text-primary">
+        <span aria-hidden className="pointer-events-none absolute right-[-12%] top-[38%] flex flex-col items-start font-heading font-semibold text-primary">
           {["z", "z", "Z"].map((z, i) => (
             <motion.span
               key={i}

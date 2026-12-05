@@ -883,6 +883,70 @@ ART["wear:x-cumple"] = {
   },
 };
 
+const PARTY_C = ["#d6453d", "#f6c744", "#3f74c4", "#4a9a5b", "#ef7fa6", "#8a63c9"];
+
+ART["wear:x-corona-cumple"] = {
+  layer: "front",
+  render: ({ cx, top, u }) => {
+    const y0 = top + 0.05 * u, hgt = 0.3 * u, w = 0.36 * u;
+    const pts = [-1, -0.5, 0, 0.5, 1].map((k) => cx + k * w);
+    const zig = `M${cx - w} ${y0} L${pts[0]} ${y0 - hgt} L${cx - 0.75 * w} ${y0 - 0.45 * hgt} L${pts[1]} ${y0 - hgt} L${cx - 0.25 * w} ${y0 - 0.45 * hgt} L${pts[2]} ${y0 - 1.15 * hgt} L${cx + 0.25 * w} ${y0 - 0.45 * hgt} L${pts[3]} ${y0 - hgt} L${cx + 0.75 * w} ${y0 - 0.45 * hgt} L${pts[4]} ${y0 - hgt} L${cx + w} ${y0} Z`;
+    return (
+      <g>
+        <path d={zig} {...P} stroke={LINE} strokeWidth={0.3} />
+        <rect x={cx - w} y={y0 - 0.32 * hgt} width={2 * w} height={0.32 * hgt} fill={GOLD} stroke={GOLD_D} strokeWidth={0.3} />
+        {pts.map((x, i) => <circle key={i} cx={x} cy={y0 - (i === 2 ? 1.15 : 1) * hgt} r={0.05 * u} fill={PARTY_C[i]} stroke={LINE} strokeWidth={0.2} />)}
+        {[-0.5, 0, 0.5].map((k, i) => <circle key={k} cx={cx + k * w} cy={y0 - 0.16 * hgt} r={0.035 * u} fill={PARTY_C[i + 2]} />)}
+        <path d={`M${cx - 0.8 * w} ${y0 - 0.6 * hgt} L${cx - 0.6 * w} ${y0 - 0.8 * hgt}`} stroke="#fff" strokeWidth={0.04 * u} strokeLinecap="round" opacity={0.7} />
+      </g>
+    );
+  },
+};
+
+ART["wear:x-matasuegras"] = {
+  layer: "front",
+  render: ({ ex, ey, u }) => {
+    const x0 = ex + 0.02 * u, y0 = ey + 0.3 * u;
+    const x1 = x0 + 0.3 * u, y1 = y0 + 0.04 * u;
+    return (
+      <g stroke={LINE} strokeWidth={0.25}>
+        <path d={`M${x0} ${y0 - 0.025 * u} L${x1} ${y1 - 0.06 * u} L${x1} ${y1 + 0.06 * u} L${x0} ${y0 + 0.025 * u} Z`} fill={GOLD} />
+        <path d={`M${x0 + 0.1 * u} ${y0 - 0.035 * u} V${y0 + 0.04 * u} M${x0 + 0.2 * u} ${y0 - 0.045 * u} V${y0 + 0.055 * u}`} stroke={GOLD_D} strokeWidth={0.03 * u} />
+        <path d={`M${x1} ${y1 - 0.05 * u} H${x1 + 0.34 * u} A${0.1 * u} ${0.1 * u} 0 1 1 ${x1 + 0.34 * u} ${y1 + 0.15 * u} A${0.05 * u} ${0.05 * u} 0 1 1 ${x1 + 0.34 * u} ${y1 + 0.05 * u} H${x1} Z`} {...P} />
+        {[0.08, 0.17, 0.26].map((d) => <rect key={d} x={x1 + d * u} y={y1 - 0.05 * u} width={0.04 * u} height={0.1 * u} fill="#fff" opacity={0.85} stroke="none" />)}
+        <path d={`M${x1 + 0.3 * u} ${y1 - 0.06 * u} l${0.06 * u} ${-0.08 * u} M${x1 + 0.34 * u} ${y1 - 0.04 * u} l${0.1 * u} ${-0.05 * u}`} stroke={PARTY_C[0]} strokeWidth={0.025 * u} strokeLinecap="round" />
+      </g>
+    );
+  },
+};
+
+ART["wear:x-fondo-fiesta"] = {
+  layer: "back",
+  render: ({ W, H }) => {
+    const sag = (t: number) => H * 0.06 + H * 0.08 * 4 * t * (1 - t);
+    return (
+      <g>
+        <ellipse cx={W / 2} cy={H * 0.52} rx={W * 0.62} ry={H * 0.56} fill="#ffe3ec" opacity={0.6} />
+        <path d={`M${-W * 0.05} ${H * 0.06} Q${W / 2} ${H * 0.22} ${W * 1.05} ${H * 0.06}`} stroke="#8a6a4f" strokeWidth={0.4} fill="none" />
+        {Array.from({ length: 11 }, (_, i) => {
+          const t = (i + 0.5) / 11, x = -W * 0.05 + W * 1.1 * t, y = sag(t);
+          return <path key={i} d={`M${x - 3.6} ${y} L${x + 3.6} ${y} L${x} ${y + 7} Z`} fill={PARTY_C[i % PARTY_C.length]} stroke={LINE} strokeWidth={0.2} />;
+        })}
+        {[[6, 0.34, 0], [94, 0.3, 2], [12, 0.24, 4], [88, 0.2, 5]].map(([x, y, c]) => (
+          <g key={x}>
+            <path d={`M${x} ${H * y + 7} q2 ${H * 0.06} -1 ${H * 0.14}`} stroke="#8a6a4f" strokeWidth={0.3} fill="none" />
+            <ellipse cx={x} cy={H * y} rx={5} ry={6.5} fill={PARTY_C[c]} stroke={LINE} strokeWidth={0.2} />
+            <ellipse cx={x - 1.6} cy={H * y - 2.4} rx={1.2} ry={2} fill="#fff" opacity={0.55} />
+          </g>
+        ))}
+        {Array.from({ length: 18 }, (_, i) => (
+          <rect key={i} x={(i * 37) % 96 + 2} y={H * (0.3 + ((i * 23) % 60) / 100)} width={2.4} height={1.2} rx={0.5} fill={PARTY_C[i % PARTY_C.length]} transform={`rotate(${(i * 47) % 180} ${(i * 37) % 96 + 3} ${H * (0.3 + ((i * 23) % 60) / 100)})`} opacity={0.85} />
+        ))}
+      </g>
+    );
+  },
+};
+
 ART["wear:lana"] = {
   layer: "front",
   render: ({ cx, top, u }) => (

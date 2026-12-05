@@ -72,6 +72,23 @@ export function ThingArt({ id, className }: { id: string; className?: string }) 
         <ellipse cx="30" cy="29" rx="7" ry="5" fill="#f0d2b0" />
         <circle cx="24" cy="21" r="2" fill="#3a2a1f" /><circle cx="36" cy="21" r="2" fill="#3a2a1f" /><circle cx="30" cy="27" r="2" fill="#3a2a1f" />
       </>, "0 0 60 60");
+    case "pet:x-balon":
+      return svg(<>
+        <circle cx="30" cy="30" r="26" fill="#ffffff" stroke="#5b5b66" strokeWidth="2" />
+        <path d="M30 20 L39 26.5 L35.5 37 H24.5 L21 26.5 Z" fill="#33333d" />
+        <path d="M30 20 V6 M39 26.5 L52 22 M35.5 37 L43 49 M24.5 37 L17 49 M21 26.5 L8 22" stroke="#5b5b66" strokeWidth="1.6" />
+        <path d="M24 5 L30 4 L36 5 L34 9 H26 Z M51 17 L55 23 L55 30 L50 27 L49 20 Z M5 23 L9 17 L11 20 L10 27 L5 30 Z M18 51 L23 47 L27 52 L24 55 L19 54 Z M42 51 L37 47 L33 52 L36 55 L41 54 Z" fill="#33333d" />
+        <ellipse cx="21" cy="15" rx="6" ry="3" fill="#fff" opacity="0.7" transform="rotate(-30 21 15)" />
+      </>, "0 0 60 60");
+    case "pet:x-cama-pastel":
+      return svg(<>
+        <rect x="5" y="26" width="90" height="28" rx="12" fill="#f4e3b5" stroke="#c9a25e" strokeWidth="2" />
+        <path d="M5 34 Q5 22 17 22 H83 Q95 22 95 34 Q90 40 85 34 Q80 41 74 34 Q68 41 62 34 Q56 41 50 34 Q44 41 38 34 Q32 41 26 34 Q20 41 14 34 Q9 40 5 34 Z" fill="#ef7fa6" stroke="#c95a83" strokeWidth="1.5" />
+        <ellipse cx="50" cy="30" rx="33" ry="6" fill="#fff6f0" />
+        {[18, 30, 44, 58, 70, 82].map((x, i) => <rect key={x} x={x} y={i % 2 ? 46 : 43} width="5" height="2" rx="1" fill={["#3f74c4", "#f6c744", "#4a9a5b", "#8a63c9", "#d6453d", "#3f74c4"][i]} />)}
+        <path d="M86 16 q-5 -1 -4 5 q2 5 4 6 q2 -1 4 -6 q1 -6 -4 -5z" fill="#d6453d" />
+        <path d="M84 16 l2 -3 l2 3" stroke="#4a9a5b" strokeWidth="1.5" fill="none" />
+      </>);
     default:
       return null;
   }

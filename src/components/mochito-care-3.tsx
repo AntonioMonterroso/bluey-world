@@ -560,7 +560,7 @@ export function PartyScene({ party, nextIn, done, friends, outfit, groom, onLine
           {Array.from({ length: 9 }, (_, k) => <path key={k} d={`M${6 + k * 11} ${2 + Math.sin((k + 0.5) / 9 * Math.PI) * 5} l3 6 l3 -6 Z`} fill={colors[k % colors.length]} />)}
         </svg>
         <div className="absolute inset-x-0 bottom-0 h-10 bg-white/70 dark:bg-white/10" aria-hidden />
-        <span className="absolute bottom-2 left-2 block h-32"><MochitoFigure outfit={outfit} groom={groom} festive="cumple" /></span>
+        <span className="absolute bottom-2 left-2 block h-32"><MochitoFigure outfit={outfit} groom={groom} festive="cumple" mood="feliz" action={step === "regalos" ? "sorpresa" : step === "fin" ? "alegria" : null} /></span>
         <span className="absolute bottom-3 left-1/2 block h-20 w-28 -translate-x-1/2">
           <motion.span key={blow} className="block h-full w-full" initial={false} animate={blow && !reduce ? { transform: ["translateX(0px)", "translateX(-2px)", "translateX(2px)", "translateX(0px)"] } : undefined} transition={{ duration: 0.25, ease: EASE_OUT }}>
             {step !== "globos" && step !== "amigos" && <CakeArt color={cakeC} topper={topper} candles={candles} lit={lit} />}

@@ -1,0 +1,12 @@
+MOCHITO | Kit vectorial de animación
+
+00: trazado directo por colores de la imagen original; conserva el aspecto, con pequeñas diferencias del trazado.
+01: reconstrucción editable por grupos SVG, diseñada para separar piezas. No es idéntica píxel a píxel.
+02–05: hojas de referencia, vistas y poses propuestas; las vistas no visibles se han interpretado.
+06: demostración SMIL animada; abrir en un navegador compatible.
+07: esqueleto gráfico, no rig funcional de Blender.
+Piezas: SVG independientes, recorte local. Para montar, usar el archivo 01 con coordenadas y grupos originales.
+Frames: secuencias de referencia vectoriales con fondo transparente. En cada secuencia, todos los frames comparten viewBox.
+Vistas y poses: aproximaciones 2D, no geometría 3D; la perspectiva posterior y poses caninas necesitan revisión artística antes de producción.
+
+Importación: Inkscape/Illustrator permiten editar los trazados y grupos. En After Effects, Illustrator o un motor 2D, configurar los puntos de anclaje y el rig. Para Blender hace falta modelar o extruir y crear armature, pesos y controles.

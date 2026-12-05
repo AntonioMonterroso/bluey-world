@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Cake, Check, Gift, Lock, PartyPopper, Sparkles } from "lucide-react";
+import { CREDIT, Confetti, Fluent, GiftBoxArt, GiftReveal, GiftShelf } from "@/components/cumple-regalos";
 import { DressedImage } from "@/components/dressed-image";
+import type { House } from "@/components/mochito-house";
 import { PuppyArt } from "@/components/puppy-art";
 import { useProfile } from "@/lib/db/profile";
 import {
   AGE_MAX, BALLOONS, BALLOON_COLORS, CAKE_FLAVORS, CAKE_FROSTING, CAKE_TOPS, CANDIES, GARLAND, GIFTS, MIN_GUESTS, PINATAS, PINATA_HITS, PUFFS, PARTY_BONUS, SURPRISES, TASKS, WEEK,
-  candlesFor, cumpleOf, cumpleThisYear, faltan, garlandShuffle, readiness, taskDone, type CumpleState, type TaskId,
+  candlesFor, cumpleOf, cumpleThisYear, faltan, garlandShuffle, pendingItems, readiness, taskDone, type CumpleState, type GiftItem, type TaskId,
 } from "@/lib/cumple";
-import { finishParty, openGift, saveCumple } from "@/lib/cumple-actions";
+import { deliverGifts, finishParty, saveCumple } from "@/lib/cumple-actions";
 import { FRIENDS } from "@/lib/mochito-play";
 import { sfx } from "@/lib/sfx";
 import { useIsClient } from "@/lib/use-is-client";
@@ -43,22 +45,7 @@ const withFecha = (href: string) => {
 };
 
 const CONFETTI_C = ["#d6453d", "#f6c744", "#3f74c4", "#4a9a5b", "#ef7fa6", "#8a63c9"];
-
-/** Confeti que cae una vez. Con movimiento reducido, solo aparece quieto. */
-export function Confetti({ pieces = 36 }: { pieces?: number }) {
-  const reduce = useReducedMotion();
-  const bits = useMemo(() => Array.from({ length: pieces }, (_, i) => ({ x: (i * 37) % 100, d: (i % 7) * 0.12, r: (i * 53) % 360, c: CONFETTI_C[i % CONFETTI_C.length], w: 6 + (i % 3) * 2 })), [pieces]);
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {bits.map((b, i) => (
-        <motion.span key={i} className="absolute top-0 block rounded-sm" style={{ left: `${b.x}%`, width: b.w, height: b.w * 1.6, background: b.c }}
-          initial={reduce ? { opacity: 0 } : { opacity: 1, transform: `translateY(-20px) rotate(${b.r}deg)` }}
-          animate={reduce ? { opacity: 0.9, transform: `translateY(${20 + ((i * 29) % 70)}%) rotate(${b.r}deg)` } : { opacity: [1, 1, 0], transform: [`translateY(-20px) rotate(${b.r}deg)`, `translateY(320px) rotate(${b.r + 360}deg)`] }}
-          transition={reduce ? { duration: 0.3 } : { duration: 2.4, delay: b.d, ease: EASE_OUT }} />
-      ))}
-    </div>
-  );
-}
+export { Confetti };
 
 // ── Tarjeta en Inicio ───────────────────────────────────────────────
 
@@ -330,7 +317,7 @@ function TaskBags({ s, onSave }: { s: CumpleState; onSave: (p: Partial<CumpleSta
 
 // ── La fiesta del 10 ────────────────────────────────────────────────
 
-function Party({ s, now, name, character, outfit, onDone }: { s: CumpleState; now: number; name?: string; character: string; outfit?: Record<string, string>; onDone: () => void }) {
+function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; now: number; name?: string; character: string; outfit?: Record<string, string>; onGift: () => void }) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState<"edad" | "llegan" | "velas" | "pinata" | "regalo" | "fin">(s.party ? "fin" : s.age ? "llegan" : "edad");
   const [age, setAge] = useState(s.age ?? 8);
@@ -361,7 +348,8 @@ function Party({ s, now, name, character, outfit, onDone }: { s: CumpleState; no
   function open() {
     if (sent.current) return;
     sent.current = true;
-    void finishParty(now, age).then((r) => { setPrize(r ?? PARTY_BONUS); sfx("cash"); setStep("fin"); onDone(); });
+    onGift();
+    void finishParty(now, age).then((r) => { setPrize(r ?? PARTY_BONUS); setStep("fin"); });
   }
 
   return (
@@ -419,13 +407,13 @@ function Party({ s, now, name, character, outfit, onDone }: { s: CumpleState; no
       {step === "regalo" && (
         <div className="relative flex flex-col items-center gap-3">
           <p className="text-sm">Mochito te trae el regalo más grande de todos.</p>
-          <button type="button" onClick={open} className="grid size-40 place-items-center rounded-3xl bg-primary text-primary-foreground shadow-lg active:scale-[0.97]" aria-label="Abrir el regalo de cumpleaños"><Gift className="size-20" aria-hidden /></button>
+          <button type="button" onClick={open} className="grid size-44 place-items-center rounded-3xl active:scale-[0.97]" aria-label="Abrir el regalo de cumpleaños"><GiftBoxArt day={WEEK} /></button>
         </div>
       )}
       {step === "fin" && (
         <div className="relative flex flex-col gap-2">
           <p className="text-lg font-semibold">¡Feliz cumpleaños{name ? `, ${name}` : ""}!</p>
-          <p className="text-sm">{prize ? `Ganaste ${prize.coins} monedas y ${prize.xp} de experiencia. ` : ""}Tus amigos se llevaron sus bolsitas y Mochito se comió las migajas del pastel.</p>
+          <p className="text-sm">{prize ? `Ganaste ${prize.coins} monedas y ${prize.xp} de experiencia. ` : ""}Tus amigos se llevaron sus bolsitas y Mochito se comió las migajas del pastel. Tu regalo grande y la foto de recuerdo quedaron en la vitrina.</p>
           <div className="mx-auto h-28 w-36"><CakeArt cake={s.cake} name={name} candles={candlesFor(s.age ?? age)} age={s.age ?? age} /></div>
         </div>
       )}
@@ -438,22 +426,37 @@ function Party({ s, now, name, character, outfit, onDone }: { s: CumpleState; no
 function GiftBox({ day, state, gift, onOpen }: { day: number; state: "abierto" | "listo" | "cerrado"; gift: (typeof GIFTS)[number]; onOpen: () => void }) {
   const big = day === WEEK;
   return (
-    <button type="button" onClick={onOpen} disabled={state !== "listo"} aria-label={`Regalo del ${DATE(day)}: ${state === "abierto" ? `abierto, ${gift.coins} monedas` : state === "listo" ? "listo para abrir" : "todavía no llega"}`}
-      className={cn("relative flex flex-col items-center justify-center gap-1 rounded-2xl border-2 p-2 text-center active:scale-[0.97] disabled:active:scale-100", big ? "col-span-2 sm:col-span-1" : "", state === "listo" ? "border-primary bg-primary/10" : state === "abierto" ? "border-border bg-card" : "border-dashed border-border bg-secondary/40")}>
+    <button type="button" onClick={onOpen} disabled={state === "cerrado"} aria-label={`Regalo del ${DATE(day)}: ${state === "abierto" ? `abierto, ${gift.label}. Tócalo para verlo` : state === "listo" ? "listo para abrir" : "todavía no llega"}`}
+      className={cn("relative flex flex-col items-center justify-center gap-1 rounded-2xl border-2 p-2 text-center active:scale-[0.97] disabled:active:scale-100", big ? "col-span-3 sm:col-span-1" : "", state === "listo" ? "border-primary bg-primary/10" : state === "abierto" ? "border-border bg-card" : "border-dashed border-border bg-secondary/40")}>
       <span className="text-[11px] font-semibold text-muted-foreground">{DATE(day)}</span>
-      {state === "abierto" ? <Check className="size-7 text-[#2f7a3e]" aria-hidden /> : state === "listo" ? <Gift className={cn("text-primary", big ? "size-10" : "size-7")} aria-hidden /> : <Lock className="size-6 text-muted-foreground" aria-hidden />}
-      <span className="text-xs font-semibold">{state === "abierto" ? `+${gift.coins}` : big ? "¡El máximo!" : `Día ${day}`}</span>
+      <span className={cn("relative grid place-items-center", big ? "size-16" : "size-12")}>
+        {state === "abierto" ? <Fluent name={gift.img} className="size-full" /> : <span className={cn("block", state === "cerrado" && "opacity-50 grayscale")} style={{ width: `${70 + day * 4}%` }}><GiftBoxArt day={day} /></span>}
+        {state === "abierto" && <Check className="absolute -right-1 -top-1 size-5 rounded-full bg-[#2f7a3e] p-0.5 text-white" aria-hidden />}
+        {state === "cerrado" && <Lock className="absolute size-5 text-muted-foreground" aria-hidden />}
+      </span>
+      <span className="text-xs font-semibold">{state === "abierto" ? `+${gift.coins}` : state === "listo" ? "¡Ábrelo!" : big ? "¡El máximo!" : `Día ${day}`}</span>
     </button>
   );
 }
 
+const itemsText = (items: GiftItem[]) => items.map((it) => it.name.charAt(0).toLowerCase() + it.name.slice(1)).join(", ");
+
 export function CumplePage() {
   const now = useCumpleNow();
   const { ready, profile } = useProfile();
-  const reduce = useReducedMotion();
   const [openTask, setOpenTask] = useState<TaskId | null>(null);
-  const [reveal, setReveal] = useState<{ day: number; text: string } | null>(null);
-  useEffect(() => { if (!reveal) return; const id = setTimeout(() => setReveal(null), 4000); return () => clearTimeout(id); }, [reveal]);
+  const [reveal, setReveal] = useState<{ day: number; mode: "abrir" | "ver" } | null>(null);
+  const [arrived, setArrived] = useState<GiftItem[]>([]);
+  const justOpened = useRef(new Set<number>());
+  const year = now === null ? 0 : cumpleOf(now).year;
+  const pending = ready && now !== null ? pendingItems(cumpleThisYear(profile.cumple, year)).length : 0;
+  useEffect(() => {
+    if (now === null || pending === 0) return;
+    void deliverGifts(now).then((got) => {
+      const items = got.filter((x) => !justOpened.current.has(x.day)).map((x) => x.item);
+      if (items.length) setArrived((a) => [...a, ...items]);
+    });
+  }, [now, pending]);
   if (now === null || !ready) return null;
 
   const c = cumpleOf(now);
@@ -461,14 +464,14 @@ export function CumplePage() {
   const name = profile.nickname || profile.name || undefined;
   const save = (p: Partial<CumpleState>) => { void saveCumple(now, p); setOpenTask(null); };
 
-  async function claim(day: number) {
-    const g = await openGift(now!, day);
-    if (!g) return;
-    sfx("cash");
-    setReveal({ day, text: `${g.label}: +${g.coins} monedas${g.wear === "wear:fiesta" ? " y un gorro de fiesta para tu vestuario" : g.wear ? " y la Banda de cumpleaños (búscala en el vestuario)" : ""}.` });
-  }
+  const claim = (day: number) => {
+    const mode = (s.gifts ?? []).includes(day) ? "ver" : "abrir";
+    if (mode === "abrir") justOpened.current.add(day);
+    setReveal({ day, mode }); sfx("click");
+  };
 
   const active = c.inWeek || c.after;
+  const closeReveal = () => setReveal(null);
   return (
     <div className="flex flex-col gap-5">
       <section className="relative overflow-hidden rounded-[2rem] bg-[#fff1d6] p-5 dark:bg-[#4a3a1e]">
@@ -490,16 +493,14 @@ export function CumplePage() {
           {GIFTS.map((g, i) => {
             const day = i + 1;
             const state = (s.gifts ?? []).includes(day) ? "abierto" : c.inWeek && day <= c.day ? "listo" : "cerrado";
-            return <GiftBox key={day} day={day} state={state} gift={g} onOpen={() => void claim(day)} />;
+            return <GiftBox key={day} day={day} state={state} gift={g} onOpen={() => claim(day)} />;
           })}
         </div>
-        <AnimatePresence>
-          {reveal && (
-            <motion.p key={reveal.day} initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "scale(0.95)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: EASE_OUT }} className="flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground" role="status">
-              <Sparkles className="size-4 shrink-0" aria-hidden />{reveal.text}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        {arrived.length > 0 && (
+          <p className="flex items-center gap-2 rounded-2xl bg-primary/10 px-4 py-3 text-sm font-semibold" role="status">
+            <Sparkles className="size-4 shrink-0 text-primary" aria-hidden />Llegó lo que traían tus regalos: {itemsText(arrived)}.
+          </p>
+        )}
       </section>
 
       {active && (
@@ -509,7 +510,9 @@ export function CumplePage() {
         </section>
       )}
 
-      {c.isDay && <Party s={s} now={now} name={name} character={profile.character} outfit={profile.outfit} onDone={() => {}} />}
+      {c.isDay && <Party s={s} now={now} name={name} character={profile.character} outfit={profile.outfit} onGift={() => { if (!(s.gifts ?? []).includes(WEEK)) claim(WEEK); }} />}
+
+      {(s.gifts?.length ?? 0) > 0 || active ? <GiftShelf s={s} year={c.year} onView={(day) => setReveal({ day, mode: "ver" })} /> : null}
 
       {(c.inWeek || c.teaser) && (
         <section aria-labelledby="preparativos" className="flex flex-col gap-2">
@@ -551,6 +554,13 @@ export function CumplePage() {
           </ul>
         </section>
       )}
+
+      {reveal && (
+        <GiftReveal key={reveal.day} day={reveal.day} mode={reveal.mode} now={now} s={s} name={name} character={profile.character} outfit={profile.outfit}
+          house={profile.mochito_house as House | undefined} mochitoOutfit={profile.mochito_outfit} onClose={closeReveal} />
+      )}
+
+      <p className="text-center text-xs text-muted-foreground">{CREDIT}.</p>
     </div>
   );
 }

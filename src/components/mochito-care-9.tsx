@@ -429,7 +429,10 @@ export function DerbyScene({ week, derby, friendIds, look, onLine, onClose }: { 
     return (
       <div className="flex flex-col items-center gap-3">
         <p className="text-sm font-semibold" aria-live="polite">¡Toca rápido para empujar! {Math.max(0, Math.ceil((PUSH_MS - t) / 1000))} s · Empujones: {taps}</p>
-        <div className="h-24 w-40"><CartArt color={color} num={num} wheel={wheel} /></div>
+        <div className="flex h-24 items-end gap-1">
+          <span className="block h-20" aria-hidden><MochitoFigure outfit={look.outfit} groom={look.groom} action="correr" mood="entusiasmado" /></span>
+          <span className="block h-24 w-40"><CartArt color={color} num={num} wheel={wheel} /></span>
+        </div>
         <button type="button" onPointerDown={(e) => { e.preventDefault(); tapsRef.current += 1; setTaps(tapsRef.current); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapsRef.current += 1; setTaps(tapsRef.current); } }} className="flex size-32 touch-none items-center justify-center rounded-full bg-primary font-heading text-2xl text-primary-foreground active:scale-[0.97]">¡Empuja!</button>
       </div>
     );
@@ -460,7 +463,7 @@ export function DerbyScene({ week, derby, friendIds, look, onLine, onClose }: { 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-end gap-3">
-        <span className="block h-20" aria-hidden><MochitoFigure outfit={look.outfit} groom={look.groom} /></span>
+        <span className="block h-20" aria-hidden><MochitoFigure outfit={look.outfit} groom={look.groom} mood={result && result.place > 2 ? "apenado" : "feliz"} action={result?.place === 1 ? "orgullo" : result ? "saltar" : null} /></span>
         {result?.place === 1 && <Trophy className="size-12 text-amber-500" aria-hidden />}
       </div>
       {result ? (

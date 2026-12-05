@@ -12,8 +12,12 @@ import { RunGame, SimonGame } from "@/components/mochito-games-3";
 import { CookGame, MemoGame } from "@/components/mochito-games-4";
 import { BoneGame, RhythmGame } from "@/components/mochito-games-5";
 import { BubbleGame, LoteriaGame } from "@/components/mochito-games-6";
-import { CookieRainGame, MazeGame, PaintGame, PuzzleGame } from "@/components/mochito-games-7";
-import { DiffGame, FishGame, FrisbeeGame, SoupGame } from "@/components/mochito-games-8";
+import { CookieRainGame, MazeGame } from "@/components/mochito-games-7";
+import { PuzzleGame } from "@/components/puzzle-pro";
+import { PaintGame } from "@/components/paint-pro";
+import { FishGame, FrisbeeGame } from "@/components/mochito-games-8";
+import { DiffGame } from "@/components/diff-pro";
+import { SoupGame } from "@/components/soup-pro";
 import { CodeGame, FlipGame, PicGame, PipesGame } from "@/components/mochito-games-14";
 import { LightsGame, PegGame, SeedsGame, SlideGame } from "@/components/mochito-games-15";
 import { FlowGame, HanoiGame, HiLoGame, SticksGame } from "@/components/mochito-games-16";
@@ -54,14 +58,14 @@ const LIST: { id: MiniGame; text: string; icon: typeof Brain }[] = [
   { id: "ritmo", text: "Toca al ritmo cuando las patitas lleguen a la línea.", icon: Music },
   { id: "burbujas", text: "Mochito brinca a reventar burbujas; las doradas valen más.", icon: CircleDot },
   { id: "loteria", text: "Mochito canta las cartas y tú llenas tu tabla.", icon: Grid3x3 },
-  { id: "rompecabezas", text: "Arma una foto de Mochito pieza por pieza.", icon: Puzzle },
+  { id: "rompecabezas", text: "36 dibujos, piezas de verdad y de 2×2 a 6×6.", icon: Puzzle },
   { id: "lluvia", text: "Llueven galletas: atrápalas y esquiva las ramitas.", icon: CloudRain },
   { id: "laberinto", text: "Guía a Mochito hasta su hueso. Cada día hay uno nuevo.", icon: Route },
-  { id: "pintar", text: "Colorea a Mochito y guarda tu dibujo en su álbum.", icon: Palette },
+  { id: "pintar", text: "27 dibujos, 36 colores, texturas y calcomanías.", icon: Palette },
   { id: "pesca", text: "Cuando el corcho se hunda, ¡jala rápido!", icon: Fish },
   { id: "frisbee", text: "Lanza con la fuerza justa para que Mochito lo atrape.", icon: Disc3 },
-  { id: "diferencias", text: "Dos dibujos del parque casi iguales: encuentra lo que cambió.", icon: SearchCheck },
-  { id: "sopa", text: "Palabras de perritos escondidas entre letras.", icon: Type },
+  { id: "diferencias", text: "15 escenas casi iguales: encuentra lo que cambió.", icon: SearchCheck },
+  { id: "sopa", text: "28 temas, 5 tamaños y la sopa del día.", icon: Type },
   { id: "numeros", text: "Cada número es un color: pinta el dibujo sin salirte del número.", icon: Hash },
   { id: "sombras", text: "Une cada cosa con su sombra.", icon: Layers },
   { id: "latas", text: "Apunta y lanza la pelota para tumbar la torre de latas.", icon: Cylinder },

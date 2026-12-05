@@ -109,6 +109,7 @@ export interface Profile extends SyncRow {
   mochito_plushie?: import("../mochito-extra-19").PlushHospital; // hospital de peluches: peluches curados
   mochito_moving?: import("../mochito-extra-19").Moving; // mudanza: mudanzas perfectas
   mochito_radio?: import("../mochito-extra-19").Radio; // radio: canciones que sonaron
+  mochito_puzzles?: Record<string, number>; // rompecabezas armados: mejor cantidad de estrellas por imagen
   mochito_birdhouse?: import("../mochito-extra-15").Birdhouse; // casita para pájaros: aves que llegaron
   mochito_grand?: import("../mochito-extra-14").Grand; // visita a los abuelos: último día y recetas horneadas
   mochito_pottery?: import("../mochito-extra-14").Pottery; // cerámica: último día y estante de piezas
@@ -119,7 +120,7 @@ export interface Profile extends SyncRow {
   mochito_train?: import("../mochito-extra-11").Train; // tren: último día y estaciones visitadas
   mochito_music?: import("../mochito-extra-11").Music; // clase de música: último día y canciones aprendidas
   mochito_fort?: import("../mochito-extra-11").Fort; // fuerte de cojines: último día y fuertes armados
-  mochito_house?: { style?: string; roof?: string; wall?: string; flowers?: string; sign?: string }; // su casita en el jardín
+  mochito_house?: { style?: string; roof?: string; wall?: string; flowers?: string; sign?: string; decor?: Record<string, boolean> }; // su casita en el jardín y sus adornos
   mochito_stats?: import("../mochito-play").MochitoStats; // nivel, cuentas y días que lo cuidaste
   mochito_tricks?: string[]; // trucos que ya aprendió
   mochito_home?: { bed?: string; bowl?: string; toy?: string }; // sus cosas puestas (ids de la tienda)

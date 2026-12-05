@@ -40,6 +40,8 @@ export function DressedImage({
   imgClassName,
   priority,
   alt,
+  part,
+  follow = false,
 }: {
   char: string;
   outfit?: Record<string, string>;
@@ -47,12 +49,15 @@ export function DressedImage({
   imgClassName?: string;
   priority?: boolean;
   alt?: string;
+  part?: "back" | "front";
+  follow?: boolean;
 }) {
   const c = getCharacter(char);
   const anchors = anchorsFor(char);
   const arts = anchors && outfit ? Object.values(outfit).map((v) => { const { id, tweak } = parseWear(v); return { id, tweak, art: ART[id] }; }).filter((x) => x.art) : [];
   const ctx = anchors ? makeCtx(anchors, c.h / c.w) : null;
   const uid = useId().replace(/:/g, "");
+  const followStyle = (slot?: string): React.CSSProperties | undefined => !follow ? undefined : slot === "head" || slot === "face" ? { transform: "var(--mochi-head, none)" } : { opacity: "var(--mochi-body-o, 1)" };
   const layer = (name: "back" | "front") => {
     const items = arts.filter((x) => x.art.layer === name && !x.art.fit);
     if (!ctx || items.length === 0) return null;
@@ -62,7 +67,7 @@ export function DressedImage({
         className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
         aria-hidden
       >
-        {items.map((x) => <g key={x.id} data-slot={wearById(x.id)?.slot} {...place(x.id, x.tweak, ctx)}>{x.art.render(ctx)}</g>)}
+        {items.map((x) => <g key={x.id} style={followStyle(wearById(x.id)?.slot)}><g data-slot={wearById(x.id)?.slot} {...place(x.id, x.tweak, ctx)}>{x.art.render(ctx)}</g></g>)}
       </svg>
     );
   };
@@ -76,7 +81,7 @@ export function DressedImage({
       <svg
         viewBox={`0 0 ${ctx.W} ${ctx.H}`}
         className="pointer-events-none absolute inset-0 h-full w-full"
-        style={{ maskImage: `url(${c.src})`, WebkitMaskImage: `url(${c.src})`, maskSize: "100% 100%", WebkitMaskSize: "100% 100%", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}
+        style={{ ...(follow ? { opacity: "var(--mochi-body-o, 1)" } : null), maskImage: `url(${c.src})`, WebkitMaskImage: `url(${c.src})`, maskSize: "100% 100%", WebkitMaskSize: "100% 100%", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}
         aria-hidden
       >
         <defs>
@@ -93,6 +98,14 @@ export function DressedImage({
       </svg>
     );
   };
+
+  if (part) {
+    return (
+      <span data-dressed="" aria-hidden className={cn("pointer-events-none absolute inset-0", className)}>
+        {part === "back" ? layer("back") : <>{fitLayer()}{layer("front")}</>}
+      </span>
+    );
+  }
 
   return (
     <span data-dressed="" className={cn("relative inline-flex align-bottom", className)} style={{ aspectRatio: `${c.w} / ${c.h}` }}>

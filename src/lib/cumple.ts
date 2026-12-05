@@ -24,16 +24,35 @@ export function cumpleOf(now: number) {
 
 export const faltan = (n: number) => (n === 1 ? "Falta 1 día" : `Faltan ${n} días`);
 
-/** El regalo de cada día: cada vez más grande; el del 10 es el máximo. */
-export const GIFTS = [
-  { coins: 10, xp: 5, wear: null, label: "Una bolsita de monedas" },
-  { coins: 15, xp: 5, wear: null, label: "Un cofrecito" },
-  { coins: 20, xp: 10, wear: "wear:fiesta", label: "Tu gorro de fiesta" },
-  { coins: 25, xp: 10, wear: null, label: "Una caja con moño" },
-  { coins: 35, xp: 15, wear: null, label: "Un cofre brillante" },
-  { coins: 50, xp: 20, wear: null, label: "Una caja gigante" },
-  { coins: 150, xp: 60, wear: "wear:x-cumple", label: "¡El regalo de cumpleaños!" },
-] as const;
+/** Lo que se queda de un regalo: ropa, cosas de Mochito, adornos de su casita, pegatinas o la foto de recuerdo. */
+export type GiftItem =
+  | { kind: "wear"; id: string; name: string }
+  | { kind: "pet"; id: string; name: string }
+  | { kind: "casa"; id: string; name: string }
+  | { kind: "sticker"; id: string; name: string }
+  | { kind: "foto"; id: "foto"; name: string };
+export interface Gift { coins: number; xp: number; label: string; what: string; img: string; items: GiftItem[] }
+
+/** El regalo de cada día: monedas y algo que se queda. Cada vez más grande; el del 10 es el máximo. */
+export const GIFTS: Gift[] = [
+  { coins: 10, xp: 5, label: "Una pelota de fútbol", what: "Para que Mochito juegue en el jardín. Pónsela en sus cosas.", img: "soccer_ball", items: [{ kind: "pet", id: "pet:x-balon", name: "Pelota de fútbol para Mochito" }] },
+  { coins: 15, xp: 5, label: "Globos para la casita", what: "Ya cuelgan en la puerta de la casita de Mochito.", img: "balloon", items: [{ kind: "casa", id: "globos", name: "Globos en la casita" }] },
+  { coins: 20, xp: 10, label: "Tu gorro de fiesta", what: "Búscalo en el vestuario. Trae una pegatina de regalo.", img: "partying_face", items: [{ kind: "wear", id: "wear:fiesta", name: "Gorro de fiesta" }, { kind: "sticker", id: "st-confeti", name: "Pegatina de confeti" }] },
+  { coins: 25, xp: 10, label: "Una cama de pastel", what: "Mochito va a soñar con betún. Pónsela en sus cosas.", img: "shortcake", items: [{ kind: "pet", id: "pet:x-cama-pastel", name: "Cama de pastel para Mochito" }] },
+  { coins: 35, xp: 15, label: "Pegatinas de fiesta", what: "Tres pegatinas para el álbum de Mochito, y una brilla.", img: "glowing_star", items: [{ kind: "sticker", id: "st-pastel", name: "Pegatina de pastel" }, { kind: "sticker", id: "st-regalo", name: "Pegatina de regalo" }, { kind: "sticker", id: "st-corona", name: "Pegatina brillante de corona" }] },
+  { coins: 50, xp: 20, label: "Matasuegras y guirnalda", what: "Uno para soplar en la fiesta y otra para la casita.", img: "party_popper", items: [{ kind: "wear", id: "wear:x-matasuegras", name: "Matasuegras" }, { kind: "casa", id: "guirnalda", name: "Guirnalda en la casita" }] },
+  { coins: 150, xp: 60, label: "¡El regalo de cumpleaños!", what: "Un conjunto de fiesta completo, un trofeo para la casita y una foto de recuerdo.", img: "trophy", items: [
+    { kind: "wear", id: "wear:x-corona-cumple", name: "Corona de cumpleaños" },
+    { kind: "wear", id: "wear:x-cumple", name: "Banda de cumpleaños" },
+    { kind: "wear", id: "wear:x-fondo-fiesta", name: "Fondo de fiesta" },
+    { kind: "casa", id: "trofeo", name: "Trofeo de cumpleaños para la casita" },
+    { kind: "foto", id: "foto", name: "Foto de recuerdo en el álbum" },
+  ] },
+];
+/** El conjunto de fiesta del 10 (para ponértelo de una vez). */
+export const PARTY_OUTFIT: Record<string, string> = { head: "wear:x-corona-cumple", body: "wear:x-cumple", face: "wear:x-matasuegras", back: "wear:x-fondo-fiesta" };
+export const itemKey = (it: GiftItem) => `${it.kind}|${it.id}`;
+export const photoId = (year: number) => `cumple-${year}`;
 export const giftId = (year: number, day: number) => `cumple:${year}:regalo:${day}`;
 export const PARTY_ID = (year: number) => `cumple:${year}:fiesta`;
 export const PARTY_BONUS = { coins: 100, xp: 40 };
@@ -73,6 +92,8 @@ export interface CumpleState {
   bags?: Record<string, string>;
   age?: number;
   party?: boolean;
+  got?: string[];
+  opened?: Record<string, number>;
 }
 
 /** El estado de este año (si es de otro año, empieza en limpio). */
@@ -101,3 +122,29 @@ export function garlandShuffle(year: number) {
 export const AGE_MAX = 99;
 /** Las velas del pastel: una por año hasta 10; con más años, 10 velas y el número grande encima. */
 export const candlesFor = (age: number) => Math.max(1, Math.min(10, age));
+
+/** Lo que falta entregar de los regalos ya abiertos (sin la foto, que se toma en pantalla). */
+export function pendingItems(s: CumpleState): { day: number; item: GiftItem }[] {
+  const got = new Set(s.got ?? []);
+  const days = [...new Set(s.gifts ?? [])].filter((d) => d >= 1 && d <= GIFTS.length).sort((a, b) => a - b);
+  return days.flatMap((day) => GIFTS[day - 1].items.filter((it) => it.kind !== "foto" && !got.has(itemKey(it))).map((item) => ({ day, item })));
+}
+/** ¿Falta guardar la foto de recuerdo del 10? */
+export const photoPending = (s: CumpleState) => (s.gifts ?? []).includes(WEEK) && !(s.got ?? []).includes("foto|foto");
+/** Suma pegatinas al álbum (una de cada una). */
+export function addStickers(have: Record<string, number> | undefined, ids: string[]) {
+  const out = { ...have };
+  for (const id of ids) out[id] = (out[id] ?? 0) + 1;
+  return out;
+}
+/** Pone los adornos nuevos en la casita sin tocar los que ya quitaste o pusiste. */
+export function withDecor<H extends { decor?: Record<string, boolean> }>(house: H | undefined, ids: string[]): H & { decor: Record<string, boolean> } {
+  const decor = { ...house?.decor };
+  for (const id of ids) if (decor[id] === undefined) decor[id] = true;
+  return { ...(house ?? ({} as H)), decor };
+}
+/** La vitrina: los regalos abiertos este año, con el día en que llegaron. */
+export function shelf(s: CumpleState, year: number) {
+  return [...new Set(s.gifts ?? [])].filter((d) => d >= 1 && d <= GIFTS.length).sort((a, b) => a - b)
+    .map((day) => ({ day, gift: GIFTS[day - 1], at: s.opened?.[day] ?? new Date(year, BDAY_MONTH - 1, BDAY_DAY - WEEK + day, 12).getTime() }));
+}

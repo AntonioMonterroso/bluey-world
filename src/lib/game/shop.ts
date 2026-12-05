@@ -77,6 +77,8 @@ export const PET_ITEMS: ShopItem[] = [
   { id: "pet:cuerda", name: "Cuerda", price: 20, petSlot: "toy" as const },
   { id: "pet:hueso", name: "Hueso de juguete", price: 25, petSlot: "toy" as const },
   { id: "pet:peluche", name: "Peluche", price: 30, petSlot: "toy" as const },
+  { id: "pet:x-balon", name: "Pelota de fútbol", price: 9999, petSlot: "toy" as const, event: "Tu cumpleaños (10 de diciembre)" },
+  { id: "pet:x-cama-pastel", name: "Cama de pastel", price: 9999, petSlot: "bed" as const, event: "Tu cumpleaños (10 de diciembre)" },
 ].map((p) => ({ ...p, kind: "pet" as const }));
 
 export const ALL_ITEMS: ShopItem[] = [...CHARACTER_ITEMS, ...SOUND_ITEMS, ...FRAME_ITEMS, ...STICKER_ITEMS, ...DECOR_ITEMS, ...WEAR_ITEMS, ...PET_ITEMS];

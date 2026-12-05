@@ -15,7 +15,7 @@ describe("semana de cumpleaños", () => {
   });
   it("cada regalo es más grande y el del 10 es el máximo", () => {
     for (let i = 1; i < GIFTS.length; i++) expect(GIFTS[i].coins).toBeGreaterThan(GIFTS[i - 1].coins);
-    expect(GIFTS[6].wear).toBe("wear:x-cumple");
+    expect(GIFTS[6].items.map((it) => it.id)).toContain("wear:x-cumple");
   });
   it("las tareas cuentan y el año nuevo empieza limpio", () => {
     const s = { year: 2026, invited: ["a", "b", "c"], bags: { a: "pelota", b: "silbato", c: "burbujas" }, garland: true };

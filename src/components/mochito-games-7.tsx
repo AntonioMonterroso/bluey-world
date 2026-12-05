@@ -45,7 +45,7 @@ function Picture({ pic, outfit, house }: { pic: Pic; outfit?: Record<string, str
       ) : (
         <span className="absolute bottom-[10%] left-[3%] block h-[52%] w-[56%]"><HouseArt house={house} /></span>
       )}
-      <span className={cn("absolute bottom-[4%] block h-[62%]", park ? "left-1/2 -translate-x-1/2" : "right-[6%]")}><MochitoFigure outfit={outfit} /></span>
+      <span className={cn("absolute bottom-[4%] block h-[62%]", park ? "left-1/2 -translate-x-1/2" : "right-[6%]")}><MochitoFigure outfit={outfit} still /></span>
     </div>
   );
 }

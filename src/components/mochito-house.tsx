@@ -4,7 +4,7 @@ import { useState } from "react";
 import { updateProfile } from "@/lib/db/profile";
 import { cn } from "@/lib/utils";
 
-export interface House { style?: string; roof?: string; wall?: string; flowers?: string; sign?: string }
+export interface House { style?: string; roof?: string; wall?: string; flowers?: string; sign?: string; decor?: Record<string, boolean> }
 
 export const HOUSE_STYLES = [
   { id: "clasica", name: "Clásica" },
@@ -27,6 +27,52 @@ export const HOUSE_FLOWERS = [
   { id: "girasoles", name: "Girasoles" },
   { id: "rosas", name: "Rosas" },
 ];
+/** Adornos que se ganan (por ejemplo, en la semana de cumpleaños). En `decor`: true = puesto, false = guardado. */
+export const HOUSE_DECOR = [
+  { id: "globos", name: "Globos" },
+  { id: "guirnalda", name: "Guirnalda" },
+  { id: "trofeo", name: "Trofeo de cumpleaños" },
+];
+const BUNTING = ["#d6453d", "#f6c744", "#3f74c4", "#4a9a5b", "#ef7fa6", "#8a63c9"];
+
+/** Un adorno de la casita (en el mismo dibujo de 100×90). */
+export function HouseDecorArt({ id }: { id: string }) {
+  const line = "rgb(0 0 0 / 0.28)";
+  if (id === "globos") return (
+    <g>
+      {[{ x: 12, y: 34, c: "#d6453d", sx: 18 }, { x: 21, y: 30, c: "#f6c744", sx: 19 }, { x: 88, y: 34, c: "#3f74c4", sx: 82 }, { x: 79, y: 30, c: "#ef7fa6", sx: 81 }].map(({ x, y, c, sx }) => (
+        <g key={x}>
+          <path d={`M${sx} 62 Q${(sx + x) / 2 + 2} ${(62 + y) / 2} ${x} ${y + 6}`} stroke="#8a6a4f" strokeWidth="0.6" fill="none" />
+          <ellipse cx={x} cy={y} rx="5" ry="6" fill={c} stroke={line} strokeWidth="0.6" />
+          <ellipse cx={x - 1.6} cy={y - 2.2} rx="1.2" ry="1.8" fill="#fff" opacity="0.6" />
+          <path d={`M${x - 1} ${y + 6} h2 l-1 1.4z`} fill={c} />
+        </g>
+      ))}
+    </g>
+  );
+  if (id === "guirnalda") return (
+    <g>
+      <path d="M20 31 Q50 38 80 31" stroke="#8a6a4f" strokeWidth="0.7" fill="none" />
+      {Array.from({ length: 9 }, (_, i) => {
+        const t = (i + 0.5) / 9, x = 20 + 60 * t, y = 31 + 14 * t * (1 - t);
+        return <path key={i} d={`M${x - 2.6} ${y} L${x + 2.6} ${y} L${x} ${y + 5} Z`} fill={BUNTING[i % BUNTING.length]} stroke={line} strokeWidth="0.4" />;
+      })}
+    </g>
+  );
+  if (id === "trofeo") return (
+    <g stroke="#a87f1f" strokeWidth="0.6">
+      <rect x="64.5" y="81" width="11" height="3" rx="0.8" fill="#7a4a1d" />
+      <rect x="68.5" y="76" width="3" height="5" fill="#e0b54a" />
+      <path d="M66 77 Q70 74.5 74 77 Z" fill="#e0b54a" />
+      <path d="M64.5 64 H75.5 V67 Q75.5 75 70 75.5 Q64.5 75 64.5 67 Z" fill="#f6c744" />
+      <path d="M64.5 66 Q61 66 61.5 69 Q62 72 65.5 72" fill="none" strokeWidth="1.2" />
+      <path d="M75.5 66 Q79 66 78.5 69 Q78 72 74.5 72" fill="none" strokeWidth="1.2" />
+      <path d="M70 66.2 l1.1 2.2 2.4 .3 -1.8 1.6 .5 2.4 -2.2 -1.2 -2.2 1.2 .5 -2.4 -1.8 -1.6 2.4 -.3z" fill="#fff6c9" stroke="none" />
+    </g>
+  );
+  return null;
+}
+
 const hex = (id: string | undefined, fallback: string) => HOUSE_COLORS.find((c) => c.id === id)?.hex ?? fallback;
 
 /** La casita de Mochito dibujada (100×90). */
@@ -68,6 +114,7 @@ export function HouseArt({ house, className }: { house?: House; className?: stri
           <circle cx="0" cy="-8.5" r="1.6" fill={center} />
         </g>
       ))}
+      {HOUSE_DECOR.filter((d) => house?.decor?.[d.id]).map((d) => <HouseDecorArt key={d.id} id={d.id} />)}
     </svg>
   );
 }
@@ -102,6 +149,14 @@ export function HouseDesigner({ house, onLine }: { house?: House; onLine: (s: st
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Flores">
         {HOUSE_FLOWERS.map((f) => <button key={f.id || "no"} type="button" role="radio" aria-checked={(house?.flowers ?? "") === f.id} onClick={() => set({ flowers: f.id })} className={chip((house?.flowers ?? "") === f.id)}>{f.name}</button>)}
       </div>
+      {HOUSE_DECOR.some((d) => house?.decor?.[d.id] !== undefined) && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Adornos">
+          {HOUSE_DECOR.filter((d) => house?.decor?.[d.id] !== undefined).map((d) => {
+            const on = !!house?.decor?.[d.id];
+            return <button key={d.id} type="button" aria-pressed={on} onClick={() => set({ decor: { ...house?.decor, [d.id]: !on } })} className={chip(on)}>{d.name}</button>;
+          })}
+        </div>
+      )}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="letrero" className="text-xs font-semibold">Letrero</label>
         <div className="flex gap-2">

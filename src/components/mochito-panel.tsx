@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Boxes, Compass, CircleQuestionMark, TowerControl, Truck, Radio, Hammer, Flame, Wheat, Grid3x3 as CrossIcon, TextQuote, Ruler, Link2, ChartColumn, ArrowLeftRight, CalendarDays, Mountain, WashingMachine, Hexagon, WandSparkles, Bot, FishSymbol, Orbit, Code, Shuffle, Music4, ChartPie, IceCreamCone, Bike, Music2, Bird, CaseSensitive, Earth, Eye, Amphora, Pizza as PizzaIcon, PersonStanding, FlipHorizontal2, Scale, SearchX, Sailboat, Umbrella, VenetianMask, Clock, PencilLine, Signpost, BrickWall, PaintBucket, Plus, Shapes, FlaskConical, Paintbrush, Candy, Zap, Sigma, ChessKnight, Music, Sofa, Package, Droplet, TestTubes, Network, Library, Snowflake, Spline, ArrowUpDown, Disc, Minus, PawPrint, Clapperboard, FireExtinguisher, CloudSun, Bean, Move, Lightbulb, CircleDashed, Tractor, Telescope, Waves, SprayCan, ShoppingBasket, Sandwich, CarFront, Contrast, Rainbow, Waypoints, Image as ImageIcon, Wind as WindIcon, Shell as ShellIcon, Flashlight, House, Grid2x2, SquareDot, Ship, Worm, Baby, Drama, Recycle, Wrench, Shovel as ShovelIcon, RectangleHorizontal as Domino, Crown as CrownIcon, Bone as BoneIcon, Smile, TreeDeciduous, FerrisWheel, Cake as CakeIcon, Columns4, Calculator, Dices, Scissors as ScissorsIcon, Cat, Mail as MailIcon, Tent, GlassWater, Grid3x3 as GridIcon, SpellCheck, Flag, Blocks, Armchair, ChefHat, GraduationCap, Map as MapIcon, Hash, Layers, Cylinder, Target as TargetIcon, Drum, TrainFront, Fish, Disc3, SearchCheck, Type, Sprout, Scissors, Luggage, PartyPopper, BookOpen, CloudRain, Leaf, Palette, Puzzle, Route, Stethoscope, Sun, Trophy, Wind, Award, Check, Star, Target, BookHeart, Cake, Gift, Moon, Bath, Bell, Bone, Camera, Coins, Cookie, Dog, Droplets, Flower2, Footprints, Gamepad2, Hand, Heart, Home, Lock, Shirt, Sparkles, TreePine, Users, Wand2 } from "lucide-react";
 import { DressedImage } from "@/components/dressed-image";
 import { MochitoFigure } from "@/components/mochito-figure";
+import type { RigAction, RigMood } from "@/lib/mochito-rig";
 import { goTo, type MochitoGoto } from "@/lib/mochito-goto";
 import { MochitoHome, ThingArt } from "@/components/mochito-things";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -223,6 +224,10 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
   const met = friendsOf(profile.mochito_friends);
   const said = line ?? (bday?.isToday ? MOCHITO_BDAY_LINES[now % MOCHITO_BDAY_LINES.length] : sleeping ? sleepyLine(0) : ailment ? AILMENTS[ailment].says : news[0]?.text ?? mochitoSays(state.mood, new Date(now).getHours(), (now % 997) / 997, ctx));
   const [gifting, setGifting] = useState<{ coins: number; streak: number; bonus: number } | null>(null);
+  const [react, setReact] = useState<{ a: RigAction; n: number } | null>(null);
+  const act = (a: RigAction) => setReact((r) => ({ a, n: (r?.n ?? 0) + 1 }));
+  const hour = new Date(now).getHours();
+  const rigMood: RigMood = ailment || state.mood === "hambre" ? "triste" : state.mood === "sucio" ? "apenado" : state.mood === "aburrido" ? "preocupado" : hour === 21 ? "cansado" : state.mood === "feliz" ? "feliz" : "neutral";
   useEffect(() => {
     if (!open) return;
     if (bday?.isToday) void claimBirthday().then((age) => { if (age) { sfx("success"); setLine(`¡Hoy cumplo ${age} ${age === 1 ? "año" : "años"}! Gracias por cuidarme. Te dejé un regalo: ${BIRTHDAY_GIFT.coins} monedas.`); } });
@@ -233,12 +238,14 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
     const r = await openDailyGift();
     if (!r) return;
     sfx("cash");
+    act("sorpresa");
     setGifting(r);
     setLine(r.bonus ? `¡Racha de ${r.streak} días! Te traje un regalo especial: ${r.coins} monedas.` : `¡Toma! Te guardé ${r.coins} monedas. ${r.streak === 1 ? "Mañana vuelve por otro." : `Llevamos ${r.streak} días seguidos.`}`);
   }
 
   async function after(kind: Parameters<typeof mochitoDo>[0], extra?: { trick?: string }) {
     const r = await mochitoDo(kind, extra);
+    if (r.after > r.before || r.medals.length) act("orgullo");
     if (r.after > r.before) { sfx("success"); setLine(`${pickOf(LEVEL_UP)} Ya soy nivel ${r.after}.${TRICKS.some((t) => t.level === r.after) ? " ¡Y puedo aprender un truco nuevo!" : ""}`); }
     else if (r.medals.length) { sfx("success"); setLine(`${pickOf(MEDAL_WON)} Es «${r.medals[0]}».`); }
     if (r.sticker) setLine((l) => `${l ?? ""} ¡Y me gané la pegatina «${r.sticker!.name}»!`.trim());
@@ -246,6 +253,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
   }
   function pet() {
     setHearts((n) => n + 1);
+    act("alegria");
     sfx("success");
     setLine(isNight(Date.now()) ? sleepyLine(hearts + 1) : pickOf(actionLine.petted));
     void after("pet");
@@ -253,6 +261,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
   function feed() {
     if (mochitoState(care, Date.now()).full) { setLine(pickOf(actionLine.full)); return; }
     sfx("coin");
+    act("saltar");
     setLine(pickOf(actionLine.fed));
     void after("treat");
   }
@@ -332,7 +341,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
                 animate={moving && !reduce ? { transform: moving } : undefined}
                 transition={{ duration: move?.id === "bailar" ? 1.4 : 0.9, ease: EASE_OUT }}
               >
-                <MochitoFigure outfit={profile.mochito_outfit} festive={festive} groom={groom} sleeping={sleeping}>{care.muddy && <Mud />}</MochitoFigure>
+                <MochitoFigure outfit={profile.mochito_outfit} festive={festive} groom={groom} sleeping={sleeping} mood={rigMood} action={react?.a ?? "saludar"} actionKey={react?.n ?? 0}>{care.muddy && <Mud />}</MochitoFigure>
               </motion.span>
             </MochitoHome>
             {hearts > 0 && (
@@ -548,7 +557,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
                   <button type="button" className={action} disabled={walked} onClick={() => void goWalk()} title={walked ? "Ya paseó hoy. Mañana sale otra vez." : undefined}>
                     <Footprints className="size-6 text-primary" aria-hidden /> {walked ? "Mañana otra vez" : "Pasear"}
                   </button>
-                  <button type="button" className={cn(action, games && "border-primary")} aria-expanded={games} onClick={() => setGames((v) => !v)}><Gamepad2 className="size-6 text-primary" aria-hidden /> Jugar</button>
+                  <button type="button" className={cn(action, games && "border-primary")} aria-expanded={games} onClick={() => { if (!games) act("reverencia"); setGames((v) => !v); }}><Gamepad2 className="size-6 text-primary" aria-hidden /> Jugar</button>
                   <Link href="/vestuario" className={action} onClick={() => { goTo("vestir"); onOpenChange(false); }}><Shirt className="size-6 text-primary" aria-hidden /> Vestir</Link>
                   <button type="button" className={cn(action, ailment && "border-destructive/50")} onClick={() => { setScene("vet"); sfx("click"); setLine(ailment ? "Sí, vamos. Me siento malito." : "¿Mi chequeo? Está bien, pero me das premio después."); }}>
                     <Stethoscope className="size-6 text-primary" aria-hidden /> {ailment ? "Al veterinario" : vetDue ? "Su chequeo" : "Veterinario"}
@@ -778,6 +787,8 @@ function ThingsTab({ g, home, onLine }: { g: ReturnType<typeof useGame>; home?: 
                     <button type="button" onClick={() => { void setMochitoThing(slot, on ? undefined : i.id).then((m) => { if (!on) onLine(m.length ? `${pickOf(MEDAL_WON)} Es «${m[0]}».` : pickOf(THING_NEW)); }); }} className={cn("min-h-11 w-full rounded-2xl text-sm font-semibold active:scale-[0.97]", on ? "bg-secondary" : "bg-primary text-primary-foreground")}>
                       {on ? "Quitar" : "Poner"}
                     </button>
+                  ) : i.event ? (
+                    <p className="flex min-h-11 w-full items-center justify-center rounded-2xl bg-secondary/60 px-2 text-center text-[11px] font-semibold text-muted-foreground">Solo en: {i.event}</p>
                   ) : (
                     <button type="button" disabled={missing > 0} onClick={() => void buy(i)} className="flex min-h-11 w-full items-center justify-center gap-1 rounded-2xl border-2 border-primary text-xs font-semibold active:scale-[0.97] disabled:border-border disabled:text-muted-foreground">
                       <Coins className="size-3.5" aria-hidden /> {i.price}{missing > 0 ? ` · faltan ${missing}` : ""}
@@ -811,7 +822,7 @@ function WalkScene({ reduce, weather, find, outfit, house, onArrive, onClose }: 
           transition={{ duration: reduce ? 0.4 : 2.6, ease: [0.45, 0, 0.55, 1] }}
           onAnimationComplete={onArrive}
         >
-          <DressedImage char="mochito" outfit={outfit} alt="" className="h-full" />
+          <MochitoFigure outfit={outfit} mood="feliz" action={find ? "olfatear" : "caminar"} />
         </motion.div>
       </div>
       {find ? (
