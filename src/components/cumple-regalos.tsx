@@ -175,7 +175,7 @@ export function SouvenirPhoto({ s, now, name, character, outfit, save }: { s: Cu
           <span className="block h-28 shrink-0 sm:h-32"><DressedImage char={character} outfit={{ ...outfit, head: "wear:x-corona-cumple" }} className="h-28 sm:h-32" alt="" /></span>
           <span className="block h-24 shrink-0 sm:h-28"><DressedImage char="mochito" outfit={{ head: "wear:fiesta" }} className="h-24 sm:h-28" alt="" /></span>
           <span className="block h-20 w-20 shrink-0"><KitCake cake={s.cake ?? { flavor: "vainilla", frosting: "rosa", top: "chispas", tiers: 2 }} name={name} candles={3} lit={[true, true, true]} /></span>
-          {guests.map((f) => <span key={f.id} className="block size-12 shrink-0 sm:size-14"><PuppyArt friend={f} /></span>)}
+          {guests.map((f) => <span key={f.id} className={cn("block shrink-0", f.art ? "h-16 w-11 sm:h-20 sm:w-14" : "size-12 sm:size-14")}><PuppyArt friend={f} /></span>)}
         </div>
       </div>
       <figcaption className="text-xs text-muted-foreground" aria-live="polite">
@@ -237,7 +237,7 @@ export function GiftReveal({ day, mode, now, s, name, character, outfit, house, 
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <motion.div role="dialog" aria-modal="true" aria-labelledby={titleId}
         initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "scale(0.95)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={{ duration: 0.25, ease: EASE_OUT }}
-        className="relative flex max-h-[92dvh] w-full max-w-md flex-col gap-3 overflow-y-auto overflow-x-hidden rounded-[2rem] bg-card p-5 shadow-xl">
+        className={cn("relative flex max-h-[94dvh] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden rounded-[2rem] bg-card p-5 shadow-xl", shown && day === WEEK ? "max-w-3xl" : "max-w-md")}>
         {shown && <Confetti pieces={day === WEEK ? 48 : 30} />}
         {shown && mode === "abrir" && <span className="pointer-events-none absolute inset-x-0 top-0 h-72"><KitConfettiRain run={day} /></span>}
         <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-secondary active:scale-[0.97]"><X className="size-5" aria-hidden /></button>
@@ -269,22 +269,26 @@ export function GiftReveal({ day, mode, now, s, name, character, outfit, house, 
         )}
 
         {shown && (
-          <motion.div className="relative flex flex-col gap-3" initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(24px) scale(0.95)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} transition={{ duration: reduce ? 0.2 : 0.6, ease: EASE_OUT }}>
-            <div className="mx-auto grid size-36 place-items-center rounded-full bg-[radial-gradient(circle,#fff6c9_0%,transparent_70%)] sm:size-40" role="status">
-              <Fluent name={gift.img} className="h-28 w-28 sm:h-32 sm:w-32" alt={gift.label} />
+          <motion.div className={cn("relative grid gap-3", day === WEEK && "sm:grid-cols-2 sm:gap-5")} initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(24px) scale(0.95)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} transition={{ duration: reduce ? 0.2 : 0.6, ease: EASE_OUT }}>
+            <div className="flex min-w-0 flex-col gap-3">
+              <div className={cn("mx-auto grid place-items-center rounded-full bg-[radial-gradient(circle,#fff6c9_0%,transparent_70%)]", day === WEEK ? "size-28" : "size-36 sm:size-40")} role="status">
+                <Fluent name={gift.img} className={day === WEEK ? "h-20 w-20" : "h-28 w-28 sm:h-32 sm:w-32"} alt={gift.label} />
+              </div>
+              <p className="text-center text-sm">{gift.what}</p>
+              <p className="flex items-center justify-center gap-1.5 text-sm font-semibold"><Coins className="size-4 text-[#b7791f]" aria-hidden />+{gift.coins} monedas · +{gift.xp} de experiencia</p>
+              <ItemList items={gift.items} who={who} />
             </div>
-            <p className="text-center text-sm">{gift.what}</p>
-            <p className="flex items-center justify-center gap-1.5 text-sm font-semibold"><Coins className="size-4 text-[#b7791f]" aria-hidden />+{gift.coins} monedas · +{gift.xp} de experiencia</p>
-            <ItemList items={gift.items} who={who} />
-            {day === WEEK && (
-              <>
-                <SouvenirPhoto s={s} now={now} name={name} character={character} outfit={outfit} save={!(s.got ?? []).includes("foto|foto")} />
-                <button type="button" onClick={() => { void wearPartyOutfit(party); setWorn(true); sfx("success"); }} disabled={worn} className={cn(btn, "border-2 border-primary bg-card disabled:opacity-60")}>
-                  {worn ? "¡Ya traes tu conjunto de fiesta!" : "Ponerme el conjunto de fiesta"}
-                </button>
-              </>
-            )}
-            <button ref={done} type="button" onClick={onClose} className={cn(btn, "bg-primary text-primary-foreground")}>{mode === "ver" ? "Cerrar" : "¡Gracias!"}</button>
+            <div className="flex min-w-0 flex-col gap-3">
+              {day === WEEK && (
+                <>
+                  <SouvenirPhoto s={s} now={now} name={name} character={character} outfit={outfit} save={!(s.got ?? []).includes("foto|foto")} />
+                  <button type="button" onClick={() => { void wearPartyOutfit(party); setWorn(true); sfx("success"); }} disabled={worn} className={cn(btn, "border-2 border-primary bg-card disabled:opacity-60")}>
+                    {worn ? "¡Ya traes tu conjunto de fiesta!" : "Ponerme el conjunto de fiesta"}
+                  </button>
+                </>
+              )}
+              <button ref={done} type="button" onClick={onClose} className={cn(btn, "bg-primary text-primary-foreground")}>{mode === "ver" ? "Cerrar" : "¡Gracias!"}</button>
+            </div>
           </motion.div>
         )}
       </motion.div>

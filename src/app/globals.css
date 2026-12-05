@@ -331,3 +331,9 @@ button, [role="button"] {
 button:active:not(:disabled), [role="button"]:active:not(:disabled) {
   transform: scale(0.97);
 }
+html, body, * {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}

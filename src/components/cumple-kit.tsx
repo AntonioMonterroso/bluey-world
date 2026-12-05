@@ -86,7 +86,7 @@ export function KitMochito({ pose, run = 0, loop = false, onDone, className, lab
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = loop ? now - t0 : Math.min(now - t0, total);
+      const t = Math.max(0, loop ? now - t0 : Math.min(now - t0, total));
       const f = (t / per) % frames.length;
       const a = Math.floor(f), b = (a + 1) % frames.length, w = f - a;
       for (const [id, el] of els) {
