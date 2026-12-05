@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Coins, X } from "lucide-react";
+import { Coins, RotateCcw, RotateCw, X } from "lucide-react";
 import { DressedImage } from "@/components/dressed-image";
 import { HouseArt, type House } from "@/components/mochito-house";
 import { StickerArt } from "@/components/mochito-stickers";
@@ -18,6 +18,7 @@ import { FRIENDS } from "@/lib/mochito-play";
 import { STICKERS } from "@/lib/mochito-stickers";
 import { sfx } from "@/lib/sfx";
 import { cn } from "@/lib/utils";
+import { KitBalloon, KitBox, KitCake, KitConfettiRain, KitMochito, type BoxPhase } from "@/components/cumple-kit";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const CONFETTI_C = ["#d6453d", "#f6c744", "#3f74c4", "#4a9a5b", "#ef7fa6", "#8a63c9"];
@@ -47,67 +48,19 @@ export function Confetti({ pieces = 36 }: { pieces?: number }) {
 
 // ── Las cajas ───────────────────────────────────────────────────────
 
-type Pattern = "dots" | "stripes" | "stars" | "hearts" | "zigzag" | "confetti" | "sparkle";
-/** Una caja distinta para cada día: papel, listón, moño y tamaño. */
-export const BOXES: { body: string; lid: string; ribbon: string; bow: string; pattern: Pattern; size: number; paper: string }[] = [
-  { body: "#7fd1ae", lid: "#5fbf94", ribbon: "#f8312f", bow: "#f8312f", pattern: "dots", size: 0.72, paper: "verde con puntitos" },
-  { body: "#c3aaf5", lid: "#9a7ee0", ribbon: "#fcd53f", bow: "#ffb02e", pattern: "stripes", size: 0.76, paper: "lila con rayas" },
-  { body: "#8fd0f7", lid: "#4fa8e0", ribbon: "#ef7fa6", bow: "#e0467a", pattern: "stars", size: 0.8, paper: "celeste con estrellas" },
-  { body: "#f9b8d2", lid: "#ef7fa6", ribbon: "#ffffff", bow: "#ffffff", pattern: "hearts", size: 0.84, paper: "rosa con corazones" },
-  { body: "#ffc46b", lid: "#f59a2c", ribbon: "#3f74c4", bow: "#3f74c4", pattern: "zigzag", size: 0.88, paper: "naranja en zigzag" },
-  { body: "#a5dc86", lid: "#6ab04c", ribbon: "#ca0b4a", bow: "#f8312f", pattern: "confetti", size: 0.94, paper: "verde con confeti" },
-  { body: "#fcd53f", lid: "#ffb02e", ribbon: "#ca0b4a", bow: "#f8312f", pattern: "sparkle", size: 1, paper: "dorado y brillante" },
+/** Una caja distinta para cada día (los dibujos 360 de Mochito): papel y tamaño. */
+export const BOXES: { paper: string; size: number }[] = [
+  { paper: "de rayas", size: 0.72 },
+  { paper: "de lunares", size: 0.76 },
+  { paper: "de estrellas", size: 0.8 },
+  { paper: "de huellitas", size: 0.84 },
+  { paper: "de cuadros", size: 0.88 },
+  { paper: "de corazones", size: 0.94 },
+  { paper: "dorada", size: 1 },
 ];
 
-const BODY = "M24.8881 30H7.11191C5.94084 30 5 29.0705 5 27.9136V15L15.8771 11.9399L27 15V27.9136C27 29.0606 26.0592 30 24.8881 30Z";
-const BOW = "M27 5.84722C27 2.46288 22.9547 0.740668 20.5335 3.08368L16 7.47933L11.4665 3.08368C9.04531 0.730655 5 2.46288 5 5.84722C5 7.03876 5.95655 8 7.14223 8L16 10.1696L24.8578 8C26.0435 7.98999 27 7.02874 27 5.84722Z";
-const LID = "M27.6615 8H4.33845C3.5993 8 3 8.60086 3 9.34192V13.6581C3 14.3991 3.5993 15 4.33845 15H27.6615C28.4007 15 29 14.3991 29 13.6581V9.34192C29 8.60086 28.4007 8 27.6615 8Z";
-const KNOT = "M16.0049 3C14.3443 3 13 4.36912 13 6.0604V8H19V6.0604C19.0098 4.36912 17.6655 3 16.0049 3Z";
-
-function PatternArt({ p }: { p: Pattern }) {
-  const w = "#ffffff";
-  switch (p) {
-    case "dots": return <g fill={w} opacity="0.55">{[[8, 18], [11, 23], [8, 28], [22, 18], [25, 23], [22, 28]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.1" />)}</g>;
-    case "stripes": return <g stroke={w} strokeWidth="1.2" opacity="0.5">{[4, 9, 14, 19, 24, 29].map((x) => <path key={x} d={`M${x} 14 L${x - 6} 31`} />)}</g>;
-    case "stars": return <g fill="#fff6c9" opacity="0.9">{[[8.5, 19], [23, 21], [9, 26.5], [24, 27.5]].map(([x, y]) => <path key={`${x}`} d={`M${x} ${y - 1.8}l.55 1.2 1.3.15-.95.9.25 1.3-1.15-.65-1.15.65.25-1.3-.95-.9 1.3-.15z`} />)}</g>;
-    case "hearts": return <g fill="#e0467a" opacity="0.6">{[[8.5, 19.5], [23.5, 20], [9, 26.5], [23, 27]].map(([x, y]) => <path key={`${x}`} d={`M${x} ${y + 1.2}c-2-1.3-2.4-2.8-1.4-3.4.6-.4 1.2-.1 1.4.4.2-.5.8-.8 1.4-.4 1 .6.6 2.1-1.4 3.4z`} />)}</g>;
-    case "zigzag": return <g stroke={w} strokeWidth="1" fill="none" opacity="0.6">{[19, 24, 28.5].map((y) => <path key={y} d={`M4 ${y} l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2`} />)}</g>;
-    case "confetti": return <g opacity="0.85">{Array.from({ length: 10 }, (_, i) => <rect key={i} x={6 + ((i * 7) % 20)} y={17 + ((i * 5) % 11)} width="1.6" height="0.8" rx="0.3" fill={CONFETTI_C[i % 6]} transform={`rotate(${(i * 50) % 180} ${7 + ((i * 7) % 20)} ${17 + ((i * 5) % 11)})`} />)}</g>;
-    case "sparkle": return <g fill="#fff8d6" opacity="0.95">{[[8.5, 20], [23.5, 19], [9.5, 27], [22.5, 26.5]].map(([x, y]) => <path key={`${x}`} d={`M${x} ${y - 2}q.3 1.7 2 2-1.7.3-2 2-.3-1.7-2-2 1.7-.3 2-2z`} />)}</g>;
-  }
-}
-
-/** La caja de regalo del día (con su tapa y su moño aparte para poder abrirla). */
-export function GiftBoxArt({ day, phase = "closed", className }: { day: number; phase?: "closed" | "shake" | "pull" | "lift" | "gone"; className?: string }) {
-  const b = BOXES[Math.min(Math.max(day, 1), BOXES.length) - 1];
-  const reduce = useReducedMotion();
-  const clip = `gb${useId().replace(/:/g, "")}`;
-  const pulled = phase === "pull" || phase === "lift" || phase === "gone";
-  const lifted = phase === "lift" || phase === "gone";
-  const t = (d: number) => ({ duration: reduce ? 0.2 : d, ease: EASE_OUT });
-  const piece = { transformBox: "fill-box" as const, transformOrigin: "50% 100%" };
-  return (
-    <motion.svg viewBox="0 -4 32 36" className={cn("h-full w-full overflow-visible", className)} aria-hidden
-      animate={phase === "shake" && !reduce ? { transform: ["rotate(0deg)", "rotate(-7deg)", "rotate(6deg)", "rotate(-4deg)", "rotate(3deg)", "rotate(0deg)"] } : { transform: "rotate(0deg)" }}
-      transition={t(0.5)} style={{ transformOrigin: "50% 90%" }}>
-      <defs><clipPath id={clip}><path d={BODY} /></clipPath></defs>
-      <motion.g animate={{ opacity: phase === "gone" ? 0 : 1 }} transition={t(0.3)}>
-        <path d={BODY} fill={b.body} />
-        <g clipPath={`url(#${clip})`}><PatternArt p={b.pattern} /></g>
-        <rect x="13" y="15" width="6" height="15" fill={b.ribbon} stroke="rgb(0 0 0 / 0.12)" strokeWidth="0.3" />
-        <path d="M5 15 H27 V16.4 H5 Z" fill="rgb(0 0 0 / 0.12)" />
-      </motion.g>
-      <motion.g style={piece} animate={lifted ? (reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(-10px) rotate(-16deg)" }) : { opacity: 1, transform: "translateY(0px) rotate(0deg)" }} transition={t(0.45)}>
-        <path d={LID} fill={b.lid} />
-        <rect x="13" y="8" width="6" height="7" fill={b.ribbon} stroke="rgb(0 0 0 / 0.12)" strokeWidth="0.3" />
-        <path d="M5 8.6 H11 V9.4 H5 Z" fill="#fff" opacity="0.35" />
-      </motion.g>
-      <motion.g style={{ ...piece, transformOrigin: "50% 80%" }} animate={pulled ? (reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(-12px) rotate(22deg)" }) : { opacity: 1, transform: "translateY(0px) rotate(0deg)" }} transition={t(0.35)}>
-        <path d={BOW} fill={b.bow} stroke="rgb(0 0 0 / 0.15)" strokeWidth="0.3" />
-        <path d={KNOT} fill={b.ribbon} stroke="rgb(0 0 0 / 0.15)" strokeWidth="0.3" />
-      </motion.g>
-    </motion.svg>
-  );
+export function GiftBoxArt({ day, phase = "closed", angle = 0, className }: { day: number; phase?: BoxPhase; angle?: number; className?: string }) {
+  return <KitBox day={day} phase={phase} angle={angle} className={className} />;
 }
 
 // ── Lo que trae cada regalo ─────────────────────────────────────────
@@ -216,12 +169,12 @@ export function SouvenirPhoto({ s, now, name, character, outfit, save }: { s: Cu
           {Array.from({ length: 12 }, (_, i) => { const t = (i + 0.5) / 12, x = -4 + 208 * t, y = 4 + 44 * t * (1 - t); return <path key={i} d={`M${x - 6} ${y} L${x + 6} ${y} L${x} ${y + 11} Z`} fill={CONFETTI_C[i % 6]} />; })}
           <text x="100" y="36" textAnchor="middle" fontSize="9" fontWeight="700" fill="#b8325a">{`¡Feliz cumpleaños${name ? `, ${name}` : ""}!`}</text>
         </svg>
-        <span className="absolute left-2 top-10 block w-10 sm:w-12"><Fluent name="balloon" className="h-auto w-full" /></span>
-        <span className="absolute right-2 top-12 block w-9 sm:w-11"><Fluent name="balloon" className="h-auto w-full" /></span>
+        <span className="absolute left-2 top-10 block h-20 sm:h-24"><KitBalloon color="rojo" float={false} /></span>
+        <span className="absolute right-2 top-12 block h-16 sm:h-20"><KitBalloon color="azul" float={false} /></span>
         <div className="absolute inset-x-0 bottom-2 flex items-end justify-center gap-1 px-2">
           <span className="block h-28 shrink-0 sm:h-32"><DressedImage char={character} outfit={{ ...outfit, head: "wear:x-corona-cumple" }} className="h-28 sm:h-32" alt="" /></span>
           <span className="block h-24 shrink-0 sm:h-28"><DressedImage char="mochito" outfit={{ head: "wear:fiesta" }} className="h-24 sm:h-28" alt="" /></span>
-          <span className="block h-16 w-20 shrink-0"><CakeMini /></span>
+          <span className="block h-20 w-20 shrink-0"><KitCake cake={s.cake ?? { flavor: "vainilla", frosting: "rosa", top: "chispas", tiers: 2 }} name={name} candles={3} lit={[true, true, true]} /></span>
           {guests.map((f) => <span key={f.id} className="block size-12 shrink-0 sm:size-14"><PuppyArt friend={f} /></span>)}
         </div>
       </div>
@@ -232,19 +185,9 @@ export function SouvenirPhoto({ s, now, name, character, outfit, save }: { s: Cu
   );
 }
 
-function CakeMini() {
-  return (
-    <svg viewBox="0 0 60 48" className="h-full w-full" aria-hidden>
-      <rect x="8" y="22" width="44" height="22" rx="4" fill="#f4e3b5" />
-      <path d="M8 28 q4 6 8 0 t8 0 t8 0 t8 0 t8 0 t4 0 V26 a4 4 0 0 0 -4 -4 H12 a4 4 0 0 0 -4 4z" fill="#ef7fa6" />
-      {[20, 30, 40].map((x, i) => <g key={x}><rect x={x - 1.5} y="10" width="3" height="12" rx="1" fill={CONFETTI_C[i + 2]} /><path d={`M${x} 3 q3 4 0 7 q-3 -3 0 -7z`} fill="#f6a623" /></g>)}
-    </svg>
-  );
-}
-
 // ── Abrir el regalo ─────────────────────────────────────────────────
 
-type Phase = "closed" | "shake" | "pull" | "lift" | "gone";
+type Phase = BoxPhase;
 const dayDate = (at: number) => `${new Date(at).getDate()} de diciembre`;
 
 /** La ventana para abrir un regalo (o volver a verlo desde la vitrina). Se cierra con el botón, la X o Escape. */
@@ -255,6 +198,8 @@ export function GiftReveal({ day, mode, now, s, name, character, outfit, house, 
   const gift = GIFTS[day - 1];
   const [phase, setPhase] = useState<Phase>(mode === "ver" ? "gone" : "closed");
   const [worn, setWorn] = useState(false);
+  const [angle, setAngle] = useState(0);
+  const drag = useRef<{ x: number; a: number; moved: boolean } | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const first = useRef<HTMLButtonElement>(null);
   const done = useRef<HTMLButtonElement>(null);
@@ -275,6 +220,8 @@ export function GiftReveal({ day, mode, now, s, name, character, outfit, house, 
 
   function open() {
     if (phase !== "closed") return;
+    if (drag.current?.moved) return;
+    setAngle(0);
     sfx("click");
     void openGift(now, day);
     if (reduce) { setPhase("gone"); sfx("cash"); return; }
@@ -292,16 +239,31 @@ export function GiftReveal({ day, mode, now, s, name, character, outfit, house, 
         initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "scale(0.95)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={{ duration: 0.25, ease: EASE_OUT }}
         className="relative flex max-h-[92dvh] w-full max-w-md flex-col gap-3 overflow-y-auto overflow-x-hidden rounded-[2rem] bg-card p-5 shadow-xl">
         {shown && <Confetti pieces={day === WEEK ? 48 : 30} />}
+        {shown && mode === "abrir" && <span className="pointer-events-none absolute inset-x-0 top-0 h-72"><KitConfettiRain run={day} /></span>}
         <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-secondary active:scale-[0.97]"><X className="size-5" aria-hidden /></button>
         <p className="relative pr-12 text-xs font-semibold text-muted-foreground">{mode === "ver" ? `Llegó el ${dayDate(at)}` : `Regalo del día ${day} de ${WEEK}`}</p>
         <h2 id={titleId} className="relative pr-12 text-2xl">{shown ? gift.label : day === WEEK ? "¡El regalo más grande!" : "¡Llegó tu regalo!"}</h2>
 
         {!shown && (
           <div className="relative flex flex-col items-center gap-3">
-            <button ref={first} type="button" onClick={open} disabled={phase !== "closed"} aria-label={`Abrir la caja ${BOXES[day - 1].paper}`}
-              className="grid aspect-square w-full max-w-64 place-items-center rounded-3xl active:scale-[0.97] disabled:active:scale-100">
-              <span className="block" style={{ width: `${BOXES[day - 1].size * 100}%` }}><GiftBoxArt day={day} phase={phase} /></span>
-            </button>
+            <div className="relative flex w-full items-end justify-center gap-1">
+              {phase !== "closed" && <span className="block h-32 shrink-0 sm:h-36"><KitMochito pose="abrir" label="Mochito te ayuda a abrir la caja" /></span>}
+              <button ref={first} type="button" onClick={open} disabled={phase !== "closed"} aria-label={`Abrir la caja ${BOXES[day - 1].paper}`}
+                onPointerDown={(e) => { if (phase === "closed") drag.current = { x: e.clientX, a: angle, moved: false }; }}
+                onPointerMove={(e) => { const d = drag.current; if (!d) return; const step = Math.round((e.clientX - d.x) / 40); if (step !== 0) d.moved = true; setAngle(d.a - step); }}
+                onPointerUp={() => { setTimeout(() => { drag.current = null; }, 0); }}
+                onPointerCancel={() => { drag.current = null; }}
+                className="grid aspect-square w-full max-w-64 touch-pan-y place-items-center rounded-3xl active:scale-[0.97] disabled:active:scale-100">
+                <span className="block" style={{ width: `${BOXES[day - 1].size * 100}%` }}><GiftBoxArt day={day} phase={phase} angle={angle} /></span>
+              </button>
+            </div>
+            {phase === "closed" && (
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => { setAngle((a) => a + 1); sfx("click"); }} aria-label="Girar la caja a la izquierda" className="grid size-11 place-items-center rounded-full bg-secondary active:scale-[0.97]"><RotateCcw className="size-5" aria-hidden /></button>
+                <span className="text-xs text-muted-foreground">Gírala para verla por todos lados</span>
+                <button type="button" onClick={() => { setAngle((a) => a - 1); sfx("click"); }} aria-label="Girar la caja a la derecha" className="grid size-11 place-items-center rounded-full bg-secondary active:scale-[0.97]"><RotateCw className="size-5" aria-hidden /></button>
+              </div>
+            )}
             <p className="text-sm text-muted-foreground" aria-live="polite">{phase === "closed" ? "Toca la caja para jalar el listón." : phase === "shake" ? "¿Qué será?" : "¡Se abre la tapa!"}</p>
           </div>
         )}

@@ -5,12 +5,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Cake, Check, Gift, Lock, PartyPopper, Sparkles } from "lucide-react";
 import { CREDIT, Confetti, Fluent, GiftBoxArt, GiftReveal, GiftShelf } from "@/components/cumple-regalos";
+import { KIT_BALLOONS, KitBalloon, KitCake, KitGarland, KitMochito, KitPile, KitPinata, KitTrophy } from "@/components/cumple-kit";
+import { MochitoFigure } from "@/components/mochito-figure";
 import { DressedImage } from "@/components/dressed-image";
 import type { House } from "@/components/mochito-house";
 import { PuppyArt } from "@/components/puppy-art";
 import { useProfile } from "@/lib/db/profile";
 import {
-  AGE_MAX, BALLOONS, BALLOON_COLORS, CAKE_FLAVORS, CAKE_FROSTING, CAKE_TOPS, CANDIES, GARLAND, GIFTS, MIN_GUESTS, PINATAS, PINATA_HITS, PUFFS, PARTY_BONUS, SURPRISES, TASKS, WEEK,
+  AGE_MAX, BALLOONS, BALLOON_COLORS, CAKE_FLAVORS, CAKE_FROSTING, CAKE_TIERS, CAKE_TOPS, CANDIES, GARLAND, GIFTS, MIN_GUESTS, PINATAS, PINATA_HITS, PUFFS, PARTY_BONUS, SURPRISES, TASKS, WEEK,
   candlesFor, cumpleOf, cumpleThisYear, faltan, garlandShuffle, pendingItems, readiness, taskDone, type CumpleState, type GiftItem, type TaskId,
 } from "@/lib/cumple";
 import { deliverGifts, finishParty, saveCumple } from "@/lib/cumple-actions";
@@ -84,77 +86,36 @@ export function CumpleCard() {
 
 // ── Dibujos ─────────────────────────────────────────────────────────
 
-export function CakeArt({ cake, name, candles = 0, lit = [], age }: { cake?: CumpleState["cake"]; name?: string; candles?: number; lit?: boolean[]; age?: number }) {
-  const flavor = CAKE_FLAVORS.find((f) => f.id === cake?.flavor)?.color ?? "#f4e3b5";
-  const frost = CAKE_FROSTING.find((f) => f.id === cake?.frosting)?.color ?? "#fffaf0";
-  const top = cake?.top;
-  return (
-    <svg viewBox="0 0 120 100" className="h-full w-full" aria-hidden>
-      <ellipse cx="60" cy="93" rx="50" ry="5" fill="rgb(0 0 0 / 0.1)" />
-      <rect x="14" y="60" width="92" height="30" rx="6" fill={flavor} />
-      <rect x="22" y="36" width="76" height="28" rx="6" fill={flavor} />
-      <path d="M22 44 q6 8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 V38 a6 6 0 0 0 -6 -6 H28 a6 6 0 0 0 -6 6z" fill={frost} />
-      <path d="M14 68 q6 8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t10 0 V64 a6 6 0 0 0 -6 -6 H20 a6 6 0 0 0 -6 6z" fill={frost} />
-      {top === "chispas" && Array.from({ length: 16 }, (_, i) => <rect key={i} x={24 + ((i * 17) % 72)} y={39 + ((i * 7) % 6)} width="4" height="1.6" rx="0.8" fill={CONFETTI_C[i % 6]} transform={`rotate(${(i * 40) % 180} ${26 + ((i * 17) % 72)} ${40 + ((i * 7) % 6)})`} />)}
-      {top === "fresas" && [30, 46, 62, 78, 92].map((x) => <path key={x} d={`M${x} 40 q-4 -1 -3 4 q2 4 3 5 q1 -1 3 -5 q1 -5 -3 -4z`} fill="#d6453d" />)}
-      {top === "estrellas" && [32, 52, 72, 90].map((x) => <path key={x} d={`M${x} 37 l1.5 3 3.3 .4 -2.4 2.2 .7 3.2 -3.1 -1.7 -3.1 1.7 .7 -3.2 -2.4 -2.2 3.3 -.4z`} fill="#f6c744" />)}
-      {name && <text x="60" y="82" textAnchor="middle" fontSize={name.length > 10 ? 6 : 8} fontWeight="700" fill="#d6453d">{name}</text>}
-      {Array.from({ length: candles }, (_, i) => {
-        const x = 60 - ((candles - 1) * 6.5) / 2 + i * 6.5;
-        return (
-          <g key={i}>
-            <rect x={x - 1.6} y="20" width="3.2" height="14" rx="1" fill={CONFETTI_C[i % 6]} />
-            {lit[i] && <path d={`M${x} 11 q3 4 0 8 q-3 -4 0 -8z`} fill="#f6a623" />}
-            {lit[i] && <circle cx={x} cy="16" r="1.4" fill="#fff3b0" />}
-          </g>
-        );
-      })}
-      {age !== undefined && age > 10 && <text x="60" y="10" textAnchor="middle" fontSize="9" fontWeight="800" fill="#d6453d">{age}</text>}
-    </svg>
-  );
+/** El pastel de cumpleaños con los dibujos de Mochito. Con `onCandle`, cada velita se apaga al tocarla. */
+export function CakeArt({ cake, name, candles = 0, lit = [], build, onCandle }: { cake?: CumpleState["cake"]; name?: string; candles?: number; lit?: boolean[]; age?: number; build?: number | string; onCandle?: (i: number) => void }) {
+  return <KitCake cake={cake} name={name} candles={candles} lit={lit} build={build} onCandle={onCandle} />;
 }
 
-function PinataArt({ shape, broken }: { shape?: string; broken?: boolean }) {
-  const c = "#ef7fa6";
-  return (
-    <svg viewBox="0 0 80 80" className="h-full w-full" aria-hidden>
-      <path d="M40 0 V14" stroke="#8a5a2e" strokeWidth="1.5" />
-      <g opacity={broken ? 0.35 : 1} transform={broken ? "rotate(18 40 40)" : undefined}>
-        {shape === "burrito" ? (
-          <g><rect x="18" y="30" width="40" height="22" rx="8" fill="#9ad0f5" /><rect x="50" y="18" width="14" height="22" rx="5" fill="#9ad0f5" /><path d="M54 18 l-2 -8 l5 6z M61 18 l2 -8 l-5 6z" fill="#9ad0f5" />{[22, 30, 38, 46, 54].map((x, i) => <rect key={x} x={x} y="34" width="4" height="14" fill={CONFETTI_C[i]} opacity="0.8" />)}<rect x="22" y="50" width="5" height="14" fill="#9ad0f5" /><rect x="48" y="50" width="5" height="14" fill="#9ad0f5" /></g>
-        ) : shape === "hueso" ? (
-          <path d="M18 34 a8 8 0 1 1 10 -8 h24 a8 8 0 1 1 10 8 v12 a8 8 0 1 1 -10 8 h-24 a8 8 0 1 1 -10 -8z" fill="#f2e8d5" stroke="#c9b48a" strokeWidth="1.5" />
-        ) : (
-          <g>
-            <circle cx="40" cy="40" r="14" fill={c} />
-            {[0, 72, 144, 216, 288].map((a, i) => <path key={a} d="M40 26 l6 -14 l6 14z" fill={CONFETTI_C[i]} transform={`rotate(${a} 40 40)`} />)}
-          </g>
-        )}
-      </g>
-      {broken && Array.from({ length: 12 }, (_, i) => <circle key={i} cx={20 + ((i * 13) % 44)} cy={62 + ((i * 5) % 14)} r="2.4" fill={CONFETTI_C[i % 6]} />)}
-    </svg>
-  );
+/** Color del globo del kit según el color guardado. */
+const balloonOf = (c: string) => KIT_BALLOONS[Math.max(0, BALLOON_COLORS.indexOf(c as (typeof BALLOON_COLORS)[number]))];
+
+function PinataArt({ shape, broken, hits }: { shape?: string; broken?: boolean; hits?: number }) {
+  return <KitPinata shape={shape} hits={broken ? PINATA_HITS : hits ?? 0} max={PINATA_HITS} />;
 }
 
 /** El salón de la fiesta: se va decorando con cada tarea. */
 function PartyRoom({ s, name, mochito = true }: { s: CumpleState; name?: string; mochito?: boolean }) {
-  const letters = GARLAND.split("");
-  return (
+    return (
     <div className="relative overflow-hidden rounded-3xl bg-[#fff6e9] p-3 dark:bg-[#3a2f24]">
-      <div className="flex h-10 items-start justify-center gap-0.5" aria-hidden>
-        {s.garland && letters.map((ch, i) => (ch === " " ? <span key={i} className="w-2" /> : <span key={i} className="grid h-7 w-[1.15rem] place-items-center text-[11px] font-bold text-white sm:w-6" style={{ background: CONFETTI_C[i % 6], clipPath: "polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)" }}>{ch}</span>))}
+      <div className="mx-auto flex min-h-10 max-w-xs items-start justify-center sm:max-w-sm" aria-hidden>
+        {s.garland && <KitGarland />}
       </div>
       <div className="grid grid-cols-[2rem_1fr_2rem] items-end gap-1 sm:grid-cols-[4rem_1fr_4rem] sm:gap-2">
         <div className="flex flex-col items-center gap-1" aria-hidden>
-          {(s.balloons ?? []).slice(0, 3).map((c, i) => <span key={i} className="block h-8 w-6 rounded-full" style={{ background: c }} />)}
+          {(s.balloons ?? []).slice(0, 3).map((c, i) => <span key={i} className="block h-12 sm:h-14"><KitBalloon color={balloonOf(c)} index={i} /></span>)}
         </div>
         <div className="flex min-w-0 items-end justify-center gap-1 sm:gap-2">
-          {mochito && <span className="block h-20 shrink-0 sm:h-24"><DressedImage char="mochito" outfit={{ head: "wear:fiesta" }} className="h-20 sm:h-24" alt="" /></span>}
-          <span className="block h-16 w-20 shrink-0 sm:h-20 sm:w-24">{s.cake ? <CakeArt cake={s.cake} name={name} /> : <span className="grid h-full place-items-center rounded-2xl border-2 border-dashed border-border text-[10px] text-muted-foreground">pastel</span>}</span>
-          <span className="block h-16 w-14 shrink-0 sm:h-20 sm:w-16">{s.pinata ? <PinataArt shape={s.pinata.shape} /> : <span className="grid h-full place-items-center rounded-2xl border-2 border-dashed border-border text-[10px] text-muted-foreground">piñata</span>}</span>
+          {mochito && <span className="block h-24 shrink-0 sm:h-28"><MochitoFigure festive="cumple" mood="feliz" /></span>}
+          <span className="block h-24 w-24 shrink-0 sm:h-28 sm:w-28">{s.cake ? <CakeArt cake={s.cake} name={name} /> : <span className="grid h-full place-items-center rounded-2xl border-2 border-dashed border-border text-[10px] text-muted-foreground">pastel</span>}</span>
+          <span className="block h-24 w-20 shrink-0 sm:h-28 sm:w-24">{s.pinata ? <PinataArt shape={s.pinata.shape} /> : <span className="grid h-full place-items-center rounded-2xl border-2 border-dashed border-border text-[10px] text-muted-foreground">piñata</span>}</span>
         </div>
         <div className="flex flex-col items-center gap-1" aria-hidden>
-          {(s.balloons ?? []).slice(3, 6).map((c, i) => <span key={i} className="block h-8 w-6 rounded-full" style={{ background: c }} />)}
+          {(s.balloons ?? []).slice(3, 6).map((c, i) => <span key={i} className="block h-12 sm:h-14"><KitBalloon color={balloonOf(c)} index={i + 3} /></span>)}
         </div>
       </div>
       {(s.invited?.length ?? 0) > 0 && (
@@ -209,8 +170,8 @@ function TaskBalloons({ s, onSave }: { s: CumpleState; onSave: (p: Partial<Cumpl
         {BALLOON_COLORS.map((c, i) => <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={["Rojo", "Amarillo", "Azul", "Verde", "Rosa", "Morado"][i]} onClick={() => setColor(c)} className={cn("size-11 rounded-full border-4 active:scale-[0.97]", color === c ? "border-foreground" : "border-transparent")} style={{ background: c }} />)}
       </div>
       <div className="flex min-h-28 items-end justify-center gap-2 rounded-3xl bg-secondary/60 p-3">
-        {done.map((c, i) => <span key={i} className="block h-14 w-10 rounded-full" style={{ background: c }} aria-hidden />)}
-        {done.length < BALLOONS && <span className="block rounded-full transition-transform duration-200" style={{ background: color, width: 40, height: 56, transform: `scale(${0.35 + (puffs / PUFFS) * 0.65})`, transformOrigin: "bottom" }} aria-hidden />}
+        {done.map((c, i) => <span key={i} className="block h-20" aria-hidden><KitBalloon color={balloonOf(c)} index={i} /></span>)}
+        {done.length < BALLOONS && <span className="block h-20 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `scale(${0.4 + (puffs / PUFFS) * 0.6})`, transformOrigin: "50% 100%" }} aria-hidden><KitBalloon color={balloonOf(color)} float={false} /></span>}
       </div>
       {done.length < BALLOONS && <button type="button" onClick={puff} className={cn(btn, "self-start bg-primary text-primary-foreground")}>Soplar</button>}
     </div>
@@ -234,7 +195,8 @@ function TaskGarland({ s, year, onSave }: { s: CumpleState; year: number; onSave
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm" aria-live="polite">{msg || `Cuelga las letras en orden para que diga «${GARLAND}».`}</p>
-      <p className="min-h-8 rounded-2xl bg-secondary/60 px-3 py-1 text-center text-xl font-bold tracking-widest">{shown.slice(0, 5)}{shown.length > 5 ? ` ${shown.slice(5)}` : ""}</p>
+      <div className="rounded-2xl bg-secondary/60 px-2 pb-1"><KitGarland shown={hung.length} /></div>
+      <p className="sr-only" aria-live="polite">Colgaste: {shown}</p>
       <div className="flex flex-wrap justify-center gap-1.5">
         {flags.map((f, k) => <button key={k} type="button" disabled={hung.includes(k)} onClick={() => hang(k)} className="grid h-12 w-10 place-items-center text-lg font-bold text-white active:scale-[0.97] disabled:opacity-25" style={{ background: CONFETTI_C[k % 6], clipPath: "polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)" }}>{f.ch}</button>)}
       </div>
@@ -243,7 +205,7 @@ function TaskGarland({ s, year, onSave }: { s: CumpleState; year: number; onSave
 }
 
 function TaskCake({ s, name, onSave }: { s: CumpleState; name?: string; onSave: (p: Partial<CumpleState>) => void }) {
-  const [cake, setCake] = useState(s.cake ?? { flavor: "", frosting: "", top: "" });
+  const [cake, setCake] = useState<NonNullable<CumpleState["cake"]>>(s.cake ?? { flavor: "", frosting: "", top: "", tiers: 2 });
   const ready = !!(cake.flavor && cake.frosting && cake.top);
   const group = (label: string, key: "flavor" | "frosting" | "top", opts: readonly { id: string; name: string }[]) => (
     <div className="flex flex-col gap-1.5">
@@ -255,7 +217,13 @@ function TaskCake({ s, name, onSave }: { s: CumpleState; name?: string; onSave: 
   );
   return (
     <div className="flex flex-col gap-3">
-      <div className="mx-auto h-32 w-40"><CakeArt cake={ready ? cake : { flavor: cake.flavor, frosting: cake.frosting, top: cake.top }} name={name} /></div>
+      <div className="mx-auto h-40 w-48"><CakeArt cake={cake} name={name} candles={1} lit={[true]} build={`${cake.tiers}${cake.flavor}${cake.frosting}${cake.top}`} /></div>
+      <div className="flex flex-col gap-1.5">
+        <p className="text-sm font-semibold">Pisos</p>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Pisos">
+          {CAKE_TIERS.map((t) => <button key={t} type="button" role="radio" aria-checked={(cake.tiers ?? 2) === t} onClick={() => { setCake({ ...cake, tiers: t }); sfx("click"); }} className={cn(chip, (cake.tiers ?? 2) === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card")}>{t} {t === 1 ? "piso" : "pisos"}</button>)}
+        </div>
+      </div>
       {group("Sabor", "flavor", CAKE_FLAVORS)}
       {group("Betún", "frosting", CAKE_FROSTING)}
       {group("Decoración", "top", CAKE_TOPS)}
@@ -265,7 +233,7 @@ function TaskCake({ s, name, onSave }: { s: CumpleState; name?: string; onSave: 
 }
 
 function TaskPinata({ s, onSave }: { s: CumpleState; onSave: (p: Partial<CumpleState>) => void }) {
-  const [shape, setShape] = useState(s.pinata?.shape ?? "");
+  const [shape, setShape] = useState(() => { const sh = s.pinata?.shape ?? ""; return !sh || PINATAS.some((p) => p.id === sh) ? sh : "estrella"; });
   const [candies, setCandies] = useState(s.pinata?.candies ?? 0);
   function add() {
     if (!shape || candies >= CANDIES) return;
@@ -281,7 +249,7 @@ function TaskPinata({ s, onSave }: { s: CumpleState; onSave: (p: Partial<CumpleS
       </div>
       {shape && (
         <>
-          <div className="mx-auto h-28 w-28"><PinataArt shape={shape} /></div>
+          <div className="mx-auto h-36 w-36"><PinataArt shape={shape} /></div>
           <p className="text-sm" aria-live="polite">Dulces adentro: {candies} de {CANDIES}</p>
           {candies < CANDIES && <button type="button" onClick={add} className={cn(btn, "self-start bg-primary text-primary-foreground")}>Echar un dulce</button>}
         </>
@@ -324,6 +292,7 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
   const candles = candlesFor(age);
   const [lit, setLit] = useState<boolean[]>(() => Array(candles).fill(true));
   const [hits, setHits] = useState(0);
+  const [blows, setBlows] = useState(0);
   const [prize, setPrize] = useState<typeof PARTY_BONUS | null>(null);
   const sent = useRef(false);
   const guests = (s.invited ?? []).map((id) => FRIENDS.find((f) => f.id === id)).filter(Boolean) as typeof FRIENDS;
@@ -331,13 +300,13 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
   function blow(i: number) {
     if (!lit[i]) return;
     const n = lit.map((x, k) => (k === i ? false : x));
-    setLit(n); sfx("click");
+    setLit(n); setBlows((b) => b + 1); sfx("click");
     if (n.every((x) => !x)) { sfx("success"); setTimeout(() => setStep("pinata"), 900); }
   }
   function blowHard() {
     const left = lit.map((x, k) => (x ? k : -1)).filter((k) => k >= 0);
     const n = lit.map((x, k) => (left.slice(0, 2).includes(k) ? false : x));
-    setLit(n); sfx("click");
+    setLit(n); setBlows((b) => b + 1); sfx("click");
     if (n.every((x) => !x)) { sfx("success"); setTimeout(() => setStep("pinata"), 900); }
   }
   function hit() {
@@ -372,7 +341,7 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
           <p className="text-sm">¡Llegaron tus invitados! Todos traen gorrito de fiesta.</p>
           <div className="flex flex-wrap items-end justify-center gap-2">
             <span className="block h-28"><DressedImage char={character} outfit={{ ...outfit, ...(outfit?.head ? {} : { head: "wear:fiesta" }) }} className="h-28" alt={`Tú${name ? `, ${name}` : ""}, en tu fiesta`} /></span>
-            <span className="block h-24"><DressedImage char="mochito" outfit={{ head: "wear:fiesta" }} className="h-24" alt="Mochito con gorro de fiesta" /></span>
+            <span className="block h-24" role="img" aria-label="Mochito con gorro de fiesta"><MochitoFigure festive="cumple" mood="muy_feliz" action="saludar" /></span>
             {guests.map((f, i) => (
               <motion.span key={f.id} className="block size-14" initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(16px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.4, delay: 0.15 + i * 0.08, ease: EASE_OUT }}>
                 <PuppyArt friend={f} />
@@ -385,11 +354,11 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
       )}
       {step === "velas" && (
         <div className="relative flex flex-col gap-3">
-          <p className="text-sm" aria-live="polite">Todos cantan las mañanitas. Pide un deseo y sopla cada velita (tócalas).</p>
-          <div className="relative mx-auto h-44 w-56">
-            <CakeArt cake={s.cake} name={name} candles={candles} lit={lit} age={age} />
-            <div className="absolute inset-x-0 top-0 flex h-1/3 justify-center" role="group" aria-label="Velitas">
-              {lit.map((on, i) => <button key={i} type="button" onClick={() => blow(i)} aria-label={`Vela ${i + 1}${on ? ", encendida" : ", apagada"}`} className="h-full flex-1 max-w-11" />)}
+          <p className="text-sm" aria-live="polite">Todos cantan las mañanitas. Pide un deseo y toca las velitas para soplarlas.</p>
+          <div className="flex items-end justify-center gap-1">
+            <span className="block h-36 shrink-0 sm:h-44"><KitMochito pose="soplar" run={blows} label="Mochito sopla contigo" /></span>
+            <div className="relative h-44 w-52 sm:h-52 sm:w-60">
+              <CakeArt cake={s.cake} name={name} candles={candles} lit={lit} onCandle={blow} />
             </div>
           </div>
           <p className="text-center text-xs text-muted-foreground" aria-live="polite">Quedan {lit.filter(Boolean).length} {lit.filter(Boolean).length === 1 ? "velita" : "velitas"} encendidas.</p>
@@ -399,22 +368,29 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
       {step === "pinata" && (
         <div className="relative flex flex-col items-center gap-3">
           <p className="self-start text-sm" aria-live="polite">¡A romper la piñata! Golpes: {hits} de {PINATA_HITS}.</p>
-          <motion.button type="button" onClick={hit} disabled={hits >= PINATA_HITS} aria-label="Pegarle a la piñata" className="h-40 w-40 active:scale-[0.97]" animate={reduce ? undefined : { transform: hits % 2 ? "rotate(8deg)" : "rotate(-8deg)" }} transition={{ duration: 0.18, ease: EASE_OUT }}>
-            <PinataArt shape={s.pinata?.shape ?? "estrella"} broken={hits >= PINATA_HITS} />
+          <motion.button type="button" onClick={hit} disabled={hits >= PINATA_HITS} aria-label="Pegarle a la piñata" className="h-48 w-48 active:scale-[0.97]" animate={reduce ? undefined : { transform: hits % 2 ? "rotate(6deg)" : "rotate(-6deg)" }} transition={{ duration: 0.18, ease: EASE_OUT }}>
+            <PinataArt shape={s.pinata?.shape ?? "estrella"} hits={hits} />
           </motion.button>
         </div>
       )}
       {step === "regalo" && (
         <div className="relative flex flex-col items-center gap-3">
           <p className="text-sm">Mochito te trae el regalo más grande de todos.</p>
-          <button type="button" onClick={open} className="grid size-44 place-items-center rounded-3xl active:scale-[0.97]" aria-label="Abrir el regalo de cumpleaños"><GiftBoxArt day={WEEK} /></button>
+          <div className="relative grid w-full max-w-sm place-items-center">
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 block h-32 opacity-90"><KitPile /></span>
+            <button type="button" onClick={open} className="relative grid size-44 place-items-center rounded-3xl active:scale-[0.97]" aria-label="Abrir el regalo de cumpleaños"><GiftBoxArt day={WEEK} /></button>
+          </div>
         </div>
       )}
       {step === "fin" && (
         <div className="relative flex flex-col gap-2">
           <p className="text-lg font-semibold">¡Feliz cumpleaños{name ? `, ${name}` : ""}!</p>
           <p className="text-sm">{prize ? `Ganaste ${prize.coins} monedas y ${prize.xp} de experiencia. ` : ""}Tus amigos se llevaron sus bolsitas y Mochito se comió las migajas del pastel. Tu regalo grande y la foto de recuerdo quedaron en la vitrina.</p>
-          <div className="mx-auto h-28 w-36"><CakeArt cake={s.cake} name={name} candles={candlesFor(s.age ?? age)} age={s.age ?? age} /></div>
+          <div className="flex items-end justify-center gap-2">
+            <span className="block h-32 shrink-0"><KitMochito pose="saltar" loop label="Mochito salta de alegría" /></span>
+            <span className="block h-28 w-32 shrink-0"><CakeArt cake={s.cake} name={name} candles={candlesFor(s.age ?? age)} /></span>
+            <span className="block h-20 w-16 shrink-0" role="img" aria-label="Trofeo de cumpleaños"><KitTrophy /></span>
+          </div>
         </div>
       )}
     </section>

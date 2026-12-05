@@ -1,0 +1,5444 @@
+{
+  "version": 1,
+  "stroke": "#80501F",
+  "coordinate_system": "SVG user units; local pivots before transforms",
+  "families": {
+    "01_pasteles": 58,
+    "02_regalos": 42,
+    "03_fiesta": 48,
+    "04_mochito": 20
+  },
+  "assets": [
+    {
+      "file": "01_pasteles/pastel_1_pisos.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "plato",
+        "piso_1",
+        "relleno_vainilla",
+        "betun_1"
+      ],
+      "pivots": {
+        "plato": [
+          160.0,
+          290.0
+        ],
+        "piso_1": [
+          160.0,
+          281.0
+        ],
+        "betun_1": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": "Piso y betún separados; mover ambos conjuntamente al apilar."
+    },
+    {
+      "file": "01_pasteles/pastel_2_pisos.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "plato",
+        "piso_1",
+        "relleno_vainilla",
+        "betun_1",
+        "piso_2",
+        "relleno_vainilla_2",
+        "betun_2"
+      ],
+      "pivots": {
+        "plato": [
+          160.0,
+          290.0
+        ],
+        "piso_1": [
+          160.0,
+          281.0
+        ],
+        "betun_1": [
+          160.0,
+          225.0
+        ],
+        "piso_2": [
+          160.0,
+          221.0
+        ],
+        "betun_2": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": "Piso y betún separados; mover ambos conjuntamente al apilar."
+    },
+    {
+      "file": "01_pasteles/pastel_3_pisos.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "plato",
+        "piso_1",
+        "relleno_vainilla",
+        "betun_1",
+        "piso_2",
+        "relleno_vainilla_2",
+        "betun_2",
+        "piso_3",
+        "relleno_vainilla_3",
+        "betun_3"
+      ],
+      "pivots": {
+        "plato": [
+          160.0,
+          290.0
+        ],
+        "piso_1": [
+          160.0,
+          281.0
+        ],
+        "betun_1": [
+          160.0,
+          225.0
+        ],
+        "piso_2": [
+          160.0,
+          221.0
+        ],
+        "betun_2": [
+          160.0,
+          165.0
+        ],
+        "piso_3": [
+          160.0,
+          161.0
+        ],
+        "betun_3": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": "Piso y betún separados; mover ambos conjuntamente al apilar."
+    },
+    {
+      "file": "01_pasteles/plato.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "plato"
+      ],
+      "pivots": {
+        "plato": [
+          160.0,
+          290.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_vainilla_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_vainilla"
+      ],
+      "pivots": {
+        "relleno_vainilla": [
+          160.0,
+          281.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_chocolate_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_chocolate"
+      ],
+      "pivots": {
+        "relleno_chocolate": [
+          160.0,
+          281.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_fresa_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_fresa"
+      ],
+      "pivots": {
+        "relleno_fresa": [
+          160.0,
+          281.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_blanco_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_blanco"
+      ],
+      "pivots": {
+        "escurrido_blanco": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_rosa_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_rosa"
+      ],
+      "pivots": {
+        "escurrido_rosa": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_azul_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_azul"
+      ],
+      "pivots": {
+        "escurrido_azul": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_amarillo_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_amarillo"
+      ],
+      "pivots": {
+        "escurrido_amarillo": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_vainilla_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_vainilla"
+      ],
+      "pivots": {
+        "relleno_vainilla": [
+          160.0,
+          221.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_chocolate_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_chocolate"
+      ],
+      "pivots": {
+        "relleno_chocolate": [
+          160.0,
+          221.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_fresa_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_fresa"
+      ],
+      "pivots": {
+        "relleno_fresa": [
+          160.0,
+          221.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_blanco_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_blanco"
+      ],
+      "pivots": {
+        "escurrido_blanco": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_rosa_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_rosa"
+      ],
+      "pivots": {
+        "escurrido_rosa": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_azul_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_azul"
+      ],
+      "pivots": {
+        "escurrido_azul": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_amarillo_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_amarillo"
+      ],
+      "pivots": {
+        "escurrido_amarillo": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_vainilla_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_vainilla"
+      ],
+      "pivots": {
+        "relleno_vainilla": [
+          160.0,
+          161.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_chocolate_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_chocolate"
+      ],
+      "pivots": {
+        "relleno_chocolate": [
+          160.0,
+          161.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/relleno_fresa_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "relleno_fresa"
+      ],
+      "pivots": {
+        "relleno_fresa": [
+          160.0,
+          161.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_blanco_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_blanco"
+      ],
+      "pivots": {
+        "escurrido_blanco": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_rosa_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_rosa"
+      ],
+      "pivots": {
+        "escurrido_rosa": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_azul_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_azul"
+      ],
+      "pivots": {
+        "escurrido_azul": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/escurrido_amarillo_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "escurrido_amarillo"
+      ],
+      "pivots": {
+        "escurrido_amarillo": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/chispas_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "chispas",
+        "chispa_01",
+        "chispa_02",
+        "chispa_03",
+        "chispa_04",
+        "chispa_05",
+        "chispa_06",
+        "chispa_07",
+        "chispa_08",
+        "chispa_09",
+        "chispa_10"
+      ],
+      "pivots": {
+        "chispas": [
+          160.0,
+          225.0
+        ],
+        "chispa_01": [
+          65.0,
+          233.0
+        ],
+        "chispa_02": [
+          102.33333333333334,
+          246.0
+        ],
+        "chispa_03": [
+          139.66666666666669,
+          242.0
+        ],
+        "chispa_04": [
+          177.0,
+          238.0
+        ],
+        "chispa_05": [
+          214.33333333333334,
+          234.0
+        ],
+        "chispa_06": [
+          65.0,
+          247.0
+        ],
+        "chispa_07": [
+          102.33333333333334,
+          243.0
+        ],
+        "chispa_08": [
+          139.66666666666669,
+          239.0
+        ],
+        "chispa_09": [
+          177.0,
+          235.0
+        ],
+        "chispa_10": [
+          214.33333333333334,
+          248.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/fresas_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "fresas",
+        "fresa_1",
+        "fresa_2",
+        "fresa_3"
+      ],
+      "pivots": {
+        "fresas": [
+          160.0,
+          225.0
+        ],
+        "fresa_1": [
+          70.0,
+          225.0
+        ],
+        "fresa_2": [
+          160.0,
+          225.0
+        ],
+        "fresa_3": [
+          250.0,
+          225.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/estrellas_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "estrellas",
+        "estrella_1",
+        "estrella_2",
+        "estrella_3"
+      ],
+      "pivots": {
+        "estrellas": [
+          160.0,
+          225.0
+        ],
+        "estrella_1": [
+          68.0,
+          218.0
+        ],
+        "estrella_2": [
+          160.0,
+          218.0
+        ],
+        "estrella_3": [
+          252.0,
+          218.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/cereza_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cereza"
+      ],
+      "pivots": {
+        "cereza": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/letrero_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "letrero"
+      ],
+      "pivots": {
+        "letrero": [
+          160.0,
+          225.0
+        ]
+      },
+      "notes": "Área de texto vacía; data-text-anchor indica el centro de la línea base."
+    },
+    {
+      "file": "01_pasteles/chispas_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "chispas",
+        "chispa_01",
+        "chispa_02",
+        "chispa_03",
+        "chispa_04",
+        "chispa_05",
+        "chispa_06",
+        "chispa_07",
+        "chispa_08",
+        "chispa_09",
+        "chispa_10"
+      ],
+      "pivots": {
+        "chispas": [
+          160.0,
+          165.0
+        ],
+        "chispa_01": [
+          99.0,
+          173.0
+        ],
+        "chispa_02": [
+          125.0,
+          186.0
+        ],
+        "chispa_03": [
+          151.0,
+          182.0
+        ],
+        "chispa_04": [
+          177.0,
+          178.0
+        ],
+        "chispa_05": [
+          203.0,
+          174.0
+        ],
+        "chispa_06": [
+          99.0,
+          187.0
+        ],
+        "chispa_07": [
+          125.0,
+          183.0
+        ],
+        "chispa_08": [
+          151.0,
+          179.0
+        ],
+        "chispa_09": [
+          177.0,
+          175.0
+        ],
+        "chispa_10": [
+          203.0,
+          188.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/fresas_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "fresas",
+        "fresa_1",
+        "fresa_2",
+        "fresa_3"
+      ],
+      "pivots": {
+        "fresas": [
+          160.0,
+          165.0
+        ],
+        "fresa_1": [
+          104.0,
+          165.0
+        ],
+        "fresa_2": [
+          160.0,
+          165.0
+        ],
+        "fresa_3": [
+          216.0,
+          165.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/estrellas_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "estrellas",
+        "estrella_1",
+        "estrella_2",
+        "estrella_3"
+      ],
+      "pivots": {
+        "estrellas": [
+          160.0,
+          165.0
+        ],
+        "estrella_1": [
+          102.0,
+          158.0
+        ],
+        "estrella_2": [
+          160.0,
+          158.0
+        ],
+        "estrella_3": [
+          218.0,
+          158.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/cereza_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cereza"
+      ],
+      "pivots": {
+        "cereza": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/letrero_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "letrero"
+      ],
+      "pivots": {
+        "letrero": [
+          160.0,
+          165.0
+        ]
+      },
+      "notes": "Área de texto vacía; data-text-anchor indica el centro de la línea base."
+    },
+    {
+      "file": "01_pasteles/chispas_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "chispas",
+        "chispa_01",
+        "chispa_02",
+        "chispa_03",
+        "chispa_04",
+        "chispa_05",
+        "chispa_06",
+        "chispa_07",
+        "chispa_08",
+        "chispa_09",
+        "chispa_10"
+      ],
+      "pivots": {
+        "chispas": [
+          160.0,
+          105.0
+        ],
+        "chispa_01": [
+          129.0,
+          113.0
+        ],
+        "chispa_02": [
+          145.0,
+          126.0
+        ],
+        "chispa_03": [
+          161.0,
+          122.0
+        ],
+        "chispa_04": [
+          177.0,
+          118.0
+        ],
+        "chispa_05": [
+          193.0,
+          114.0
+        ],
+        "chispa_06": [
+          129.0,
+          127.0
+        ],
+        "chispa_07": [
+          145.0,
+          123.0
+        ],
+        "chispa_08": [
+          161.0,
+          119.0
+        ],
+        "chispa_09": [
+          177.0,
+          115.0
+        ],
+        "chispa_10": [
+          193.0,
+          128.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/fresas_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "fresas",
+        "fresa_1",
+        "fresa_2",
+        "fresa_3"
+      ],
+      "pivots": {
+        "fresas": [
+          160.0,
+          105.0
+        ],
+        "fresa_1": [
+          134.0,
+          105.0
+        ],
+        "fresa_2": [
+          160.0,
+          105.0
+        ],
+        "fresa_3": [
+          186.0,
+          105.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/estrellas_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "estrellas",
+        "estrella_1",
+        "estrella_2",
+        "estrella_3"
+      ],
+      "pivots": {
+        "estrellas": [
+          160.0,
+          105.0
+        ],
+        "estrella_1": [
+          132.0,
+          98.0
+        ],
+        "estrella_2": [
+          160.0,
+          98.0
+        ],
+        "estrella_3": [
+          188.0,
+          98.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/cereza_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cereza"
+      ],
+      "pivots": {
+        "cereza": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/letrero_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "letrero"
+      ],
+      "pivots": {
+        "letrero": [
+          160.0,
+          105.0
+        ]
+      },
+      "notes": "Área de texto vacía; data-text-anchor indica el centro de la línea base."
+    },
+    {
+      "file": "01_pasteles/vela_piso_1.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "vela",
+        "mecha"
+      ],
+      "pivots": {
+        "vela": [
+          160.0,
+          225.0
+        ],
+        "mecha": [
+          160.0,
+          180.0
+        ]
+      },
+      "notes": "Ancla de llama: 160 173."
+    },
+    {
+      "file": "01_pasteles/vela_piso_2.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "vela",
+        "mecha"
+      ],
+      "pivots": {
+        "vela": [
+          160.0,
+          165.0
+        ],
+        "mecha": [
+          160.0,
+          120.0
+        ]
+      },
+      "notes": "Ancla de llama: 160 113."
+    },
+    {
+      "file": "01_pasteles/vela_piso_3.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "vela",
+        "mecha"
+      ],
+      "pivots": {
+        "vela": [
+          160.0,
+          105.0
+        ],
+        "mecha": [
+          160.0,
+          60.0
+        ]
+      },
+      "notes": "Ancla de llama: 160 53."
+    },
+    {
+      "file": "01_pasteles/llama_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Ancla en mecha del piso 3; trasladar +60 o +120 en Y para pisos 2 o 1."
+    },
+    {
+      "file": "01_pasteles/llama_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Ancla en mecha del piso 3; trasladar +60 o +120 en Y para pisos 2 o 1."
+    },
+    {
+      "file": "01_pasteles/llama_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Ancla en mecha del piso 3; trasladar +60 o +120 en Y para pisos 2 o 1."
+    },
+    {
+      "file": "01_pasteles/llama_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Ancla en mecha del piso 3; trasladar +60 o +120 en Y para pisos 2 o 1."
+    },
+    {
+      "file": "01_pasteles/llama_05.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Ancla en mecha del piso 3; trasladar +60 o +120 en Y para pisos 2 o 1."
+    },
+    {
+      "file": "01_pasteles/llama_06.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Ancla en mecha del piso 3; trasladar +60 o +120 en Y para pisos 2 o 1."
+    },
+    {
+      "file": "01_pasteles/llama_apagada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "llama"
+      ],
+      "pivots": {
+        "llama": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": "Fotograma vacío intencional; conservar la mecha en el SVG de vela."
+    },
+    {
+      "file": "01_pasteles/humo_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "humo"
+      ],
+      "pivots": {
+        "humo": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/humo_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "humo"
+      ],
+      "pivots": {
+        "humo": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/humo_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "humo"
+      ],
+      "pivots": {
+        "humo": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/humo_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "humo"
+      ],
+      "pivots": {
+        "humo": [
+          160.0,
+          53.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/pastel_con_hueco.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "plato",
+        "piso_1",
+        "hueco_en_pastel"
+      ],
+      "pivots": {
+        "hueco_en_pastel": [
+          160.0,
+          239.0
+        ]
+      },
+      "notes": "Vista alternativa de corte; hueco representado por cara interior visible."
+    },
+    {
+      "file": "01_pasteles/rebanada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "rebanada"
+      ],
+      "pivots": {
+        "rebanada": [
+          105.0,
+          216.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/cupcake.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "capacillo",
+        "betun",
+        "cereza"
+      ],
+      "pivots": {},
+      "notes": ""
+    },
+    {
+      "file": "01_pasteles/galleta_hueso.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "galleta"
+      ],
+      "pivots": {
+        "galleta": [
+          160.0,
+          168.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_01_rayas_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_01_rayas_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_01_rayas_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_01_rayas_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_01_rayas_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_01_rayas_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_02_lunares_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_02_lunares_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_02_lunares_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_02_lunares_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_02_lunares_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_02_lunares_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_03_estrellas_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_03_estrellas_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_03_estrellas_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_03_estrellas_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_03_estrellas_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_03_estrellas_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_04_huellitas_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_04_huellitas_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_04_huellitas_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_04_huellitas_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_04_huellitas_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_04_huellitas_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_05_cuadros_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_05_cuadros_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_05_cuadros_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_05_cuadros_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_05_cuadros_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_05_cuadros_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_06_corazones_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_06_corazones_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_06_corazones_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_06_corazones_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_06_corazones_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_06_corazones_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/caja_07_dorado_cerrada.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono"
+      ],
+      "pivots": {
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": "Tapa gira sobre 56,151; su tramo de cinta está integrado en tapa. Moño separado."
+    },
+    {
+      "file": "02_regalos/caja_07_dorado_abierta.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa"
+      ],
+      "pivots": {
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ]
+      },
+      "notes": "Tapa desplazada y girada como pose inicial; su pivote local es 56,151. Interior es visible arriba."
+    },
+    {
+      "file": "02_regalos/mono_07_dorado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_07_dorado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_07_dorado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "02_regalos/mono_07_dorado_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "mono"
+      ],
+      "pivots": {
+        "mono": [
+          160.0,
+          118.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rosa.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          211.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rosa_reventado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          223.0,
+          122.0
+        ],
+        "fragmento_2": [
+          199.28,
+          171.26
+        ],
+        "fragmento_3": [
+          145.98,
+          183.42
+        ],
+        "fragmento_4": [
+          103.24,
+          149.33
+        ],
+        "fragmento_5": [
+          103.24,
+          94.67
+        ],
+        "fragmento_6": [
+          145.98,
+          60.58
+        ],
+        "fragmento_7": [
+          199.28,
+          72.74
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rosa_reventado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          246.0,
+          122.0
+        ],
+        "fragmento_2": [
+          213.62,
+          189.24
+        ],
+        "fragmento_3": [
+          140.86,
+          205.84
+        ],
+        "fragmento_4": [
+          82.52,
+          159.31
+        ],
+        "fragmento_5": [
+          82.52,
+          84.69
+        ],
+        "fragmento_6": [
+          140.86,
+          38.16
+        ],
+        "fragmento_7": [
+          213.62,
+          54.76
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rosa_reventado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          269.0,
+          122.0
+        ],
+        "fragmento_2": [
+          227.96,
+          207.22
+        ],
+        "fragmento_3": [
+          135.75,
+          228.27
+        ],
+        "fragmento_4": [
+          61.79,
+          169.29
+        ],
+        "fragmento_5": [
+          61.79,
+          74.71
+        ],
+        "fragmento_6": [
+          135.75,
+          15.73
+        ],
+        "fragmento_7": [
+          227.96,
+          36.78
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_azul.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          211.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_azul_reventado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          223.0,
+          122.0
+        ],
+        "fragmento_2": [
+          199.28,
+          171.26
+        ],
+        "fragmento_3": [
+          145.98,
+          183.42
+        ],
+        "fragmento_4": [
+          103.24,
+          149.33
+        ],
+        "fragmento_5": [
+          103.24,
+          94.67
+        ],
+        "fragmento_6": [
+          145.98,
+          60.58
+        ],
+        "fragmento_7": [
+          199.28,
+          72.74
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_azul_reventado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          246.0,
+          122.0
+        ],
+        "fragmento_2": [
+          213.62,
+          189.24
+        ],
+        "fragmento_3": [
+          140.86,
+          205.84
+        ],
+        "fragmento_4": [
+          82.52,
+          159.31
+        ],
+        "fragmento_5": [
+          82.52,
+          84.69
+        ],
+        "fragmento_6": [
+          140.86,
+          38.16
+        ],
+        "fragmento_7": [
+          213.62,
+          54.76
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_azul_reventado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          269.0,
+          122.0
+        ],
+        "fragmento_2": [
+          227.96,
+          207.22
+        ],
+        "fragmento_3": [
+          135.75,
+          228.27
+        ],
+        "fragmento_4": [
+          61.79,
+          169.29
+        ],
+        "fragmento_5": [
+          61.79,
+          74.71
+        ],
+        "fragmento_6": [
+          135.75,
+          15.73
+        ],
+        "fragmento_7": [
+          227.96,
+          36.78
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_amarillo.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          211.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_amarillo_reventado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          223.0,
+          122.0
+        ],
+        "fragmento_2": [
+          199.28,
+          171.26
+        ],
+        "fragmento_3": [
+          145.98,
+          183.42
+        ],
+        "fragmento_4": [
+          103.24,
+          149.33
+        ],
+        "fragmento_5": [
+          103.24,
+          94.67
+        ],
+        "fragmento_6": [
+          145.98,
+          60.58
+        ],
+        "fragmento_7": [
+          199.28,
+          72.74
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_amarillo_reventado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          246.0,
+          122.0
+        ],
+        "fragmento_2": [
+          213.62,
+          189.24
+        ],
+        "fragmento_3": [
+          140.86,
+          205.84
+        ],
+        "fragmento_4": [
+          82.52,
+          159.31
+        ],
+        "fragmento_5": [
+          82.52,
+          84.69
+        ],
+        "fragmento_6": [
+          140.86,
+          38.16
+        ],
+        "fragmento_7": [
+          213.62,
+          54.76
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_amarillo_reventado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          269.0,
+          122.0
+        ],
+        "fragmento_2": [
+          227.96,
+          207.22
+        ],
+        "fragmento_3": [
+          135.75,
+          228.27
+        ],
+        "fragmento_4": [
+          61.79,
+          169.29
+        ],
+        "fragmento_5": [
+          61.79,
+          74.71
+        ],
+        "fragmento_6": [
+          135.75,
+          15.73
+        ],
+        "fragmento_7": [
+          227.96,
+          36.78
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_verde.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          211.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_verde_reventado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          223.0,
+          122.0
+        ],
+        "fragmento_2": [
+          199.28,
+          171.26
+        ],
+        "fragmento_3": [
+          145.98,
+          183.42
+        ],
+        "fragmento_4": [
+          103.24,
+          149.33
+        ],
+        "fragmento_5": [
+          103.24,
+          94.67
+        ],
+        "fragmento_6": [
+          145.98,
+          60.58
+        ],
+        "fragmento_7": [
+          199.28,
+          72.74
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_verde_reventado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          246.0,
+          122.0
+        ],
+        "fragmento_2": [
+          213.62,
+          189.24
+        ],
+        "fragmento_3": [
+          140.86,
+          205.84
+        ],
+        "fragmento_4": [
+          82.52,
+          159.31
+        ],
+        "fragmento_5": [
+          82.52,
+          84.69
+        ],
+        "fragmento_6": [
+          140.86,
+          38.16
+        ],
+        "fragmento_7": [
+          213.62,
+          54.76
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_verde_reventado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          269.0,
+          122.0
+        ],
+        "fragmento_2": [
+          227.96,
+          207.22
+        ],
+        "fragmento_3": [
+          135.75,
+          228.27
+        ],
+        "fragmento_4": [
+          61.79,
+          169.29
+        ],
+        "fragmento_5": [
+          61.79,
+          74.71
+        ],
+        "fragmento_6": [
+          135.75,
+          15.73
+        ],
+        "fragmento_7": [
+          227.96,
+          36.78
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_lila.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          211.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_lila_reventado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          223.0,
+          122.0
+        ],
+        "fragmento_2": [
+          199.28,
+          171.26
+        ],
+        "fragmento_3": [
+          145.98,
+          183.42
+        ],
+        "fragmento_4": [
+          103.24,
+          149.33
+        ],
+        "fragmento_5": [
+          103.24,
+          94.67
+        ],
+        "fragmento_6": [
+          145.98,
+          60.58
+        ],
+        "fragmento_7": [
+          199.28,
+          72.74
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_lila_reventado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          246.0,
+          122.0
+        ],
+        "fragmento_2": [
+          213.62,
+          189.24
+        ],
+        "fragmento_3": [
+          140.86,
+          205.84
+        ],
+        "fragmento_4": [
+          82.52,
+          159.31
+        ],
+        "fragmento_5": [
+          82.52,
+          84.69
+        ],
+        "fragmento_6": [
+          140.86,
+          38.16
+        ],
+        "fragmento_7": [
+          213.62,
+          54.76
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_lila_reventado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          269.0,
+          122.0
+        ],
+        "fragmento_2": [
+          227.96,
+          207.22
+        ],
+        "fragmento_3": [
+          135.75,
+          228.27
+        ],
+        "fragmento_4": [
+          61.79,
+          169.29
+        ],
+        "fragmento_5": [
+          61.79,
+          74.71
+        ],
+        "fragmento_6": [
+          135.75,
+          15.73
+        ],
+        "fragmento_7": [
+          227.96,
+          36.78
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rojo.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          211.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rojo_reventado_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          223.0,
+          122.0
+        ],
+        "fragmento_2": [
+          199.28,
+          171.26
+        ],
+        "fragmento_3": [
+          145.98,
+          183.42
+        ],
+        "fragmento_4": [
+          103.24,
+          149.33
+        ],
+        "fragmento_5": [
+          103.24,
+          94.67
+        ],
+        "fragmento_6": [
+          145.98,
+          60.58
+        ],
+        "fragmento_7": [
+          199.28,
+          72.74
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rojo_reventado_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          246.0,
+          122.0
+        ],
+        "fragmento_2": [
+          213.62,
+          189.24
+        ],
+        "fragmento_3": [
+          140.86,
+          205.84
+        ],
+        "fragmento_4": [
+          82.52,
+          159.31
+        ],
+        "fragmento_5": [
+          82.52,
+          84.69
+        ],
+        "fragmento_6": [
+          140.86,
+          38.16
+        ],
+        "fragmento_7": [
+          213.62,
+          54.76
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/globo_rojo_reventado_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "hilo",
+        "globo",
+        "fragmento_1",
+        "fragmento_2",
+        "fragmento_3",
+        "fragmento_4",
+        "fragmento_5",
+        "fragmento_6",
+        "fragmento_7"
+      ],
+      "pivots": {
+        "hilo": [
+          160.0,
+          211.0
+        ],
+        "globo": [
+          160.0,
+          122.0
+        ],
+        "fragmento_1": [
+          269.0,
+          122.0
+        ],
+        "fragmento_2": [
+          227.96,
+          207.22
+        ],
+        "fragmento_3": [
+          135.75,
+          228.27
+        ],
+        "fragmento_4": [
+          61.79,
+          169.29
+        ],
+        "fragmento_5": [
+          61.79,
+          74.71
+        ],
+        "fragmento_6": [
+          135.75,
+          15.73
+        ],
+        "fragmento_7": [
+          227.96,
+          36.78
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_05.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_06.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_07.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_08.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti"
+      ],
+      "pivots": {
+        "confeti": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_lluvia_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti_01",
+        "confeti_02",
+        "confeti_03",
+        "confeti_04",
+        "confeti_05",
+        "confeti_06",
+        "confeti_07",
+        "confeti_08"
+      ],
+      "pivots": {
+        "confeti_01": [
+          53.0,
+          79.0
+        ],
+        "confeti_02": [
+          106.0,
+          118.0
+        ],
+        "confeti_03": [
+          159.0,
+          157.0
+        ],
+        "confeti_04": [
+          212.0,
+          196.0
+        ],
+        "confeti_05": [
+          265.0,
+          235.0
+        ],
+        "confeti_06": [
+          78.0,
+          274.0
+        ],
+        "confeti_07": [
+          131.0,
+          78.0
+        ],
+        "confeti_08": [
+          184.0,
+          117.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_lluvia_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti_01",
+        "confeti_02",
+        "confeti_03",
+        "confeti_04",
+        "confeti_05",
+        "confeti_06",
+        "confeti_07",
+        "confeti_08"
+      ],
+      "pivots": {
+        "confeti_01": [
+          66.0,
+          116.0
+        ],
+        "confeti_02": [
+          119.0,
+          155.0
+        ],
+        "confeti_03": [
+          172.0,
+          194.0
+        ],
+        "confeti_04": [
+          225.0,
+          233.0
+        ],
+        "confeti_05": [
+          278.0,
+          272.0
+        ],
+        "confeti_06": [
+          91.0,
+          76.0
+        ],
+        "confeti_07": [
+          144.0,
+          115.0
+        ],
+        "confeti_08": [
+          197.0,
+          154.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_lluvia_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti_01",
+        "confeti_02",
+        "confeti_03",
+        "confeti_04",
+        "confeti_05",
+        "confeti_06",
+        "confeti_07",
+        "confeti_08"
+      ],
+      "pivots": {
+        "confeti_01": [
+          79.0,
+          153.0
+        ],
+        "confeti_02": [
+          132.0,
+          192.0
+        ],
+        "confeti_03": [
+          185.0,
+          231.0
+        ],
+        "confeti_04": [
+          238.0,
+          270.0
+        ],
+        "confeti_05": [
+          51.0,
+          74.0
+        ],
+        "confeti_06": [
+          104.0,
+          113.0
+        ],
+        "confeti_07": [
+          157.0,
+          152.0
+        ],
+        "confeti_08": [
+          210.0,
+          191.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/confeti_lluvia_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "confeti_01",
+        "confeti_02",
+        "confeti_03",
+        "confeti_04",
+        "confeti_05",
+        "confeti_06",
+        "confeti_07",
+        "confeti_08"
+      ],
+      "pivots": {
+        "confeti_01": [
+          92.0,
+          190.0
+        ],
+        "confeti_02": [
+          145.0,
+          229.0
+        ],
+        "confeti_03": [
+          198.0,
+          268.0
+        ],
+        "confeti_04": [
+          251.0,
+          72.0
+        ],
+        "confeti_05": [
+          64.0,
+          111.0
+        ],
+        "confeti_06": [
+          117.0,
+          150.0
+        ],
+        "confeti_07": [
+          170.0,
+          189.0
+        ],
+        "confeti_08": [
+          223.0,
+          228.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/serpentina.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "serpentina"
+      ],
+      "pivots": {
+        "serpentina": [
+          70.0,
+          75.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/pinata_entera.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerda",
+        "pinata"
+      ],
+      "pivots": {
+        "cuerda": [
+          160.0,
+          10.0
+        ],
+        "pinata": [
+          160.0,
+          40.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/pinata_rompiendo_01.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerda",
+        "pinata"
+      ],
+      "pivots": {
+        "cuerda": [
+          160.0,
+          10.0
+        ],
+        "pinata": [
+          160.0,
+          40.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/pinata_rompiendo_02.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerda",
+        "pinata"
+      ],
+      "pivots": {
+        "cuerda": [
+          160.0,
+          10.0
+        ],
+        "pinata": [
+          160.0,
+          40.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/pinata_rompiendo_03.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerda",
+        "pinata",
+        "mitad_izquierda",
+        "mitad_derecha",
+        "dulces",
+        "dulce_1",
+        "dulce_2",
+        "dulce_3",
+        "dulce_4",
+        "dulce_5"
+      ],
+      "pivots": {
+        "cuerda": [
+          160.0,
+          10.0
+        ],
+        "pinata": [
+          160.0,
+          40.0
+        ],
+        "mitad_izquierda": [
+          146.0,
+          104.0
+        ],
+        "mitad_derecha": [
+          174.0,
+          135.0
+        ],
+        "dulce_1": [
+          95.0,
+          195.0
+        ],
+        "dulce_2": [
+          127.0,
+          212.0
+        ],
+        "dulce_3": [
+          159.0,
+          195.0
+        ],
+        "dulce_4": [
+          191.0,
+          212.0
+        ],
+        "dulce_5": [
+          223.0,
+          195.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/pinata_rompiendo_04.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerda",
+        "pinata",
+        "mitad_izquierda",
+        "mitad_derecha",
+        "dulces",
+        "dulce_1",
+        "dulce_2",
+        "dulce_3",
+        "dulce_4",
+        "dulce_5"
+      ],
+      "pivots": {
+        "cuerda": [
+          160.0,
+          10.0
+        ],
+        "pinata": [
+          160.0,
+          40.0
+        ],
+        "mitad_izquierda": [
+          146.0,
+          104.0
+        ],
+        "mitad_derecha": [
+          174.0,
+          135.0
+        ],
+        "dulce_1": [
+          95.0,
+          226.0
+        ],
+        "dulce_2": [
+          127.0,
+          243.0
+        ],
+        "dulce_3": [
+          159.0,
+          226.0
+        ],
+        "dulce_4": [
+          191.0,
+          243.0
+        ],
+        "dulce_5": [
+          223.0,
+          226.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/dulces.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "dulces",
+        "dulce_1",
+        "dulce_2",
+        "dulce_3",
+        "dulce_4",
+        "dulce_5",
+        "dulce_6"
+      ],
+      "pivots": {
+        "dulce_1": [
+          75.0,
+          115.0
+        ],
+        "dulce_2": [
+          160.0,
+          115.0
+        ],
+        "dulce_3": [
+          245.0,
+          115.0
+        ],
+        "dulce_4": [
+          75.0,
+          195.0
+        ],
+        "dulce_5": [
+          160.0,
+          195.0
+        ],
+        "dulce_6": [
+          245.0,
+          195.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/palo.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "palo"
+      ],
+      "pivots": {
+        "palo": [
+          79.0,
+          255.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/guirnalda_feliz_cumple.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerda",
+        "banderita_01_F",
+        "banderita_02_E",
+        "banderita_03_L",
+        "banderita_04_I",
+        "banderita_05_Z",
+        "banderita_06_C",
+        "banderita_07_U",
+        "banderita_08_M",
+        "banderita_09_P",
+        "banderita_10_L",
+        "banderita_11_E"
+      ],
+      "pivots": {
+        "banderita_01_F": [
+          18.0,
+          85.32
+        ],
+        "banderita_02_E": [
+          43.8,
+          94.8
+        ],
+        "banderita_03_L": [
+          69.6,
+          102.38
+        ],
+        "banderita_04_I": [
+          95.4,
+          108.06
+        ],
+        "banderita_05_Z": [
+          121.2,
+          111.86
+        ],
+        "banderita_06_C": [
+          154.0,
+          113.95
+        ],
+        "banderita_07_U": [
+          179.8,
+          113.44
+        ],
+        "banderita_08_M": [
+          205.6,
+          111.04
+        ],
+        "banderita_09_P": [
+          231.4,
+          106.75
+        ],
+        "banderita_10_L": [
+          257.2,
+          100.56
+        ],
+        "banderita_11_E": [
+          283.0,
+          92.48
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/trofeo.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "asa_izquierda",
+        "asa_derecha",
+        "copa",
+        "base",
+        "brillo"
+      ],
+      "pivots": {
+        "asa_izquierda": [
+          112.0,
+          92.0
+        ],
+        "asa_derecha": [
+          208.0,
+          92.0
+        ],
+        "copa": [
+          160.0,
+          185.0
+        ],
+        "brillo": [
+          160.0,
+          130.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "03_fiesta/marco_foto.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "marco"
+      ],
+      "pivots": {
+        "marco": [
+          160.0,
+          160.0
+        ]
+      },
+      "notes": "Ventana realmente transparente; insertar fotografía detrás."
+    },
+    {
+      "file": "03_fiesta/camara.svg",
+      "viewBox": "0 0 320 320",
+      "groups": [
+        "cuerpo",
+        "lente",
+        "boton",
+        "flash"
+      ],
+      "pivots": {
+        "lente": [
+          161.0,
+          170.0
+        ],
+        "boton": [
+          225.0,
+          100.0
+        ],
+        "flash": [
+          241.0,
+          125.0
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "file": "04_mochito/gorro_fiesta.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "gorro"
+      ],
+      "pivots": {
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Coordenadas del rig 01 (sin escala); lienzo extendido para accesorios y saltos."
+    },
+    {
+      "file": "04_mochito/corona.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "corona"
+      ],
+      "pivots": {
+        "corona": [
+          135.0,
+          18.0
+        ]
+      },
+      "notes": "Coordenadas del rig 01 (sin escala); lienzo extendido para accesorios y saltos."
+    },
+    {
+      "file": "04_mochito/banda_cumpleanos.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "banda"
+      ],
+      "pivots": {
+        "banda": [
+          92.0,
+          169.0
+        ]
+      },
+      "notes": "Coordenadas del rig 01 (sin escala); lienzo extendido para accesorios y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_con_gorro.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_con_corona.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "corona"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "corona": [
+          135.0,
+          18.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_con_banda.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "banda"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "banda": [
+          92.0,
+          169.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_soplando_01.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_soplando_02.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_soplando_03.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "soplo"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "soplo": [
+          205.0,
+          169.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_01.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_02.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_03.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_04.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_05.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_06.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_07.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_saltando_gorro_08.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "movimiento",
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_abriendo_regalo_01.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro",
+        "regalo",
+        "caja",
+        "liston_horizontal",
+        "liston_vertical",
+        "tapa",
+        "mono",
+        "brazo_cercano_regalo",
+        "brazo_lejano_regalo"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ],
+        "regalo": [
+          180.0,
+          285.0
+        ],
+        "caja": [
+          160.0,
+          250.0
+        ],
+        "liston_horizontal": [
+          160.0,
+          201.0
+        ],
+        "liston_vertical": [
+          160.0,
+          255.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "mono": [
+          160.0,
+          118.0
+        ],
+        "brazo_cercano_regalo": [
+          85.0,
+          190.0
+        ],
+        "brazo_lejano_regalo": [
+          195.0,
+          190.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_abriendo_regalo_02.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro",
+        "regalo",
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa",
+        "brazo_cercano_regalo",
+        "brazo_lejano_regalo"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ],
+        "regalo": [
+          180.0,
+          285.0
+        ],
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "brazo_cercano_regalo": [
+          85.0,
+          190.0
+        ],
+        "brazo_lejano_regalo": [
+          195.0,
+          190.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    },
+    {
+      "file": "04_mochito/mochito_abriendo_regalo_03.svg",
+      "viewBox": "-35 -155 330 525",
+      "groups": [
+        "personaje",
+        "cola",
+        "pierna_lejana",
+        "pierna_cercana",
+        "brazo_lejano",
+        "torso",
+        "brazo_cercano",
+        "cabeza",
+        "oreja_lejana",
+        "cabeza_base",
+        "mechon",
+        "ojo_lejano",
+        "pupila_lejana",
+        "ojo_cercano",
+        "pupila_cercana",
+        "hocico",
+        "nariz",
+        "boca",
+        "oreja_cercana",
+        "cejas",
+        "gorro",
+        "regalo",
+        "caja_abierta",
+        "tapa_suelta",
+        "tapa",
+        "brazo_cercano_regalo",
+        "brazo_lejano_regalo"
+      ],
+      "pivots": {
+        "cola": [
+          96.0,
+          280.0
+        ],
+        "pierna_lejana": [
+          111.0,
+          278.0
+        ],
+        "pierna_cercana": [
+          111.0,
+          278.0
+        ],
+        "brazo_lejano": [
+          195.0,
+          190.0
+        ],
+        "torso": [
+          135.0,
+          215.0
+        ],
+        "brazo_cercano": [
+          85.0,
+          190.0
+        ],
+        "cabeza": [
+          132.0,
+          151.0
+        ],
+        "oreja_lejana": [
+          183.0,
+          21.0
+        ],
+        "ojo_lejano": [
+          183.0,
+          82.0
+        ],
+        "pupila_lejana": [
+          180.0,
+          85.0
+        ],
+        "ojo_cercano": [
+          121.0,
+          93.0
+        ],
+        "pupila_cercana": [
+          126.0,
+          93.0
+        ],
+        "nariz": [
+          199.0,
+          117.0
+        ],
+        "boca": [
+          181.0,
+          164.0
+        ],
+        "oreja_cercana": [
+          90.0,
+          27.0
+        ],
+        "gorro": [
+          136.0,
+          20.0
+        ],
+        "regalo": [
+          180.0,
+          285.0
+        ],
+        "caja_abierta": [
+          160.0,
+          250.0
+        ],
+        "tapa_suelta": [
+          56.0,
+          151.0
+        ],
+        "tapa": [
+          56.0,
+          151.0
+        ],
+        "brazo_cercano_regalo": [
+          85.0,
+          190.0
+        ],
+        "brazo_lejano_regalo": [
+          195.0,
+          190.0
+        ]
+      },
+      "notes": "Derivado del rig 01 original; coordenadas internas conservadas. Lienzo ampliado compartido para sombrero y saltos."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+MOCHITO · CUMPLEAÑOS — RECURSOS SVG
+
+Cada dibujo tiene un SVG independiente, fondo transparente, curvas y colores planos. Sin imágenes incrustadas. Contorno general #80501F; el rig heredado conserva los negros originales de ojos/pupilas y detalles de nariz.
+
+LIENZOS: Pasteles, regalos y fiesta: 0 0 320 320. Accesorios y poses de Mochito: -35 -155 330 525, conservando las coordenadas internas del rig 01. El manifest.json contiene grupos y pivotes locales (data-pivot="x y"). Para rotar, envolver el grupo o componer con su transform inicial, usando rotate(angulo x y). No reemplazar transforms preexistentes.
+
+PASTELES: cada piso tiene betún independiente, ambos se animan juntos al apilar. Reemplazar relleno por el archivo del mismo número de piso, sin escalar. Vela del piso 3: mecha en (160,53); piso 2: (160,113); piso 1: (160,173). Las llamas/humo tienen ancla (160,53); trasladar +60 o +120 según piso. El letrero está vacío; usar data-text-anchor. El hueco es una representación gráfica de la superficie interior, no una máscara de borrado.
+
+REGALOS: las siete cajas están en los mismos puntos. Tapa local (56,151), moño (160,118). Para tirar del listón, mover los grupos correspondientes y la tapa, que lleva su tramo superior de listón. Para abrir, sustituir por versión abierta; animar tapa_suelta componiendo su transform inicial. Los cuatro moños son alternativas por diseño.
+
+FIESTA: globos por color, tres fotogramas reventados por color; confeti suelto y cuatro composiciones; piñata estrella y cuatro estados; letras de guirnalda en trazos y banderitas independientes. Trofeo con asas separadas y brillo; marco de foto con ventana transparente.
+
+MOCHITO: se reutiliza el rig anterior (reconstrucción vectorial), no el raster. Gorro/corona en coordenadas de cabeza, banda en torso. Los ocho fotogramas de salto conservan los movimientos del ciclo anterior; soplo y regalo son poses nuevas. Ajustar el accesorio mediante el grupo correspondiente. Los fotogramas son poses clave; la app debe interpolar o reproducirlos.
+
+Si se combinan SVG inline en el mismo DOM, prefijar IDs y referencias url(#id) por instancia para evitar colisiones. El archivo de llama apagada es intencionalmente vacío.

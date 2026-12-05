@@ -1,0 +1,12 @@
+MOCHITO · CUMPLEAÑOS 360
+
+Todos los .svg son independientes, con fondo transparente y sin imágenes raster.
+01_regalos: siete papeles, 8 ángulos azimutales (cada 45 grados) y vista superior. Cada ángulo incluye caja cerrada, abierta, y piezas separadas (mismo viewBox 0 0 320 320). En vista superior el listón horizontal/vertical del cuerpo no es visible; se usa liston_tapa. La tapa y el moño están dentro de ensamble_tapa, así puedes mover todo junto o cada pieza.
+02_fiesta: piñata de burrito (entera + cuatro roturas por ángulo), fragmentos, trofeo con asas y brillo, globos, cámara, gorro, corona, banderitas, confeti y más. Los objetos planos como confeti/serpentina/banderitas se giran en el plano con transform, no son modelos volumétricos.
+03_montones: 14 regalos extra en nueve vistas, tres montones con cada regalo independiente.
+04_mochito: poses del rig previo y 13 trazados adicionales de la última lámina de referencia. Los trazados son grupos de color editables, no un rig facial. Usa las poses del rig para animación por partes.
+05_pasteleria: recursos originales y nuevas vistas de 1, 2 y 3 pisos.
+
+Los grupos animables conservan id y data-pivot="x y" (coordenadas locales); consulta manifest.json. Al animar, conserva las transformaciones iniciales: compón transform, no lo sobrescribas sin guardarlo. Las piezas aisladas conservan el lienzo y transformaciones de sus padres. Los dibujos de los diferentes ángulos son proyecciones/reconstrucciones 2D de referencia, no una malla 3D. En las vistas superiores de elementos simétricos las formas pueden repetirse.
+
+Abre catalogo.html después de extraer el ZIP. Filtra por nombre y familia; cada tarjeta ofrece un enlace de descarga individual. Los recursos se diseñaron para cumpleaños, no se verificó su integración en la app externa.

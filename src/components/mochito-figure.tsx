@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { KitHat } from "@/components/cumple-kit";
 import { DressedImage } from "@/components/dressed-image";
 import { MochitoRig } from "@/components/mochito-rig";
 import type { Festive } from "@/lib/mochito-life";
@@ -13,9 +14,10 @@ function FestiveArt({ kind }: { kind: Festive }) {
   const line = "rgb(0 0 0 / 0.25)";
   switch (kind) {
     case "cumple":
+      return <KitHat />;
     case "anio": {
-      const a = kind === "cumple" ? "#f28ab2" : "#f6c744";
-      const b = kind === "cumple" ? "#7cc6f2" : "#ffffff";
+      const a = "#f6c744";
+      const b = "#ffffff";
       return (
         <g transform="rotate(12 60 8)">
           <path d="M60 -24 L47 9 L73 9 Z" fill={a} stroke={line} strokeWidth="0.8" />
