@@ -343,8 +343,8 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
             <span className="block h-28"><DressedImage char={character} outfit={{ ...outfit, ...(outfit?.head ? {} : { head: "wear:fiesta" }) }} className="h-28" alt={`Tú${name ? `, ${name}` : ""}, en tu fiesta`} /></span>
             <span className="block h-24" role="img" aria-label="Mochito con gorro de fiesta"><MochitoFigure festive="cumple" mood="muy_feliz" action="saludar" /></span>
             {guests.map((f, i) => (
-              <motion.span key={f.id} className="block size-14" initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(16px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.4, delay: 0.15 + i * 0.08, ease: EASE_OUT }}>
-                <PuppyArt friend={f} />
+              <motion.span key={f.id} className={cn("block", f.art ? "h-24 w-16" : "size-14")} initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(16px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.4, delay: 0.15 + i * 0.08, ease: EASE_OUT }}>
+                <PuppyArt friend={f} move="saludar" />
               </motion.span>
             ))}
           </div>
@@ -371,6 +371,11 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
           <motion.button type="button" onClick={hit} disabled={hits >= PINATA_HITS} aria-label="Pegarle a la piñata" className="h-48 w-48 active:scale-[0.97]" animate={reduce ? undefined : { transform: hits % 2 ? "rotate(6deg)" : "rotate(-6deg)" }} transition={{ duration: 0.18, ease: EASE_OUT }}>
             <PinataArt shape={s.pinata?.shape ?? "estrella"} hits={hits} />
           </motion.button>
+          {guests.some((f) => f.art) && (
+            <div className="flex items-end justify-center gap-2" aria-hidden>
+              {guests.filter((f) => f.art).map((f) => <span key={f.id} className="block h-20 w-14"><PuppyArt friend={f} move="saltar" run={hits} /></span>)}
+            </div>
+          )}
         </div>
       )}
       {step === "regalo" && (
@@ -391,6 +396,11 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
             <span className="block h-28 w-32 shrink-0"><CakeArt cake={s.cake} name={name} candles={candlesFor(s.age ?? age)} /></span>
             <span className="block h-20 w-16 shrink-0" role="img" aria-label="Trofeo de cumpleaños"><KitTrophy /></span>
           </div>
+          {guests.some((f) => f.art) && (
+            <div className="flex items-end justify-center gap-2" role="img" aria-label={`Festejan contigo: ${guests.filter((f) => f.art).map((f) => f.name).join(", ")}`}>
+              {guests.filter((f) => f.art).map((f) => <span key={f.id} className="block h-24 w-16"><PuppyArt friend={f} move="celebrar" loop /></span>)}
+            </div>
+          )}
         </div>
       )}
     </section>

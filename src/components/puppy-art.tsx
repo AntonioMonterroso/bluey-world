@@ -2,9 +2,15 @@
 
 import { cn } from "@/lib/utils";
 import type { Friend } from "@/lib/mochito-play";
+import type { AmigoMove } from "@/lib/amigos-art";
+import { AmigoArt } from "@/components/amigo-art";
 
-/** Un perrito del parque, dibujado sencillo con sus colores. `unknown` lo deja en silueta. */
-export function PuppyArt({ friend, unknown = false, className }: { friend: Friend; unknown?: boolean; className?: string }) {
+/**
+ * Un amigo del parque. Lila, Tomás y Pepa tienen su dibujo por piezas y pueden moverse con `move`;
+ * los perritos se dibujan sencillos con sus colores. `unknown` lo deja en silueta.
+ */
+export function PuppyArt({ friend, unknown = false, className, move, run, loop }: { friend: Friend; unknown?: boolean; className?: string; move?: AmigoMove; run?: number; loop?: boolean }) {
+  if (friend.art) return <AmigoArt who={friend.art} unknown={unknown} move={move} run={run} loop={loop} className={className} />;
   const coat = unknown ? "var(--muted-foreground)" : friend.coat;
   const ear = unknown ? "var(--muted-foreground)" : friend.ear;
   const line = unknown ? "transparent" : "rgb(0 0 0 / 0.35)";

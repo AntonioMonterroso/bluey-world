@@ -81,7 +81,7 @@ export const fairTol = (l: Lvl) => (l === "facil" ? 0.12 : l === "dificil" ? 0.0
 
 // ── Cumpleaños de sus amigos ────────────────────────────────────────
 
-/** Mes-día del cumpleaños de cada perrito del parque, su regalo favorito y una pista. */
+/** Mes-día del cumpleaños de cada amigo del parque, su regalo favorito y una pista. */
 export const FRIEND_BDAYS: Record<string, { md: string; likes: Gift; hint: string }> = {
   panque: { md: "01-14", likes: "galletas", hint: "Todo lo que huele a vainilla le encanta." },
   canela: { md: "02-27", likes: "pelota", hint: "Nunca se cansa de correr detrás de algo." },
@@ -91,6 +91,9 @@ export const FRIEND_BDAYS: Record<string, { md: string; likes: Gift; hint: strin
   tamal: { md: "08-18", likes: "galletas", hint: "Siempre pregunta si tienes algo de comer." },
   rayo: { md: "10-05", likes: "pelota", hint: "¡Una pelota! ¿Dónde? ¿Dónde?" },
   luna: { md: "11-29", likes: "estrellas", hint: "De noche mira las estrellas." },
+  lila: { md: "03-16", likes: "cobija", hint: "Le encanta hacerse bolita en algo suavecito." },
+  tomas: { md: "06-11", likes: "galletas", hint: "Come despacito, pero nunca dice que no a un bocadillo." },
+  pepa: { md: "09-24", likes: "collar", hint: "Siempre presume lo que trae en el cuello." },
 };
 export const GIFTS = {
   pelota: "Una pelota nueva", galletas: "Una bolsita de galletas", cobija: "Una cobijita suave", silbato: "Un silbato", estrellas: "Estrellas que brillan en la oscuridad", collar: "Un collar con su nombre",

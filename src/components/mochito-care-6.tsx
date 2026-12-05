@@ -322,7 +322,7 @@ export function FairScene({ fair, now, look, onLine, onClose }: { fair?: Fair; n
 const friendOf = (id: string) => FRIENDS.find((f) => f.id === id) ?? FRIENDS[0];
 const mdText = (md: string) => { const [m, d] = md.split("-").map(Number); return `${d} de ${MONTHS[m - 1]}`; };
 
-/** Los cumpleaños de los perritos del parque: se festejan ese día o en la semana. */
+/** Los cumpleaños de los amigos del parque: se festejan ese día o en la semana. */
 export function FriendBdayScene({ now, done, onLine, onClose }: { now: number; done?: Record<string, number>; onLine: (s: string) => void; onClose: () => void }) {
   const reduce = useReducedMotion();
   const list = friendBdays(now, done);

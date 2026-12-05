@@ -1,0 +1,578 @@
+{
+  "personaje": "lila",
+  "viewBox": [
+    0,
+    0,
+    254,
+    364
+  ],
+  "pivotes": {
+    "cola": {
+      "x": 90,
+      "y": 286
+    },
+    "pierna_lejana": {
+      "x": 139,
+      "y": 288
+    },
+    "pierna_cercana": {
+      "x": 101,
+      "y": 288
+    },
+    "brazo_lejano": {
+      "x": 162,
+      "y": 202
+    },
+    "torso": {
+      "x": 125,
+      "y": 273
+    },
+    "brazo_cercano": {
+      "x": 101,
+      "y": 207
+    },
+    "oreja_lejana": {
+      "x": 181,
+      "y": 76
+    },
+    "oreja_cercana": {
+      "x": 79,
+      "y": 78
+    },
+    "pupila_lejana": {
+      "x": 174,
+      "y": 118
+    },
+    "ojo_lejano": {
+      "x": 169,
+      "y": 116
+    },
+    "pupila_cercana": {
+      "x": 118,
+      "y": 125
+    },
+    "ojo_cercano": {
+      "x": 112,
+      "y": 123
+    },
+    "cabeza": {
+      "x": 130,
+      "y": 172
+    },
+    "personaje": {
+      "x": 127,
+      "y": 354
+    }
+  },
+  "fps_sugeridos": 12,
+  "archivos": [
+    {
+      "archivo": "00_rig_editable.svg",
+      "grupos_cambian": []
+    },
+    {
+      "archivo": "saludar/frame_01.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(0.000 90 286)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "cabeza": "rotate(0.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_02.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(5.000 90 286)",
+        "brazo_lejano": "rotate(-40.000 162 202)",
+        "cabeza": "rotate(-2.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_03.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(5.000 90 286)",
+        "brazo_lejano": "rotate(-90.000 162 202)",
+        "cabeza": "rotate(-4.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_04.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(3.000 90 286)",
+        "brazo_lejano": "rotate(-115.000 162 202)",
+        "cabeza": "rotate(-3.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_05.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(-5.000 90 286)",
+        "brazo_lejano": "rotate(-92.000 162 202)",
+        "cabeza": "rotate(1.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_06.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(5.000 90 286)",
+        "brazo_lejano": "rotate(-115.000 162 202)",
+        "cabeza": "rotate(-3.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_07.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(4.000 90 286)",
+        "brazo_lejano": "rotate(-65.000 162 202)",
+        "cabeza": "rotate(-1.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saludar/frame_08.svg",
+      "grupos_cambian": [
+        "brazo_lejano",
+        "cabeza",
+        "cola"
+      ],
+      "transformaciones": {
+        "cola": "rotate(0.000 90 286)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "cabeza": "rotate(0.000 130 172)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_01.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(0.000 90 286)",
+        "pierna_lejana": "rotate(0.000 139 288)",
+        "pierna_cercana": "rotate(0.000 101 288)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "brazo_cercano": "rotate(0.000 101 207)",
+        "cabeza": "rotate(0.000 130 172)",
+        "oreja_lejana": "rotate(0.000 181 76)",
+        "oreja_cercana": "rotate(0.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_02.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 0.94) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(0.000 139 288)",
+        "pierna_cercana": "rotate(0.000 101 288)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "brazo_cercano": "rotate(0.000 101 207)",
+        "cabeza": "rotate(3.000 130 172)",
+        "oreja_lejana": "rotate(-3.000 181 76)",
+        "oreja_cercana": "rotate(3.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_03.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -9) translate(127 354) scale(1 1.01) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-7.800 139 288)",
+        "pierna_cercana": "rotate(7.800 101 288)",
+        "brazo_lejano": "rotate(-18.000 162 202)",
+        "brazo_cercano": "rotate(18.000 101 207)",
+        "cabeza": "rotate(-3.000 130 172)",
+        "oreja_lejana": "rotate(-7.000 181 76)",
+        "oreja_cercana": "rotate(7.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_04.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -24) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-16.250 139 288)",
+        "pierna_cercana": "rotate(16.250 101 288)",
+        "brazo_lejano": "rotate(-37.500 162 202)",
+        "brazo_cercano": "rotate(37.500 101 207)",
+        "cabeza": "rotate(-5.000 130 172)",
+        "oreja_lejana": "rotate(-10.000 181 76)",
+        "oreja_cercana": "rotate(10.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_05.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -30) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(5.000 90 286)",
+        "pierna_lejana": "rotate(-19.500 139 288)",
+        "pierna_cercana": "rotate(19.500 101 288)",
+        "brazo_lejano": "rotate(-45.000 162 202)",
+        "brazo_cercano": "rotate(45.000 101 207)",
+        "cabeza": "rotate(0.000 130 172)",
+        "oreja_lejana": "rotate(4.000 181 76)",
+        "oreja_cercana": "rotate(-4.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_06.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -18) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(5.000 90 286)",
+        "pierna_lejana": "rotate(-11.050 139 288)",
+        "pierna_cercana": "rotate(11.050 101 288)",
+        "brazo_lejano": "rotate(-25.500 162 202)",
+        "brazo_cercano": "rotate(25.500 101 207)",
+        "cabeza": "rotate(4.000 130 172)",
+        "oreja_lejana": "rotate(7.000 181 76)",
+        "oreja_cercana": "rotate(-7.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_07.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -4) translate(127 354) scale(1 0.95) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-3.900 139 288)",
+        "pierna_cercana": "rotate(3.900 101 288)",
+        "brazo_lejano": "rotate(-9.000 162 202)",
+        "brazo_cercano": "rotate(9.000 101 207)",
+        "cabeza": "rotate(2.000 130 172)",
+        "oreja_lejana": "rotate(-3.000 181 76)",
+        "oreja_cercana": "rotate(3.000 79 78)"
+      }
+    },
+    {
+      "archivo": "saltar/frame_08.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(0.000 90 286)",
+        "pierna_lejana": "rotate(0.000 139 288)",
+        "pierna_cercana": "rotate(0.000 101 288)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "brazo_cercano": "rotate(0.000 101 207)",
+        "cabeza": "rotate(0.000 130 172)",
+        "oreja_lejana": "rotate(0.000 181 76)",
+        "oreja_cercana": "rotate(0.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_01.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(0.000 90 286)",
+        "pierna_lejana": "rotate(0.000 139 288)",
+        "pierna_cercana": "rotate(0.000 101 288)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "brazo_cercano": "rotate(0.000 101 207)",
+        "cabeza": "rotate(0.000 130 172)",
+        "oreja_lejana": "rotate(0.000 181 76)",
+        "oreja_cercana": "rotate(0.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_02.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 0.94) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-6.500 139 288)",
+        "pierna_cercana": "rotate(6.500 101 288)",
+        "brazo_lejano": "rotate(-21.000 162 202)",
+        "brazo_cercano": "rotate(21.000 101 207)",
+        "cabeza": "rotate(3.000 130 172)",
+        "oreja_lejana": "rotate(-3.000 181 76)",
+        "oreja_cercana": "rotate(3.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_03.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -12) translate(127 354) scale(1 1.01) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-15.600 139 288)",
+        "pierna_cercana": "rotate(15.600 101 288)",
+        "brazo_lejano": "rotate(-50.400 162 202)",
+        "brazo_cercano": "rotate(50.400 101 207)",
+        "cabeza": "rotate(-3.000 130 172)",
+        "oreja_lejana": "rotate(-7.000 181 76)",
+        "oreja_cercana": "rotate(7.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_04.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -26) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-27.300 139 288)",
+        "pierna_cercana": "rotate(27.300 101 288)",
+        "brazo_lejano": "rotate(-88.200 162 202)",
+        "brazo_cercano": "rotate(88.200 101 207)",
+        "cabeza": "rotate(-5.000 130 172)",
+        "oreja_lejana": "rotate(-10.000 181 76)",
+        "oreja_cercana": "rotate(10.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_05.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -22) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(5.000 90 286)",
+        "pierna_lejana": "rotate(-23.400 139 288)",
+        "pierna_cercana": "rotate(23.400 101 288)",
+        "brazo_lejano": "rotate(-75.600 162 202)",
+        "brazo_cercano": "rotate(75.600 101 207)",
+        "cabeza": "rotate(0.000 130 172)",
+        "oreja_lejana": "rotate(4.000 181 76)",
+        "oreja_cercana": "rotate(-4.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_06.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 -12) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(5.000 90 286)",
+        "pierna_lejana": "rotate(-14.300 139 288)",
+        "pierna_cercana": "rotate(14.300 101 288)",
+        "brazo_lejano": "rotate(-46.200 162 202)",
+        "brazo_cercano": "rotate(46.200 101 207)",
+        "cabeza": "rotate(4.000 130 172)",
+        "oreja_lejana": "rotate(7.000 181 76)",
+        "oreja_cercana": "rotate(-7.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_07.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 0.95) translate(-127 -354)",
+        "cola": "rotate(-5.000 90 286)",
+        "pierna_lejana": "rotate(-7.800 139 288)",
+        "pierna_cercana": "rotate(7.800 101 288)",
+        "brazo_lejano": "rotate(-25.200 162 202)",
+        "brazo_cercano": "rotate(25.200 101 207)",
+        "cabeza": "rotate(2.000 130 172)",
+        "oreja_lejana": "rotate(-3.000 181 76)",
+        "oreja_cercana": "rotate(3.000 79 78)"
+      }
+    },
+    {
+      "archivo": "celebrar/frame_08.svg",
+      "grupos_cambian": [
+        "personaje",
+        "brazo_cercano",
+        "brazo_lejano",
+        "pierna_cercana",
+        "pierna_lejana",
+        "cola",
+        "oreja_cercana",
+        "oreja_lejana",
+        "cabeza"
+      ],
+      "transformaciones": {
+        "personaje": "translate(127 354) scale(.94) translate(-127 -354) translate(0 0) translate(127 354) scale(1 1) translate(-127 -354)",
+        "cola": "rotate(0.000 90 286)",
+        "pierna_lejana": "rotate(0.000 139 288)",
+        "pierna_cercana": "rotate(0.000 101 288)",
+        "brazo_lejano": "rotate(0.000 162 202)",
+        "brazo_cercano": "rotate(0.000 101 207)",
+        "cabeza": "rotate(0.000 130 172)",
+        "oreja_lejana": "rotate(0.000 181 76)",
+        "oreja_cercana": "rotate(0.000 79 78)"
+      }
+    }
+  ]
+}

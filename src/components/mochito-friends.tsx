@@ -5,13 +5,13 @@ import { PuppyArt } from "@/components/puppy-art";
 import { FRIENDS, FRIEND_AT, friendsOf } from "@/lib/mochito-play";
 import { cn } from "@/lib/utils";
 
-/** Los perritos del parque: a quién conoce Mochito y quiénes ya son sus amigos. */
+/** Los amigos del parque: a quién conoce Mochito y quiénes ya son sus amigos. */
 export function FriendsTab({ met }: { met?: Record<string, number> }) {
   const friends = friendsOf(met).length;
   return (
     <div role="tabpanel" className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
-        En el paseo a veces se encuentra a otros perritos. Después de {FRIEND_AT} encuentros se hacen amigos, lo visitan en tu local y atraen más clientes. Tiene {friends} de {FRIENDS.length} amigos.
+        En el paseo a veces se encuentra a otros amigos del parque. Después de {FRIEND_AT} encuentros se hacen amigos, lo visitan en tu local y atraen más clientes. Tiene {friends} de {FRIENDS.length} amigos.
       </p>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {FRIENDS.map((f) => {

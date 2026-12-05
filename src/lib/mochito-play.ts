@@ -1,5 +1,6 @@
 import { dayKey, rng } from "./game/engine";
 import { WALK_EXTRA } from "./mochito-lines";
+import type { AmigoId } from "./amigos-art";
 
 // Lo que Mochito va ganando contigo: nivel, trucos, medallas y su paseo del día. Lógica pura.
 
@@ -299,8 +300,8 @@ export const MEDALS: Medal[] = [
   { id: "arbol-todo", name: "Casita en las alturas", desc: "Termina la casita del árbol.", coins: 30, check: (m) => (m.treeParts ?? 0) >= 7 },
   { id: "feria-1", name: "¡A la feria!", desc: "Ve a la feria del mes.", coins: 10, check: (m) => (m.stats.fairs ?? 0) >= 1 },
   { id: "feria-grande", name: "Puntería de oro", desc: "Gana un premio grande en el tiro al blanco.", coins: 15, check: (m) => (m.bigPrizes ?? 0) >= 1 },
-  { id: "cumple-amigo-1", name: "Buen amigo", desc: "Festeja el cumpleaños de un perrito del parque.", coins: 10, check: (m) => (m.stats.fbdays ?? 0) >= 1 },
-  { id: "cumple-amigos-todos", name: "Nunca se le olvida", desc: "Festeja el cumpleaños de los 8 perritos del parque.", coins: 30, check: (m) => (m.fbdayFriends ?? 0) >= 8 },
+  { id: "cumple-amigo-1", name: "Buen amigo", desc: "Festeja el cumpleaños de un amigo del parque.", coins: 10, check: (m) => (m.stats.fbdays ?? 0) >= 1 },
+  { id: "cumple-amigos-todos", name: "Nunca se le olvida", desc: "Festeja el cumpleaños de todos tus amigos del parque.", coins: 30, check: (m) => (m.fbdayFriends ?? 0) >= FRIENDS.length },
   { id: "guarderia-1", name: "Cuidacachorros", desc: "Cuida a los cachorritos de los vecinos.", coins: 10, check: (m) => (m.stats.daycares ?? 0) >= 1 },
   { id: "guarderia-perfecta", name: "Todos felices", desc: "Cuida a los cachorritos sin un solo error.", coins: 15, check: (m) => !!m.perfectDaycare },
   { id: "teatro-1", name: "¡Se abre el telón!", desc: "Presenta una obra de títeres.", coins: 5, check: (m) => (m.stats.plays ?? 0) >= 1 },
@@ -419,7 +420,7 @@ export const MEDALS: Medal[] = [
   { id: "yoga-calma", name: "Calma total", desc: "Haz una clase de yoga sin un solo error.", coins: 15, check: (m) => (m.yogaCalm ?? 0) >= 1 },
   { id: "disfraz-todos", name: "Baúl completo", desc: "Ponte los 6 disfraces completos.", coins: 25, check: (m) => (m.costumeKinds ?? 0) >= 6 },
   { id: "globo-lugares", name: "Mapa desde arriba", desc: "Fotografía los 8 lugares del pueblo desde el globo.", coins: 25, check: (m) => (m.placesUp ?? 0) >= 8 },
-  { id: "amigos-todos", name: "Amigo de todos", desc: "Hazte amigo de todos los perritos del parque.", coins: 30, check: (m) => (m.friends ?? 0) >= FRIENDS.length },
+  { id: "amigos-todos", name: "Amigo de todos", desc: "Hazte amigo de todos los del parque.", coins: 30, check: (m) => (m.friends ?? 0) >= FRIENDS.length },
 ];
 
 export const medalEventId = (id: string) => `mochito-medalla:${id}`;
@@ -517,7 +518,7 @@ export const SCRUB_STEPS = 10; // pasadas para enjabonar y para cepillar
 
 // ── Amiguitos del parque ────────────────────────────────────────────
 
-export interface Friend { id: string; name: string; coat: string; ear: string; spot?: string; says: string }
+export interface Friend { id: string; name: string; coat: string; ear: string; spot?: string; says: string; art?: AmigoId }
 
 export const FRIENDS: Friend[] = [
   { id: "panque", name: "Panqué", coat: "#e9c48f", ear: "#b9854c", says: "¡Hola! Huelo a vainilla, ¿y tú?" },
@@ -528,11 +529,14 @@ export const FRIENDS: Friend[] = [
   { id: "tamal", name: "Tamal", coat: "#a86d3c", ear: "#6e4322", spot: "#f0d7b0", says: "¿Tienes algo de comer? Pregunto nomás." },
   { id: "rayo", name: "Rayo", coat: "#efd36b", ear: "#c49a2a", says: "¡Una pelota! ¿Dónde? ¿Dónde?" },
   { id: "luna", name: "Luna", coat: "#3d3a4a", ear: "#23212b", spot: "#d8d3e8", says: "De noche veo las estrellas contigo." },
+  { id: "lila", name: "Lila", coat: "#d8b0e1", ear: "#683451", says: "Miau. ¿Qué traes ahí? Quiero ver.", art: "lila" },
+  { id: "tomas", name: "Tomás", coat: "#9a5f3f", ear: "#f6e6c8", says: "Despacito se llega lejos. Y con zanahoria, más.", art: "tomas" },
+  { id: "pepa", name: "Pepa", coat: "#b0464f", ear: "#8b2f3a", says: "¡Mira mi collar verde! ¿Echamos carreras?", art: "pepa" },
 ];
 
 export const FRIEND_AT = 3; // encuentros para ser amigos
 
-/** En el paseo, a veces se encuentra a un perrito. Sale de la fecha, así no cambia en el día. */
+/** En el paseo, a veces se encuentra a un amigo del parque. Sale de la fecha, así no cambia en el día. */
 export function walkMeet(now: number): Friend | null {
   const rnd = rng(`amigo:${dayKey(now)}`);
   if (rnd() >= 0.55) return null;

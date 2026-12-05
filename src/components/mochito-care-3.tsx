@@ -586,7 +586,7 @@ export function PartyScene({ party, nextIn, done, friends, outfit, groom, onLine
       )}
       {step === "amigos" && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm">{friends.length ? "¿A quién invitamos? Hasta tres amigos." : "Todavía no tiene amigos del parque. ¡Sácalo a pasear para conocer perritos! Hoy celebra contigo."}</p>
+          <p className="text-sm">{friends.length ? "¿A quién invitamos? Hasta tres amigos." : "Todavía no tiene amigos del parque. ¡Sácalo a pasear para hacer amigos! Hoy celebra contigo."}</p>
           <div className="flex flex-wrap gap-2">
             {friends.map((f) => {
               const on = guests.includes(f.id);
