@@ -10,6 +10,7 @@ import { MochitoFigure } from "@/components/mochito-figure";
 import { DressedImage } from "@/components/dressed-image";
 import type { House } from "@/components/mochito-house";
 import { PuppyArt } from "@/components/puppy-art";
+import { Chairs, FriendGifts, PinTail, ShareCake, SingAlong, type Person } from "@/components/cumple-juegos";
 import { useProfile } from "@/lib/db/profile";
 import {
   AGE_MAX, BALLOONS, BALLOON_COLORS, CAKE_FLAVORS, CAKE_FROSTING, CAKE_TIERS, CAKE_TOPS, CANDIES, GARLAND, GIFTS, MIN_GUESTS, PINATAS, PINATA_HITS, PUFFS, PARTY_BONUS, SURPRISES, TASKS, WEEK,
@@ -287,7 +288,7 @@ function TaskBags({ s, onSave }: { s: CumpleState; onSave: (p: Partial<CumpleSta
 
 function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; now: number; name?: string; character: string; outfit?: Record<string, string>; onGift: () => void }) {
   const reduce = useReducedMotion();
-  const [step, setStep] = useState<"edad" | "llegan" | "velas" | "pinata" | "regalo" | "fin">(s.party ? "fin" : s.age ? "llegan" : "edad");
+  const [step, setStep] = useState<"edad" | "llegan" | "cantar" | "velas" | "pastel" | "pinata" | "sillas" | "cola" | "amigos" | "regalo" | "fin">(s.party ? "fin" : s.age ? "llegan" : "edad");
   const [age, setAge] = useState(s.age ?? 8);
   const candles = candlesFor(age);
   const [lit, setLit] = useState<boolean[]>(() => Array(candles).fill(true));
@@ -296,23 +297,29 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
   const [prize, setPrize] = useState<typeof PARTY_BONUS | null>(null);
   const sent = useRef(false);
   const guests = (s.invited ?? []).map((id) => FRIENDS.find((f) => f.id === id)).filter(Boolean) as typeof FRIENDS;
+  const people: Person[] = useMemo(() => [{ id: "tu", name: name?.trim() || "Tú" }, { id: "mochito", name: "Mochito" }, ...guests.map((f) => ({ id: f.id, name: f.name, friend: f }))], [name, guests]);
+  const look = useMemo(() => ({ character, outfit }), [character, outfit]);
+  const [presents, setPresents] = useState<string[]>([]);
+  const year = new Date(now).getFullYear();
+  const frosting = CAKE_FROSTING.find((f) => f.id === s.cake?.frosting)?.color ?? "#ef7fa6";
+  const sponge = CAKE_FLAVORS.find((f) => f.id === s.cake?.flavor)?.color ?? "#f4e3b5";
 
   function blow(i: number) {
     if (!lit[i]) return;
     const n = lit.map((x, k) => (k === i ? false : x));
     setLit(n); setBlows((b) => b + 1); sfx("click");
-    if (n.every((x) => !x)) { sfx("success"); setTimeout(() => setStep("pinata"), 900); }
+    if (n.every((x) => !x)) { sfx("success"); setTimeout(() => setStep("pastel"), 900); }
   }
   function blowHard() {
     const left = lit.map((x, k) => (x ? k : -1)).filter((k) => k >= 0);
     const n = lit.map((x, k) => (left.slice(0, 2).includes(k) ? false : x));
     setLit(n); setBlows((b) => b + 1); sfx("click");
-    if (n.every((x) => !x)) { sfx("success"); setTimeout(() => setStep("pinata"), 900); }
+    if (n.every((x) => !x)) { sfx("success"); setTimeout(() => setStep("pastel"), 900); }
   }
   function hit() {
     const h = hits + 1;
     setHits(h); sfx(h >= PINATA_HITS ? "success" : "click");
-    if (h >= PINATA_HITS) setTimeout(() => setStep("regalo"), 1200);
+    if (h >= PINATA_HITS) setTimeout(() => setStep("sillas"), 1200);
   }
   function open() {
     if (sent.current) return;
@@ -349,12 +356,12 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
             ))}
           </div>
           {guests.length === 0 && <p className="text-xs text-muted-foreground">No mandaste invitaciones, pero Mochito vino con todo su cariño.</p>}
-          <button type="button" onClick={() => { setStep("velas"); sfx("click"); }} className={cn(btn, "self-start bg-primary text-primary-foreground")}>Sacar el pastel</button>
+          <button type="button" onClick={() => { setStep("cantar"); sfx("click"); }} className={cn(btn, "self-start bg-primary text-primary-foreground")}>¡A cantar!</button>
         </div>
       )}
       {step === "velas" && (
         <div className="relative flex flex-col gap-3">
-          <p className="text-sm" aria-live="polite">Todos cantan las mañanitas. Pide un deseo y toca las velitas para soplarlas.</p>
+          <p className="text-sm" aria-live="polite">Pide un deseo y toca las velitas para soplarlas.</p>
           <div className="flex items-end justify-center gap-1">
             <span className="block h-36 shrink-0 sm:h-44"><KitMochito pose="soplar" run={blows} label="Mochito sopla contigo" /></span>
             <div className="relative h-44 w-52 sm:h-52 sm:w-60">
@@ -365,6 +372,11 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
           <button type="button" onClick={blowHard} disabled={lit.every((x) => !x)} className={cn(btn, "self-center bg-primary text-primary-foreground disabled:opacity-50")}>Soplar fuerte</button>
         </div>
       )}
+      {step === "cantar" && <SingAlong name={name} people={people} look={look} onDone={() => setStep("velas")} />}
+      {step === "pastel" && <ShareCake people={people} look={look} frosting={frosting} sponge={sponge} onDone={() => setStep("pinata")} />}
+      {step === "sillas" && <Chairs people={people} look={look} seed={`${year}`} onDone={() => setStep("cola")} />}
+      {step === "cola" && <PinTail people={people} seed={`${year}`} onDone={() => setStep(guests.length ? "amigos" : "regalo")} />}
+      {step === "amigos" && <FriendGifts guests={people.filter((p) => p.friend)} year={year} onDone={(got) => { setPresents(got); setStep("regalo"); }} />}
       {step === "pinata" && (
         <div className="relative flex flex-col items-center gap-3">
           <p className="self-start text-sm" aria-live="polite">¡A romper la piñata! Golpes: {hits} de {PINATA_HITS}.</p>
@@ -390,7 +402,7 @@ function Party({ s, now, name, character, outfit, onGift }: { s: CumpleState; no
       {step === "fin" && (
         <div className="relative flex flex-col gap-2">
           <p className="text-lg font-semibold">¡Feliz cumpleaños{name ? `, ${name}` : ""}!</p>
-          <p className="text-sm">{prize ? `Ganaste ${prize.coins} monedas y ${prize.xp} de experiencia. ` : ""}Tus amigos se llevaron sus bolsitas y Mochito se comió las migajas del pastel. Tu regalo grande y la foto de recuerdo quedaron en la vitrina.</p>
+          <p className="text-sm">{prize ? `Ganaste ${prize.coins} monedas y ${prize.xp} de experiencia. ` : ""}{presents.length ? `Tus amigos te regalaron ${presents.length === 1 ? presents[0] : `${presents.slice(0, -1).join(", ")} y ${presents.at(-1)}`}. ` : ""}Tus amigos se llevaron sus bolsitas y Mochito se comió las migajas del pastel. Tu regalo grande y la foto de recuerdo quedaron en la vitrina.</p>
           <div className="flex items-end justify-center gap-2">
             <span className="block h-32 shrink-0"><KitMochito pose="saltar" loop label="Mochito salta de alegría" /></span>
             <span className="block h-28 w-32 shrink-0"><CakeArt cake={s.cake} name={name} candles={candlesFor(s.age ?? age)} /></span>

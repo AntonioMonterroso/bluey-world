@@ -99,3 +99,53 @@ export function drum(i: number) {
   tone(f, 0, 0.35, "triangle", 0.2);
   tone(f / 2, 0, 0.18, "sine", 0.16);
 }
+
+/**
+ * Toca una melodía (notas en Hz y duración en tiempos) con un bajo suave en cada nota.
+ * Devuelve cuánto dura en segundos y una función para callarla de golpe.
+ */
+export function playMelody(notes: { f: number; d: number }[], beat = 0.26, loop = false): { seconds: number; stop: () => void } {
+  const total = notes.reduce((t, n) => t + n.d * beat, 0);
+  if (!enabled) return { seconds: total, stop: () => {} };
+  unlockAudio();
+  const ctx = audioCtx();
+  if (!ctx) return { seconds: total, stop: () => {} };
+  const out = ctx.createGain();
+  out.gain.value = 1;
+  out.connect(ctx.destination);
+  let timer = 0;
+  let stopped = false;
+  const voice = (f: number, at: number, dur: number, type: OscillatorType, gain: number) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.linearRampToValueAtTime(gain, at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g).connect(out);
+    osc.start(at);
+    osc.stop(at + dur + 0.05);
+  };
+  const schedule = () => {
+    if (stopped) return;
+    let t = ctx.currentTime + 0.05;
+    for (const n of notes) {
+      voice(n.f, t, n.d * beat * 0.95, "triangle", 0.16);
+      voice(n.f / 2, t, n.d * beat * 0.8, "sine", 0.07);
+      t += n.d * beat;
+    }
+    if (loop) timer = window.setTimeout(schedule, total * 1000);
+  };
+  schedule();
+  return {
+    seconds: total,
+    stop: () => {
+      stopped = true;
+      window.clearTimeout(timer);
+      out.gain.setValueAtTime(out.gain.value, ctx.currentTime);
+      out.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.06);
+      window.setTimeout(() => out.disconnect(), 120);
+    },
+  };
+}
