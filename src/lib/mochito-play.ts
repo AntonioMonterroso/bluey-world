@@ -514,7 +514,9 @@ export function cleanOf(care: { washed?: number; muddy?: boolean } | undefined, 
   if (!care?.washed) return 60;
   return Math.max(0, Math.min(100, Math.round(100 - ((now - care.washed) / HOUR_MS / 72) * 100)));
 }
-export const SCRUB_STEPS = 10; // pasadas para enjabonar y para cepillar
+/** Pasadas de cada paso del baño: mucho jabón, enjuagar y cepillar. */
+export const BATH_STEPS = { jabon: 20, enjuagar: 12, cepillo: 12 } as const;
+export type BathStep = keyof typeof BATH_STEPS;
 
 // ── Amiguitos del parque ────────────────────────────────────────────
 

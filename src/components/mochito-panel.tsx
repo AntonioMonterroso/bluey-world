@@ -20,7 +20,7 @@ import { medalInputOf, claimBirthday, claimMissions, missionsEventId, markGreete
 import { BIRTHDAY_GIFT, MOCHITO_BDAY_LINES, festiveOf, giftFor, giftOpened, isMorning, isNight, logDayTitle, mochitoBirthday, morningLine, nextStreak, sleepyLine } from "@/lib/mochito-life";
 import { dayKey } from "@/lib/game/engine";
 import { FRIENDS as FRIENDS_ALL } from "@/lib/mochito-play";
-import { MISSIONS_REWARD, missionProgress, missionsFor, type Mission, EMPTY_STATS, FRIEND_AT, MEDALS, SCRUB_STEPS, TEACH_TRIES, TRICKS, earnedMedals, friendsOf, mochitoLevel, trickReady, walkedToday, type Friend, type WalkFind } from "@/lib/mochito-play";
+import { MISSIONS_REWARD, missionProgress, missionsFor, type Mission, EMPTY_STATS, FRIEND_AT, MEDALS, BATH_STEPS, type BathStep, TEACH_TRIES, TRICKS, earnedMedals, friendsOf, mochitoLevel, trickReady, walkedToday, type Friend, type WalkFind } from "@/lib/mochito-play";
 import { FriendsTab } from "@/components/mochito-friends";
 import { StickersTab } from "@/components/mochito-stickers";
 import { HouseArt, HouseDesigner } from "@/components/mochito-house";
@@ -855,59 +855,91 @@ function Mud({ fade = 0 }: { fade?: number }) {
   );
 }
 
-/** El baño: primero se enjabona tallándolo con el dedo y luego se cepilla. */
+/** El baño: mucho jabón tallándolo con el dedo, luego se enjuaga la espuma y al final se cepilla. */
+const BATH_TEXT: Record<BathStep, { n: number; say: string; btn: string; next?: string }> = {
+  jabon: { n: 1, say: "talla a Mochito con el dedo y llénalo de espuma", btn: "Enjabonar", next: "¡Cuánta espuma! Ahora enjuágame, que me pica la nariz." },
+  enjuagar: { n: 2, say: "pasa el agua para quitarle toda la espuma", btn: "Enjuagar", next: "¡Brrr, qué fresquito! Ahora cepíllame el pelo, despacito." },
+  cepillo: { n: 3, say: "pásale el cepillo por el pelo", btn: "Cepillar" },
+};
+type Bubble = { id: number; x: number; y: number; s: number };
+
 function BathScene({ reduce, muddy, outfit, onStep, onDone, onClose }: { reduce: boolean; muddy: boolean; outfit?: Record<string, string>; onStep: (t: string) => void; onDone: () => void; onClose: () => void }) {
-  const [step, setStep] = useState<"jabon" | "cepillo" | "listo">("jabon");
+  const [step, setStep] = useState<BathStep | "listo">("jabon");
   const [rubs, setRubs] = useState(0);
-  const [bubbles, setBubbles] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [drops, setDrops] = useState<{ id: number; x: number }[]>([]);
   const last = useRef<{ x: number; y: number } | null>(null);
   const nextId = useRef(1);
+  const total = step === "listo" ? 1 : BATH_STEPS[step];
 
   function rub(x: number, y: number, force = false) {
     if (step === "listo") return;
     const prev = last.current;
-    const far = !prev || Math.hypot(x - prev.x, y - prev.y) > 0.12;
+    const far = !prev || Math.hypot(x - prev.x, y - prev.y) > 0.09;
     if (!far && !force) return;
     last.current = { x, y };
-    if (step === "jabon") setBubbles((b) => [...b.slice(-14), { id: nextId.current++, x, y }]);
+    if (step === "jabon") {
+      const more = Array.from({ length: 4 }, (_, k) => ({ id: nextId.current++, x: x + (Math.random() - 0.5) * 0.16, y: y + (Math.random() - 0.5) * 0.18, s: 0.6 + Math.random() * (k === 0 ? 1.1 : 0.7) }));
+      setBubbles((b) => [...b, ...more].slice(-70));
+    } else if (step === "enjuagar") {
+      const id = nextId.current++;
+      setDrops((d) => [...d.slice(-8), { id, x }]);
+      setBubbles((b) => b.slice(Math.ceil(b.length / Math.max(1, BATH_STEPS.enjuagar - rubs))));
+    }
     const n = rubs + 1;
     sfx("click");
-    if (n < SCRUB_STEPS) { setRubs(n); return; }
-    if (step === "jabon") {
-      setStep("cepillo"); setRubs(0); last.current = null;
-      onStep("¡Qué espumita! Ahora cepíllame el pelo, despacito.");
-    } else {
-      setStep("listo"); setBubbles([]);
-      onDone();
-    }
+    if (n < total) { setRubs(n); return; }
+    const t = BATH_TEXT[step];
+    if (step === "jabon") { setStep("enjuagar"); setRubs(0); last.current = null; onStep(t.next!); }
+    else if (step === "enjuagar") { setStep("cepillo"); setRubs(0); last.current = null; setBubbles([]); setDrops([]); onStep(t.next!); }
+    else { setStep("listo"); setBubbles([]); onDone(); }
   }
-  const progress = step === "listo" ? 1 : rubs / SCRUB_STEPS;
-  const mudFade = step === "jabon" ? progress : 1;
+  const stepDone = step === "listo" ? 1 : rubs / total;
+  const progress = step === "listo" ? 1 : (BATH_TEXT[step].n - 1 + stepDone) / 3;
+  const mudFade = step === "jabon" ? stepDone : 1;
+  const foam = step === "jabon" ? stepDone : step === "enjuagar" ? 1 - stepDone : 0;
 
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm font-semibold" aria-live="polite">
-        {step === "jabon" ? `Paso 1 de 2: talla a Mochito con el dedo para enjabonarlo (${rubs} de ${SCRUB_STEPS}).` : step === "cepillo" ? `Paso 2 de 2: pásale el cepillo por el pelo (${rubs} de ${SCRUB_STEPS}).` : "¡Listo! Mochito quedó limpiecito."}
+        {step === "listo" ? "¡Listo! Mochito quedó limpiecito." : `Paso ${BATH_TEXT[step].n} de 3: ${BATH_TEXT[step].say} (${rubs} de ${total}).`}
       </p>
       <div
-        className="relative flex h-48 touch-none select-none items-end justify-center overflow-hidden rounded-3xl bg-gradient-to-b from-sky-50 to-cyan-100 dark:from-sky-950 dark:to-cyan-950"
+        className="relative flex h-56 touch-none select-none items-end justify-center overflow-hidden rounded-3xl bg-gradient-to-b from-sky-50 to-cyan-100 dark:from-sky-950 dark:to-cyan-950"
         onPointerMove={(e) => { if (e.buttons || e.pointerType === "touch") { const r = e.currentTarget.getBoundingClientRect(); rub((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); } }}
         onPointerDown={(e) => { const r = e.currentTarget.getBoundingClientRect(); rub((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }}
       >
-        <div className="absolute inset-x-6 bottom-2 h-14 rounded-b-[3rem] rounded-t-xl bg-white/80 shadow-inner dark:bg-white/20" aria-hidden />
-        <div className="relative z-10 mb-4 h-36">
+        <div className="absolute inset-x-6 bottom-2 h-16 rounded-b-[3rem] rounded-t-xl bg-white/80 shadow-inner dark:bg-white/20" aria-hidden />
+        <div className="relative z-10 mb-5 h-44">
           <DressedImage char="mochito" outfit={outfit} alt="" className="h-full" />
           {muddy && <Mud fade={mudFade} />}
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-x-4 bottom-1 z-20 flex justify-center gap-0.5" style={{ opacity: foam, transition: "opacity 300ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
+          {Array.from({ length: 11 }, (_, k) => (
+            <span key={k} className="rounded-full border border-white/80 bg-white/85 dark:bg-white/60" style={{ width: `${1.6 + ((k * 7) % 5) * 0.35}rem`, height: `${1.6 + ((k * 7) % 5) * 0.35}rem`, marginBottom: `${((k * 5) % 3) * 0.4}rem` }} />
+          ))}
         </div>
         {bubbles.map((b) => (
           <motion.span
             key={b.id}
             aria-hidden
-            className="pointer-events-none absolute z-20 size-6 rounded-full border-2 border-white bg-white/50"
-            style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%` }}
+            className="pointer-events-none absolute z-20 rounded-full border-2 border-white bg-white/55 shadow-[inset_-2px_-2px_0_rgb(255_255_255/0.7)]"
+            style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.s * 1.5}rem`, height: `${b.s * 1.5}rem` }}
             initial={{ opacity: 0, transform: "translate(-50%, -50%) scale(0.95)" }}
-            animate={{ opacity: 1, transform: reduce ? "translate(-50%, -50%) scale(1)" : "translate(-50%, -80%) scale(1.15)" }}
+            animate={{ opacity: 1, transform: reduce ? "translate(-50%, -50%) scale(1)" : "translate(-50%, -65%) scale(1.1)" }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
+          />
+        ))}
+        {drops.map((d) => (
+          <motion.span
+            key={d.id}
+            aria-hidden
+            className="pointer-events-none absolute top-0 z-30 h-5 w-2.5 rounded-full bg-sky-400/80"
+            style={{ left: `${d.x * 100}%` }}
+            initial={{ opacity: 0.9, transform: "translateY(0px)" }}
+            animate={{ opacity: reduce ? 0.9 : 0, transform: reduce ? "translateY(0px)" : "translateY(200px)" }}
+            transition={{ duration: 0.7, ease: EASE_OUT }}
           />
         ))}
         {step === "listo" && !reduce && (
@@ -921,8 +953,8 @@ function BathScene({ reduce, muddy, outfit, onStep, onDone, onClose }: { reduce:
       </div>
       <div className="flex flex-wrap gap-2">
         {step !== "listo" && (
-          <button type="button" onClick={() => rub(0.3 + ((rubs * 37) % 40) / 100, 0.35 + ((rubs * 23) % 40) / 100, true)} className="min-h-11 rounded-2xl border-2 border-primary px-5 text-sm font-semibold active:scale-[0.97]">
-            {step === "jabon" ? "Tallar" : "Cepillar"}
+          <button type="button" onClick={() => rub(0.3 + ((rubs * 37) % 40) / 100, 0.3 + ((rubs * 23) % 45) / 100, true)} className="min-h-11 rounded-2xl border-2 border-primary px-5 text-sm font-semibold active:scale-[0.97]">
+            {BATH_TEXT[step].btn}
           </button>
         )}
         <button type="button" onClick={onClose} className={cn("min-h-11 rounded-2xl px-5 text-sm font-semibold active:scale-[0.97]", step === "listo" ? "bg-primary text-primary-foreground" : "bg-secondary")}>
