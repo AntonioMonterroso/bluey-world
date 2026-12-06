@@ -28,6 +28,7 @@ export function Result({ game, score, onAgain, onExit, detail, play = DEFAULT_PL
   useEffect(() => {
     if (saved.current) return;
     saved.current = true;
+    window.dispatchEvent(new CustomEvent("juego:fin", { detail: score }));
     sfx(score >= 0.6 ? "success" : "sad");
     void awardMini(game, score, { level: play.level, challenge: play.challenge }).then(setReward);
   }, [game, score, play.level, play.challenge]);

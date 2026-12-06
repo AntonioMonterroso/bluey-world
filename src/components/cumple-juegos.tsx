@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { BookOpen, Car, Music, Palette, Puzzle, Rocket, Star, Volleyball, Wind, type LucideIcon } from "lucide-react";
 import { KitBox, type BoxPhase } from "@/components/cumple-kit";
-import { DressedImage } from "@/components/dressed-image";
 import { MochitoFigure } from "@/components/mochito-figure";
+import { useMochitoReacts } from "@/components/mochito-reacts";
 import { PuppyArt } from "@/components/puppy-art";
 import {
   CHAIRS_MAX_PLAYERS, CHAIRS_TUNE, SLICES_MAX, chairsRound, cutVerdict, fractionName, friendGifts, friendTry, giftById, lineSeconds, musicFor, reactionOf, slicesFor, songOf, tailPlace, tailScore, type FriendGiftId,
@@ -24,10 +24,36 @@ const ghost = cn(btn, "border-2 border-primary/40 bg-card disabled:opacity-50");
 export type Person = { id: string; name: string; friend?: Friend };
 export type Look = { character: string; outfit?: Record<string, string> };
 
+
 /** El dibujo de cada quien, del alto de su caja. */
-function PersonArt({ p, look, move, run, loop, happy }: { p: Person; look: Look; move?: AmigoMove; run?: number; loop?: boolean; happy?: boolean }) {
-  if (p.id === "tu") return <DressedImage char={look.character} outfit={{ ...look.outfit, ...(look.outfit?.head ? {} : { head: "wear:fiesta" }) }} className="h-full w-auto" alt="" />;
-  if (p.id === "mochito") return <MochitoFigure festive="cumple" mood={happy ? "muy_feliz" : "feliz"} action={happy ? "alegria" : null} actionKey={run} className="h-full w-auto" />;
+/** Tú, en los juegos de la fiesta: una ficha con tu inicial y gorrito de fiesta. */
+function YouToken({ name }: { name: string }) {
+  const ini = (name.trim()[0] ?? "T").toUpperCase();
+  return (
+    <svg viewBox="0 0 80 120" className="h-full w-auto overflow-visible" aria-hidden>
+      <path d="M40 4 L56 40 H24 Z" fill="#f6c445" stroke="#a8641e" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M31 22 L49 22 M28 30 L52 30" stroke="#e8554e" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="40" cy="5" r="5" fill="#e8554e" />
+      <path d="M14 116 Q14 80 40 80 Q66 80 66 116 Z" fill="#a32b5e" />
+      <circle cx="40" cy="62" r="24" fill="#ffe0c2" stroke="#a8641e" strokeWidth="2.5" />
+      <text x="40" y="70" textAnchor="middle" fontSize="24" fontWeight="800" fill="#a32b5e" fontFamily="system-ui, sans-serif">{ini}</text>
+      <path d="M18 96 Q40 108 62 96" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+    </svg>
+  );
+}
+
+function PartyMochito({ happy, walk, sad, run }: { happy?: boolean; walk?: boolean; sad?: boolean; run?: number }) {
+  const r = useMochitoReacts("feliz");
+  const [steps, setSteps] = useState(0);
+  const mood = sad ? "triste" : walk ? "entusiasmado" : happy ? "muy_feliz" : r.mood;
+  const action = sad ? null : walk ? "caminar" : happy ? "alegria" : r.action;
+  const key = walk ? `w${steps}` : happy ? `h${run}` : `r${r.key}`;
+  return <MochitoFigure festive="cumple" mood={mood} action={action} actionKey={key} onActionEnd={() => { if (walk) setSteps((n) => n + 1); }} className="h-full w-auto" />;
+}
+
+function PersonArt({ p, move, run, loop, happy, walk, sad }: { p: Person; look?: Look; move?: AmigoMove; run?: number; loop?: boolean; happy?: boolean; walk?: boolean; sad?: boolean }) {
+  if (p.id === "tu") return <YouToken name={p.name} />;
+  if (p.id === "mochito") return <PartyMochito happy={happy} walk={walk} sad={sad} run={run} />;
   return p.friend ? <PuppyArt friend={p.friend} move={move} run={run} loop={loop} /> : null;
 }
 const boxOf = (p: Person) => (p.id === "tu" ? "h-24 w-16" : p.id === "mochito" ? "h-20 w-16" : p.friend?.art ? "h-20 w-14" : "size-14");
@@ -265,7 +291,7 @@ export function Chairs({ people, look, seed, onDone }: { people: Person[]; look:
           <motion.span key={p.id} className={cn("block shrink-0", boxOf(p), out === p.id && "opacity-60 grayscale")} style={{ transformOrigin: "50% 100%" }}
             animate={walking && !reduce ? { transform: ["translateX(-10px) translateY(0px)", "translateX(0px) translateY(-5px)", "translateX(10px) translateY(0px)", "translateX(0px) translateY(-5px)", "translateX(-10px) translateY(0px)"] } : { transform: "translateX(0px) translateY(0px)" }}
             transition={walking && !reduce ? { duration: 1.3, repeat: Infinity, delay: i * 0.12, ease: "linear" } : { duration: 0.2, ease: EASE_OUT }}>
-            <PersonArt p={p} look={look} move={walking ? "saltar" : undefined} run={walking ? round : 0} loop={walking} />
+            <PersonArt p={p} look={look} move={walking ? "saltar" : undefined} run={walking ? round : 0} loop={walking} walk={walking} sad={out === p.id} />
           </motion.span>
         ))}
       </div>

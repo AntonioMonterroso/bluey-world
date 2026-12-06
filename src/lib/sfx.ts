@@ -28,6 +28,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType, ga
 export type Sfx = "door" | "serve" | "cash" | "coin" | "sad" | "success" | "gong" | "bake" | "click";
 
 export function sfx(name: Sfx) {
+  if (typeof window !== "undefined" && (name === "coin" || name === "success" || name === "cash" || name === "sad")) window.dispatchEvent(new CustomEvent("juego:sfx", { detail: name }));
   if (!enabled) return;
   unlockAudio();
   if (!audioCtx()) return;

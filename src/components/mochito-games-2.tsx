@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactiveMochito } from "@/components/mochito-reacts";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Armchair, Blinds, CookingPot, Flag, Package, ShoppingBasket, ShoppingCart, Sprout, Store, Table2, Wheat } from "lucide-react";
@@ -131,7 +132,7 @@ export function FetchGame({ onExit, play = DEFAULT_PLAY }: { onExit: () => void;
           onAnimationComplete={() => { if (phase === "fetching") back(); }}
         >
           <span className="block h-24 w-fit -translate-x-1/2">
-            <DressedImage char="mochito" outfit={profile.mochito_outfit} alt="" className="h-full" />
+            <ReactiveMochito outfit={profile.mochito_outfit} className="h-full" />
           </span>
         </motion.div>
 
@@ -288,7 +289,7 @@ export function HideGame({ onExit, play = DEFAULT_PLAY }: { onExit: () => void; 
               >
                 {reveal && here ? (
                   <motion.span className="block h-16" initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "scale(0.95) translateY(8px)" }} animate={{ opacity: 1, transform: "scale(1) translateY(0px)" }} transition={{ duration: 0.3, ease: EASE_OUT }}>
-                    <DressedImage char="mochito" outfit={profile.mochito_outfit} alt="" className="h-full" />
+                    <ReactiveMochito outfit={profile.mochito_outfit} className="h-full" />
                   </motion.span>
                 ) : (
                   <Icon className="size-10 text-primary" aria-hidden />

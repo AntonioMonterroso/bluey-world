@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactiveMochito } from "@/components/mochito-reacts";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, ChefHat, CircleAlert, Sparkles } from "lucide-react";
@@ -162,7 +163,7 @@ function Face({ face, outfit }: { face: string; outfit?: Record<string, string> 
   const pose = POSE_STYLE[face.slice(5)] ?? {};
   return (
     <span className="block h-[80%]" style={{ transform: pose.transform, transformOrigin: "50% 100%" }}>
-      {pose.festive || pose.sleeping ? <MochitoFigure outfit={outfit} festive={pose.festive} sleeping={pose.sleeping} /> : <DressedImage char="mochito" outfit={outfit} alt="" className="h-full" />}
+      {pose.festive || pose.sleeping ? <MochitoFigure outfit={outfit} festive={pose.festive} sleeping={pose.sleeping} /> : <ReactiveMochito outfit={outfit} className="h-full" />}
     </span>
   );
 }

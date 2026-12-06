@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactiveMochito } from "@/components/mochito-reacts";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Cookie } from "lucide-react";
@@ -143,7 +144,7 @@ function CardFace({ card, outfit }: { card: LoteriaCard; outfit?: Record<string,
   const p = POSE[key] ?? {};
   return (
     <span className="block h-[78%]" style={{ transform: p.transform, transformOrigin: "50% 100%" }}>
-      {p.festive || p.sleeping ? <MochitoFigure outfit={outfit} festive={p.festive} sleeping={p.sleeping} /> : <DressedImage char="mochito" outfit={outfit} alt="" className="h-full" />}
+      {p.festive || p.sleeping ? <MochitoFigure outfit={outfit} festive={p.festive} sleeping={p.sleeping} /> : <ReactiveMochito outfit={outfit} className="h-full" />}
     </span>
   );
 }

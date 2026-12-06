@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactiveMochito } from "@/components/mochito-reacts";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUp, Hand, MoveVertical, RotateCw, Armchair } from "lucide-react";
@@ -97,7 +98,7 @@ export function SimonGame({ onExit, play = DEFAULT_PLAY }: { onExit: () => void;
           animate={moving ? { transform: moving } : undefined}
           transition={{ duration: Math.min(0.9, simonStepMs(play.level) / 1000), ease: EASE_OUT }}
         >
-          <DressedImage char="mochito" outfit={profile.mochito_outfit} alt="" className="h-full" />
+          <ReactiveMochito outfit={profile.mochito_outfit} className="h-full" />
         </motion.span>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -229,7 +230,7 @@ export function RunGame({ onExit, play = DEFAULT_PLAY }: { onExit: () => void; p
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, ease: EASE_OUT }}
         >
-          <DressedImage char="mochito" outfit={profile.mochito_outfit} alt="" className="h-full" />
+          <ReactiveMochito outfit={profile.mochito_outfit} className="h-full" />
         </motion.span>
         <MoveVertical className="absolute right-3 top-3 size-5 text-muted-foreground" aria-hidden />
       </div>

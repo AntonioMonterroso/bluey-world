@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactiveMochito } from "@/components/mochito-reacts";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Apple, Bone, Carrot, Cookie, Drumstick, Grape, Candy, CircleDot } from "lucide-react";
@@ -132,7 +133,7 @@ export function MochitoGame({ onExit, play = DEFAULT_PLAY }: { onExit: () => voi
           );
         })}
         <span className="absolute bottom-2 h-24 -translate-x-1/2 transition-[left] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ left: `${laneX(lane) * 100}%` }} aria-hidden>
-          <DressedImage char="mochito" outfit={profile.mochito_outfit} alt="" className="h-full" />
+          <ReactiveMochito outfit={profile.mochito_outfit} className="h-full" />
         </span>
       </div>
       {over ? (

@@ -104,7 +104,7 @@ export function MochitoFigure({ outfit, festive, groom, sleeping = false, mood, 
 }) {
   const reduce = useReducedMotion();
   return (
-    <span className={cn("relative inline-block h-full", className)}>
+    <span data-mochito="" className={cn("relative inline-block h-full", className)}>
       <MochitoRig
         mood={mood}
         action={action}
