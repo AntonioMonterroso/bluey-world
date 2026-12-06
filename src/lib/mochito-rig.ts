@@ -302,6 +302,18 @@ export function earFlickAt(t: number): number {
   return sampleKeys([[0, 0], [0.12, 7], [0.3, 0], [0.45, -4], [0.6, 0]], d);
 }
 
+export const EAR_WIGGLE_S = 1.1;
+
+/**
+ * Meneo de oreja cuando se la tocan (grados), d segundos después del toque: un sacudón
+ * rápido que se va calmando. `amp` 1 es la oreja tocada; la otra se mueve menos.
+ */
+export function earWiggleAt(d: number, amp = 1): number {
+  if (d < 0 || d >= EAR_WIGGLE_S) return 0;
+  const fade = Math.exp(-3.6 * d) * (1 - d / EAR_WIGGLE_S);
+  return amp * 26 * fade * Math.sin(TAU * 3.4 * d);
+}
+
 /** Hacia dónde mira cuando nadie lo toca: miradas cortas de vez en cuando. */
 export function idleLookAt(t: number): [number, number] {
   const slot = 2.6;

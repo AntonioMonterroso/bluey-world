@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import {
   ACTIONS, BODY_DROP, BROWS, DETAILS, EYES, FACES, MOUTHS, RIG_H, RIG_W,
-  actionActive, blendPose, easeOut, faceFor, idleLookAt, poseAttrs, postureFor, restPose, targetPose,
+  actionActive, blendPose, earWiggleAt, easeOut, faceFor, idleLookAt, poseAttrs, postureFor, restPose, targetPose,
   type BrowKey, type DetailKey, type EyeKey, type Expression, type MouthKey, type Pose, type PoseAttrs, type RigAction, type RigMood, type Shape,
 } from "@/lib/mochito-rig";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,7 @@ type Els = Partial<Record<keyof PoseAttrs | "mover", Element>> & Record<Group, R
 type Inst = { visible: boolean; read: (now: number) => void; write: (t: number) => void };
 
 const live = new Set<Inst>();
-const pointer = { x: 0, y: 0, at: -1e9 };
+const pointer = { x: 0, y: 0, at: -1e9, downX: 0, downY: 0, downAt: -1e9 };
 let raf = 0;
 let hooked = false;
 
@@ -43,8 +43,21 @@ function hook() {
   hooked = true;
   const move = (e: PointerEvent) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); };
   window.addEventListener("pointermove", move, { passive: true });
-  window.addEventListener("pointerdown", move, { passive: true });
+  window.addEventListener("pointerdown", (e) => { move(e); pointer.downX = e.clientX; pointer.downY = e.clientY; pointer.downAt = pointer.at; }, { passive: true });
   document.addEventListener("visibilitychange", wake);
+}
+
+/** True si el punto de la pantalla cae sobre la oreja (con un poco de margen para el dedo). */
+function onEar(ear: Element | undefined, x: number, y: number) {
+  const shape = ear?.querySelector("path");
+  const m = shape?.getScreenCTM();
+  if (!shape || !m) return false;
+  const inv = m.inverse();
+  const pad = 8;
+  return [[0, 0], [pad, 0], [-pad, 0], [0, pad], [0, -pad]].some(([dx, dy]) => {
+    const p = new DOMPoint(x + dx, y + dy).matrixTransform(inv);
+    return shape.isPointInFill(p) || shape.isPointInStroke(p);
+  });
 }
 
 function Shapes({ list }: { list: Shape[] }) {
@@ -225,6 +238,8 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
     let look: [number, number] = [0, 0];
     let lookTarget: [number, number] = [0, 0];
     let lastPointer = -1;
+    let lastDown = pointer.downAt;
+    let earTouch: { ear: "orejaL" | "orejaC"; at: number } | null = null;
     let frames = 0;
     let lastT = 0;
     let ended: unknown = null;
@@ -232,6 +247,11 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
       visible: false,
       read(now) {
         frames++;
+        if (pointer.downAt !== lastDown) {
+          lastDown = pointer.downAt;
+          const ear = onEar(e.orejaC, pointer.downX, pointer.downY) ? "orejaC" : onEar(e.orejaL, pointer.downX, pointer.downY) ? "orejaL" : null;
+          if (ear) earTouch = { ear, at: pointer.downAt / 1000 };
+        }
         if (pointer.at !== lastPointer || frames % 30 === 0) {
           lastPointer = pointer.at;
           if (now - pointer.at < 4000) {
@@ -275,7 +295,16 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
         cur.blink = target.blink;
         cur.ladra = target.ladra;
         const dip = postureMove && u < 1 ? 1 - 0.08 * Math.sin(Math.PI * u) : 1;
-        const a = poseAttrs(dip === 1 ? cur : { ...cur, sy: cur.sy * dip });
+        let shown = dip === 1 ? cur : { ...cur, sy: cur.sy * dip };
+        if (earTouch) {
+          const d = t - earTouch.at;
+          const k = pr.reduce ? 0.35 : 1;
+          const wL = earWiggleAt(earTouch.ear === "orejaL" ? d : d - 0.07, (earTouch.ear === "orejaL" ? 1 : 0.4) * k);
+          const wC = earWiggleAt(earTouch.ear === "orejaC" ? d : d - 0.07, (earTouch.ear === "orejaC" ? 1 : 0.4) * k);
+          if (d > 1.3) earTouch = null;
+          else shown = { ...shown, orejaL: shown.orejaL + wL, orejaC: shown.orejaC - wC };
+        }
+        const a = poseAttrs(shown);
         setAttr(e.mover, "style.transform", a.mover);
         setAttr(e.mover, "--mochi-head", a.cssHead);
         setAttr(e.mover, "--mochi-body-o", a.pie.toFixed(2));

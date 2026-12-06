@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ACTIONS, BROWS, CYCLES, DETAILS, EYES, FACES, MOODS, MOUTHS, RIG_H, RIG_W,
-  actionActive, blendPose, blinkAt, easeOut, earsFor, faceFor, headMatrix, idleFaceAt, matrixText, poseAttrs, postureFor,
+  actionActive, blendPose, blinkAt, easeOut, earsFor, earWiggleAt, EAR_WIGGLE_S, faceFor, headMatrix, idleFaceAt, matrixText, poseAttrs, postureFor,
   restPose, sampleKeys, sampleLoop, targetPose, toCanvas, type Expression, type RigInput,
 } from "@/lib/mochito-rig";
 
@@ -173,5 +173,15 @@ describe("matrices y atributos", () => {
     expect(a.dormir).toBe(0);
     expect(a.mover).toBe("translateY(0.000%) scaleY(1.0000)");
     expect(a.cssHead.startsWith("matrix(")).toBe(true);
+  });
+
+  it("la oreja tocada se menea y se calma sola", () => {
+    expect(earWiggleAt(-0.1)).toBe(0);
+    expect(earWiggleAt(EAR_WIGGLE_S)).toBe(0);
+    const peak = Math.max(...Array.from({ length: 50 }, (_, i) => Math.abs(earWiggleAt(i * 0.02))));
+    expect(peak).toBeGreaterThan(10);
+    expect(peak).toBeLessThan(30);
+    expect(Math.abs(earWiggleAt(0.9))).toBeLessThan(2);
+    expect(Math.abs(earWiggleAt(0.07, 0.4))).toBeLessThan(Math.abs(earWiggleAt(0.07)));
   });
 });
