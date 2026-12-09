@@ -53,6 +53,8 @@ export interface Profile extends SyncRow {
   mochito_baked?: Record<string, number>; // tandas horneadas por receta
   mochito_buddy?: import("../mochito-extra-3").Buddy; // su mascota: tipo, nombre, corazones y si ya comió/jugó hoy
   mochito_mail?: import("../mochito-extra-3").Mail; // cartas de sus amigos: día → de quién, cuál carta y qué le contestaste
+  mochito_dreams?: { id: string; text: string }[]; // sueños que te contó: día → qué soñó
+  mochito_letters?: { id: string; title: string; body: string[] }[]; // cartas de Mochito para ti que ya abriste (la más nueva primero)
   mochito_camp?: import("../mochito-extra-3").Camp; // campamento: última semana y constelaciones descubiertas
   mochito_stand?: { last?: string; perfect?: number }; // puesto de limonada: último día y días sin errores
   mochito_teeth?: import("../mochito-extra-4").Teeth; // dientes: último día cepillado, racha y mejor racha

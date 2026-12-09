@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import {
   ACTIONS, BODY_DROP, BROWS, DETAILS, EYES, FACES, MOUTHS, RIG_H, RIG_W,
-  actionActive, blendPose, earWiggleAt, easeOut, faceFor, idleLookAt, poseAttrs, postureFor, restPose, targetPose,
-  type BrowKey, type DetailKey, type EyeKey, type Expression, type MouthKey, type Pose, type PoseAttrs, type RigAction, type RigMood, type Shape,
+  TOUCH_S, actionActive, blendPose, earWiggleAt, easeOut, faceFor, touchFace, touchPose, idleLookAt, poseAttrs, postureFor, restPose, targetPose,
+  type BrowKey, type DetailKey, type TouchZone, type EyeKey, type Expression, type MouthKey, type Pose, type PoseAttrs, type RigAction, type RigMood, type Shape,
 } from "@/lib/mochito-rig";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ type Els = Partial<Record<keyof PoseAttrs | "mover", Element>> & Record<Group, R
 type Inst = { visible: boolean; read: (now: number) => void; write: (t: number) => void };
 
 const live = new Set<Inst>();
-const pointer = { x: 0, y: 0, at: -1e9, downX: 0, downY: 0, downAt: -1e9 };
+const pointer = { x: 0, y: 0, at: -1e9, downX: 0, downY: 0, downAt: -1e9, upAt: -1e9 };
 let raf = 0;
 let hooked = false;
 
@@ -44,16 +44,18 @@ function hook() {
   const move = (e: PointerEvent) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); };
   window.addEventListener("pointermove", move, { passive: true });
   window.addEventListener("pointerdown", (e) => { move(e); pointer.downX = e.clientX; pointer.downY = e.clientY; pointer.downAt = pointer.at; }, { passive: true });
+  const up = () => { pointer.upAt = performance.now(); };
+  window.addEventListener("pointerup", up, { passive: true });
+  window.addEventListener("pointercancel", up, { passive: true });
   document.addEventListener("visibilitychange", wake);
 }
 
-/** True si el punto de la pantalla cae sobre la oreja (con un poco de margen para el dedo). */
-function onEar(ear: Element | undefined, x: number, y: number) {
-  const shape = ear?.querySelector("path");
+/** True si el punto de la pantalla cae sobre esa parte (con un poco de margen para el dedo). */
+function onPart(part: Element | null | undefined, x: number, y: number, pad = 8) {
+  const shape = part instanceof SVGGeometryElement ? part : part?.querySelector("path");
   const m = shape?.getScreenCTM();
   if (!shape || !m) return false;
   const inv = m.inverse();
-  const pad = 8;
   return [[0, 0], [pad, 0], [-pad, 0], [0, pad], [0, -pad]].some(([dx, dy]) => {
     const p = new DOMPoint(x + dx, y + dy).matrixTransform(inv);
     return shape.isPointInFill(p) || shape.isPointInStroke(p);
@@ -110,7 +112,7 @@ export function RigArt({ a, face = "neutral", eyes, reg = noReg, regIn = noReg, 
         <path d="M 194 190 Q 203 214 203 256 Q 213 278 204 286 Q 198 291 192 280 L 185 256" fill={FUR} strokeWidth="2" {...lineProps} />
         <path d="M 197 267 Q 205 273 199 280" fill="none" strokeWidth="1.7" {...lineProps} />
       </g>
-      <path d="M 61 126 Q 74 111 104 111 L 194 119 Q 219 145 214 173 L 213 209 Q 211 219 221 233 Q 223 240 216 238 L 211 232 Q 219 248 211 249 L 206 245 Q 209 253 205 260 Q 196 278 166 278 L 99 279 Q 78 276 69 256 Q 67 241 68 226 Q 55 232 57 224 L 62 217 Q 48 223 52 216 Q 62 207 62 197 Z" fill={FUR} strokeWidth="2.1" {...lineProps} />
+      <path data-zona="panza" d="M 61 126 Q 74 111 104 111 L 194 119 Q 219 145 214 173 L 213 209 Q 211 219 221 233 Q 223 240 216 238 L 211 232 Q 219 248 211 249 L 206 245 Q 209 253 205 260 Q 196 278 166 278 L 99 279 Q 78 276 69 256 Q 67 241 68 226 Q 55 232 57 224 L 62 217 Q 48 223 52 216 Q 62 207 62 197 Z" fill={FUR} strokeWidth="2.1" {...lineProps} />
       <g ref={reg("brazoC")} transform={a.brazoC}>
         <path d="M 72 189 Q 71 224 73 255 Q 71 267 68 272 Q 63 280 69 284 Q 75 288 79 282 Q 78 288 84 289 Q 91 288 94 281 Q 94 287 100 285 Q 109 285 109 274 L 106 191" fill={FUR} strokeWidth="2" {...lineProps} />
       </g>
@@ -160,7 +162,7 @@ export function RigArt({ a, face = "neutral", eyes, reg = noReg, regIn = noReg, 
       ))}
       <path d="M 159 91 Q 180 87 202 94 Q 227 98 226 112 Q 226 132 219 151 Q 210 172 195 173 L 169 172 Q 155 170 148 158" fill={FUR} strokeWidth="1.8" {...lineProps} />
       <path d="M 159 94 Q 185 88 208 96 Q 217 97 220 101 L 216 113 Q 191 115 153 116 Z" fill={EAR} />
-      <path d="M 181 99 Q 204 91 216 101 Q 224 108 215 123 Q 208 138 198 138 Q 188 136 179 118 Q 174 108 181 99 Z" fill="#3D2D27" stroke="#32251F" strokeWidth="2" strokeLinejoin="round" />
+      <path data-zona="nariz" d="M 181 99 Q 204 91 216 101 Q 224 108 215 123 Q 208 138 198 138 Q 188 136 179 118 Q 174 108 181 99 Z" fill="#3D2D27" stroke="#32251F" strokeWidth="2" strokeLinejoin="round" />
       <ellipse cx="201" cy="108" rx="10" ry="4.7" fill="#AD9691" />
       {(Object.keys(MOUTHS) as MouthKey[]).map((k) => (
         <g key={k} ref={regIn("mouths", k)} display={show(k === f.boca)}><Shapes list={MOUTHS[k]} /></g>
@@ -240,6 +242,17 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
     let lastPointer = -1;
     let lastDown = pointer.downAt;
     let earTouch: { ear: "orejaL" | "orejaC"; at: number } | null = null;
+    let touch: { zone: TouchZone; at: number; held: boolean; downAt: number } | null = null;
+    const svg = host.querySelector("svg");
+    const zoneAt = (x: number, y: number): TouchZone | "orejaL" | "orejaC" | null => {
+      if (onPart(svg?.querySelector('[data-zona="nariz"]'), x, y, 6)) return "nariz";
+      if (onPart(e.orejaC, x, y)) return "orejaC";
+      if (onPart(e.orejaL, x, y)) return "orejaL";
+      if (onPart(e.brazoC, x, y, 4) || onPart(e.brazoL, x, y, 4)) return "pata";
+      if (onPart(e.cola, x, y) || onPart(e.colaH, x, y) || onPart(e.colaS, x, y)) return "cola";
+      if (onPart(svg?.querySelector('[data-zona="panza"]'), x, y, 0)) return "panza";
+      return null;
+    };
     let frames = 0;
     let lastT = 0;
     let ended: unknown = null;
@@ -249,9 +262,16 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
         frames++;
         if (pointer.downAt !== lastDown) {
           lastDown = pointer.downAt;
-          const ear = onEar(e.orejaC, pointer.downX, pointer.downY) ? "orejaC" : onEar(e.orejaL, pointer.downX, pointer.downY) ? "orejaL" : null;
-          if (ear) earTouch = { ear, at: pointer.downAt / 1000 };
+          const z = zoneAt(pointer.downX, pointer.downY);
+          if (z === "orejaC" || z === "orejaL") earTouch = { ear: z, at: pointer.downAt / 1000 };
+          else if (z) touch = { zone: z, at: pointer.downAt / 1000, held: false, downAt: pointer.downAt };
+          if (z) host.dispatchEvent(new CustomEvent("mochito:toque", { bubbles: true, detail: z === "orejaC" || z === "orejaL" ? "oreja" : z }));
         }
+        if (touch && touch.zone === "panza" && pointer.upAt < touch.downAt && now - touch.downAt > 450 && Math.hypot(pointer.x - pointer.downX, pointer.y - pointer.downY) < 24) {
+          touch = { zone: "cargar", at: now / 1000, held: true, downAt: touch.downAt };
+          host.dispatchEvent(new CustomEvent("mochito:toque", { bubbles: true, detail: "cargar" }));
+        }
+        if (touch?.zone === "cargar" && touch.held && pointer.upAt >= touch.downAt) touch = { ...touch, held: false, at: now / 1000 };
         if (pointer.at !== lastPointer || frames % 30 === 0) {
           lastPointer = pointer.at;
           if (now - pointer.at < 4000) {
@@ -304,6 +324,11 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
           if (d > 1.3) earTouch = null;
           else shown = { ...shown, orejaL: shown.orejaL + wL, orejaC: shown.orejaC - wC };
         }
+        if (touch) {
+          const d = t - touch.at;
+          if (!touch.held && d > TOUCH_S[touch.zone] + 0.1) touch = null;
+          else shown = touchPose(shown, touch.zone, d, touch.held, pr.reduce ? 0.3 : 1);
+        }
         const a = poseAttrs(shown);
         setAttr(e.mover, "style.transform", a.mover);
         setAttr(e.mover, "--mochi-head", a.cssHead);
@@ -313,7 +338,8 @@ export function MochitoRig({ mood = "neutral", action = null, actionKey, sleepin
           setAttr(e[k], "opacity", a[k].toFixed(2));
           setAttr(e[k], "display", a[k] < 0.01 ? "none" : "inline");
         }
-        const face = FACES[faceFor(input, t, cur.ladra)];
+        const touchedFace = touch && !pr.sleeping ? touchFace(touch.zone, t - touch.at, touch.held) : null;
+        const face = FACES[touchedFace ?? faceFor(input, t, cur.ladra)];
         const eyes: EyeKey = cur.blink > 0.75 && face.ojos === "abiertos" ? "cerrados" : face.ojos;
         for (const [k, el] of Object.entries(e.mouths)) setAttr(el, "display", k === face.boca ? "inline" : "none");
         for (const [k, el] of Object.entries(e.eyes)) setAttr(el, "display", k === eyes ? "inline" : "none");

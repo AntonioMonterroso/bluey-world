@@ -127,3 +127,15 @@ it("el día siguiente de la fiesta ya no es fiesta", () => {
   const t = day(2025, 3, 31);
   expect(mochitoParty(["2025-01-31"], t + DAY)).toBeNull();
 });
+
+describe("visitas del jardín", () => {
+  it("es la misma todo el día, cae en una parcela y algunos días no viene nadie", async () => {
+    const { gardenVisitor, PLOTS, VISITORS } = await import("@/lib/mochito-extra");
+    expect(gardenVisitor("2026-12-08")).toEqual(gardenVisitor("2026-12-08"));
+    const days = Array.from({ length: 60 }, (_, i) => `2026-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`);
+    const all = days.map(gardenVisitor);
+    expect(all.some((v) => v === null)).toBe(true);
+    for (const v of all) if (v) { expect(v.plot).toBeLessThan(PLOTS); expect(VISITORS[v.kind]).toBeDefined(); }
+    expect(new Set(all.filter(Boolean).map((v) => v!.kind)).size).toBeGreaterThan(2);
+  });
+});

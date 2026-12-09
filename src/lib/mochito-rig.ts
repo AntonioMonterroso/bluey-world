@@ -314,6 +314,67 @@ export function earWiggleAt(d: number, amp = 1): number {
   return amp * 26 * fade * Math.sin(TAU * 3.4 * d);
 }
 
+/** Dónde se puede tocar a Mochito y cómo reacciona. «cargar» es dejar el dedo apretado sobre su cuerpo. */
+export type TouchZone = "panza" | "nariz" | "pata" | "cola" | "cargar";
+export const TOUCH_S: Record<TouchZone, number> = { panza: 1.6, nariz: 1.3, pata: 1.1, cola: 1.3, cargar: 0.6 };
+
+/** La cara mientras reacciona a un toque, d segundos después (null = la de siempre). */
+export function touchFace(zone: TouchZone, d: number, held = false): Expression | null {
+  if (zone === "cargar") return held || d < TOUCH_S.cargar ? "muy_feliz" : null;
+  if (d < 0 || d >= TOUCH_S[zone]) return null;
+  if (zone === "nariz") return d < 0.55 ? "olfateando" : d < 0.85 ? "ladrando" : "sorprendido";
+  if (zone === "panza") return "muy_feliz";
+  if (zone === "pata") return d < 0.5 ? "entusiasmado" : "guino";
+  return d < 0.25 ? "sorprendido" : "entusiasmado";
+}
+
+/**
+ * Mueve la pose para un toque, d segundos después: patalea si le rascas la panza, estornuda
+ * si le tocas la nariz, choca la pata, menea la cola rápido o se deja cargar. `k` baja la fuerza.
+ */
+export function touchPose(p: Pose, zone: TouchZone, d: number, held = false, k = 1): Pose {
+  const q = { ...p };
+  if (zone === "cargar") {
+    const up = held ? easeOut(Math.min(1, d / 0.35)) : 1 - easeOut(Math.min(1, d / TOUCH_S.cargar));
+    if (up <= 0) return q;
+    q.y -= 46 * up * k;
+    q.sy *= 1 + 0.04 * up * k;
+    q.piernaL += 9 * up * Math.sin(TAU * 1.6 * d) * k;
+    q.piernaC -= 9 * up * Math.sin(TAU * 1.6 * d + 1) * k;
+    q.cola += 22 * up * Math.sin(TAU * 4 * d) * k;
+    q.brazoC -= 18 * up * k;
+    q.brazoL += 18 * up * k;
+    return q;
+  }
+  const dur = TOUCH_S[zone];
+  if (d < 0 || d >= dur) return q;
+  const fade = 1 - easeOut(Math.max(0, (d - dur * 0.6) / (dur * 0.4)));
+  if (zone === "panza") {
+    const kick = Math.sin(TAU * 5 * d) * fade * k;
+    q.piernaC += 24 * kick;
+    q.piernaL -= 10 * kick;
+    q.cola += 26 * Math.sin(TAU * 6 * d) * fade * k;
+    q.sy *= 1 + 0.025 * Math.sin(TAU * 3 * d) * fade * k;
+    q.cabeza -= 5 * fade * k;
+  } else if (zone === "nariz") {
+    const back = sampleKeys([[0, 0], [0.5, -9], [0.58, 12], [0.8, 4], [1.3, 0]], d) * k;
+    q.cabeza += back;
+    q.sy *= 1 - (d > 0.52 && d < 0.75 ? 0.05 * k : 0);
+    q.orejaC += back * 1.2;
+    q.orejaL -= back * 0.8;
+  } else if (zone === "pata") {
+    const lift = sampleKeys([[0, 0], [0.22, 1], [0.7, 1], [1.1, 0]], d) * k;
+    q.brazoC -= 62 * lift;
+    q.cabeza -= 4 * lift;
+    q.cola += 14 * Math.sin(TAU * 4 * d) * fade * k;
+  } else {
+    q.cola += 30 * Math.sin(TAU * 6.5 * d) * fade * k;
+    q.colaH += 22 * Math.sin(TAU * 6.5 * d) * fade * k;
+    q.orejaC += 6 * fade * k;
+  }
+  return q;
+}
+
 /** Hacia dónde mira cuando nadie lo toca: miradas cortas de vez en cuando. */
 export function idleLookAt(t: number): [number, number] {
   const slot = 2.6;

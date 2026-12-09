@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { motion, useReducedMotion } from "motion/react";
 import { Camera, Download, Share2, Trash2, X } from "lucide-react";
-import { DressedImage } from "@/components/dressed-image";
+import { MochitoFigure } from "@/components/mochito-figure";
 import { MochitoHome } from "@/components/mochito-things";
 import { PuppyArt } from "@/components/puppy-art";
 import { HouseArt } from "@/components/mochito-house";
@@ -12,16 +12,20 @@ import { db } from "@/lib/db/db";
 import { useProfile } from "@/lib/db/profile";
 import { deleteMochitoPhoto, saveMochitoPhoto } from "@/lib/mochito-actions";
 import { friendsOf } from "@/lib/mochito-play";
+import { PHOTO_POSES, photoLine, poseMood, type PhotoPose } from "@/lib/mochito-extra-20";
 import { sfx } from "@/lib/sfx";
 import { cn } from "@/lib/utils";
 
-type Scene = "jardin" | "parque" | "local" | "estudio" | "fiesta";
+type Scene = "jardin" | "parque" | "local" | "estudio" | "fiesta" | "playa" | "noche" | "nieve";
 const SCENES: { id: Scene; name: string; css: string }[] = [
   { id: "jardin", name: "Su casita", css: "linear-gradient(#d6ecfb 0 68%, #a5dcae 68% 100%)" },
   { id: "parque", name: "Parque", css: "linear-gradient(#cfe8fb 0 70%, #9fdcb4 70% 100%)" },
   { id: "local", name: "Local", css: "linear-gradient(#fbe3ea 0 72%, #d9a77c 72% 100%)" },
   { id: "estudio", name: "Estudio", css: "radial-gradient(circle at 50% 40%, #fff7e6, #f3d9a4)" },
   { id: "fiesta", name: "Fiesta", css: "linear-gradient(#efe4ff 0 75%, #c9b6f2 75% 100%)" },
+  { id: "playa", name: "Playa", css: "linear-gradient(#bfe6ff 0 52%, #6cc3e8 52% 66%, #f6dfa6 66% 100%)" },
+  { id: "noche", name: "De noche", css: "radial-gradient(circle at 80% 20%, #fff6c8 0 5%, transparent 5.5%), linear-gradient(#1f2a55 0 74%, #3f5a3a 74% 100%)" },
+  { id: "nieve", name: "Nieve", css: "linear-gradient(#dfeaf6 0 66%, #ffffff 66% 100%)" },
 ];
 
 /** Dibuja el fondo de la escena en el lienzo (igual que se ve en pantalla). */
@@ -44,6 +48,18 @@ function drawScene(ctx: CanvasRenderingContext2D, scene: Scene, w: number, h: nu
     const g = ctx.createRadialGradient(w / 2, h * 0.4, 10, w / 2, h * 0.4, w * 0.7);
     g.addColorStop(0, "#fff7e6"); g.addColorStop(1, "#f3d9a4");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  } else if (scene === "playa") {
+    band("#bfe6ff", "#f6dfa6", 0.66);
+    ctx.fillStyle = "#6cc3e8"; ctx.fillRect(0, h * 0.52, w, h * 0.14);
+    ctx.fillStyle = "#ffd75e"; ctx.beginPath(); ctx.arc(w * 0.84, h * 0.16, w * 0.06, 0, Math.PI * 2); ctx.fill();
+  } else if (scene === "noche") {
+    band("#1f2a55", "#3f5a3a", 0.74);
+    ctx.fillStyle = "#fff6c8"; ctx.beginPath(); ctx.arc(w * 0.8, h * 0.2, w * 0.05, 0, Math.PI * 2); ctx.fill();
+    for (const [x, y] of [[0.1, 0.12], [0.25, 0.3], [0.42, 0.1], [0.6, 0.26], [0.92, 0.42], [0.33, 0.5]]) { ctx.beginPath(); ctx.arc(w * x, h * y, 2.4, 0, Math.PI * 2); ctx.fill(); }
+  } else if (scene === "nieve") {
+    band("#dfeaf6", "#ffffff", 0.66);
+    ctx.fillStyle = "#ffffff";
+    for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.arc(w * ((i * 37) % 100) / 100, h * 0.62 * ((i * 53) % 100) / 100, 3, 0, Math.PI * 2); ctx.fill(); }
   } else {
     band("#efe4ff", "#c9b6f2", 0.75);
     const colors = ["#f28ab2", "#f6c453", "#7cc6f2", "#9be38c"];
@@ -131,6 +147,7 @@ export function PhotoTab({ level, onLine }: { level: number; onLine: (s: string)
   const stage = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState<Scene>("parque");
   const [withFriends, setWithFriends] = useState(true);
+  const [pose, setPose] = useState<PhotoPose>("feliz");
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState(0);
   const [view, setView] = useState<string | null>(null);
@@ -145,7 +162,7 @@ export function PhotoTab({ level, onLine }: { level: number; onLine: (s: string)
     try {
       const data = await snapshot(stage.current, scene, `Mochito · Nivel ${level} · ${dateLabel(Date.now())}`);
       const r = await saveMochitoPhoto(data, scene);
-      onLine(r.medals.length ? `¡Una medalla por las fotos! Es «${r.medals[0]}».` : "¡Clic! Salí guapísimo. Guárdala bien.");
+      onLine(r.medals.length ? `¡Una medalla por las fotos! Es «${r.medals[0]}».` : photoLine(pose));
       sfx("success");
     } catch {
       onLine("Uy, la foto no salió. ¿Probamos otra vez?");
@@ -180,12 +197,20 @@ export function PhotoTab({ level, onLine }: { level: number; onLine: (s: string)
         )}
       </div>
 
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Pose de Mochito">
+        {PHOTO_POSES.map((p) => (
+          <button key={p.id} type="button" role="radio" aria-checked={pose === p.id} onClick={() => setPose(p.id)} className={cn("min-h-11 rounded-full border-2 px-4 text-sm font-semibold active:scale-[0.97]", pose === p.id ? "border-primary bg-primary text-primary-foreground" : "border-transparent bg-secondary")}>
+            {p.name}
+          </button>
+        ))}
+      </div>
+
       <div ref={stage} className="relative flex h-56 items-end justify-center gap-2 overflow-hidden rounded-3xl pb-4" style={{ background: SCENES.find((s) => s.id === scene)!.css }}>
         {scene === "jardin" && <span className="absolute bottom-3 left-2 h-32 w-36"><HouseArt house={profile.mochito_house} /></span>}
         {withFriends && friends[0] && <span className="mb-1 h-20 w-20"><PuppyArt friend={friends[0]} /></span>}
         <div className="h-40 px-8">
           <MochitoHome home={profile.mochito_home}>
-            <DressedImage char="mochito" outfit={profile.mochito_outfit} alt="" className="h-full" />
+            <MochitoFigure outfit={profile.mochito_outfit} mood={pose === "dormido" ? undefined : poseMood(pose)} sleeping={pose === "dormido"} still={busy} />
           </MochitoHome>
         </div>
         {withFriends && friends[1] && <span className="mb-1 h-20 w-20"><PuppyArt friend={friends[1]} /></span>}

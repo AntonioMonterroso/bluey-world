@@ -4,6 +4,7 @@ import { db, type OwnedItem } from "@/lib/db/db";
 import { DEFAULT_PROFILE, PROFILE_ID, updateProfile } from "@/lib/db/profile";
 import { upsertRow } from "@/lib/db/repo";
 import { dayKey } from "@/lib/game/engine";
+import { addDream } from "@/lib/mochito-extra-20";
 import { pushToast, writeAwards } from "@/lib/game/use-game";
 import { STICKER_CHANCE, pickSticker, stickerCount, type Sticker } from "@/lib/mochito-stickers";
 import { HARVEST_COINS, PARTY_COINS, PLACES, PLOTS, SEEDS, TRIP_COINS, partyId, plant, tripKey, waterPlot, type Groom, type Place, type Plot, type Seed } from "@/lib/mochito-extra";
@@ -1680,4 +1681,22 @@ export async function finishRadio(song: RadioSongId, total: number) {
   await writeAwards([{ id: `mochito-radio:${d}`, kind: "mochito", label: "Estudio de radio", xp: 0, coins, at: now }], await db.game_events.toArray());
   const r = await mochitoDo("radio");
   return { ...r, coins };
+}
+
+// ── Sueños y cartas de Mochito ──────────────────────────────────────
+
+/** Guarda el sueño que te contó (una vez por día). */
+export async function keepDream(d: { id: string; text: string }) {
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_dreams?.some((x) => x.id === d.id)) return false;
+  await updateProfile({ mochito_dreams: addDream(p.mochito_dreams, d) });
+  return true;
+}
+
+/** Guarda la carta que te escribió, tal como la leíste. */
+export async function keepLetter(l: { id: string; title: string; body: string[] }) {
+  const p = { ...DEFAULT_PROFILE, ...(await db.profile.get(PROFILE_ID)) };
+  if (p.mochito_letters?.some((x) => x.id === l.id)) return false;
+  await updateProfile({ mochito_letters: [l, ...(p.mochito_letters ?? [])].slice(0, 40) });
+  return true;
 }

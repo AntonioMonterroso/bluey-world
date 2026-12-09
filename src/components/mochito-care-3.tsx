@@ -8,11 +8,12 @@ import { PuppyArt } from "@/components/puppy-art";
 import { harvestSeed, plantSeed, saveGroom, takeTrip, throwParty, spendBasket, waterSeed } from "@/lib/mochito-actions";
 import {
   BALLOONS, CAKES, DRY_MS, GROOM_COLORS, GROOM_DAYS, GROOM_STEPS, HAIRDOS, KNOTS, PARTY_COINS, PLACES, PLACE_IDS, PLOTS, SEEDS, SEED_IDS, TOPPERS, TRIP_COINS, TUFTS,
-  daysToWeekend, isWeekend, partyCandles, plotGrowth, seedsFor, tripKey,
-  type Groom, type Hairdo, type Place, type Plot, type Seed, type mochitoParty,
+  VISITORS, daysToWeekend, gardenVisitor, isWeekend, partyCandles, plotGrowth, seedsFor, tripKey,
+  type Groom, type Visitor, type Hairdo, type Place, type Plot, type Seed, type mochitoParty,
 } from "@/lib/mochito-extra";
 import { dayKey } from "@/lib/game/engine";
 import type { Friend } from "@/lib/mochito-play";
+import type { RigAction, RigMood } from "@/lib/mochito-rig";
 import { sfx } from "@/lib/sfx";
 import { cn } from "@/lib/utils";
 
@@ -56,6 +57,46 @@ export function PlantArt({ seed, stage, className }: { seed: Seed; stage: 0 | 1 
   );
 }
 
+/** Los bichitos que visitan el jardín, dibujados simple. */
+function VisitorArt({ kind }: { kind: Visitor }) {
+  const line = "rgb(0 0 0 / 0.35)";
+  if (kind === "mariposa") return (
+    <svg viewBox="0 0 28 28" className="h-full w-full" aria-hidden>
+      <ellipse cx="8.5" cy="10" rx="6.5" ry="7" fill="#f28ab2" stroke={line} />
+      <ellipse cx="19.5" cy="10" rx="6.5" ry="7" fill="#f28ab2" stroke={line} />
+      <ellipse cx="9.5" cy="19.5" rx="4.5" ry="4.5" fill="#b99cf0" stroke={line} />
+      <ellipse cx="18.5" cy="19.5" rx="4.5" ry="4.5" fill="#b99cf0" stroke={line} />
+      <rect x="12.6" y="6" width="2.8" height="18" rx="1.4" fill="#4b3a33" />
+      <path d="M13 6 Q11 2 9 2 M15 6 Q17 2 19 2" stroke="#4b3a33" strokeWidth="1" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+  if (kind === "caracol") return (
+    <svg viewBox="0 0 28 28" className="h-full w-full" aria-hidden>
+      <path d="M3 22 Q3 18 8 18 L22 18 Q26 18 26 22 Z" fill="#f3d28a" stroke={line} />
+      <circle cx="14" cy="13" r="8" fill="#c8874e" stroke={line} />
+      <path d="M14 13 m0 -4 a4 4 0 1 1 -4 4 a2 2 0 1 1 2 -2" stroke="#8a5a2e" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <path d="M23 18 L24 12 M25 18 L27 13" stroke="#8a5a2e" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+  if (kind === "catarina") return (
+    <svg viewBox="0 0 28 28" className="h-full w-full" aria-hidden>
+      <circle cx="14" cy="8" r="4" fill="#2c2420" />
+      <ellipse cx="14" cy="17" rx="9" ry="8" fill="#d6453d" stroke={line} />
+      <path d="M14 9 L14 25" stroke="#2c2420" strokeWidth="1.2" />
+      {[[10, 14], [18, 14], [9.5, 20], [18.5, 20]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="#2c2420" />)}
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 28 28" className="h-full w-full" aria-hidden>
+      <ellipse cx="10" cy="8" rx="5" ry="4" fill="#e6f4ff" stroke={line} />
+      <ellipse cx="18" cy="8" rx="5" ry="4" fill="#e6f4ff" stroke={line} />
+      <ellipse cx="14" cy="17" rx="9" ry="6.5" fill="#f6c744" stroke={line} />
+      <path d="M11 11 L11 23 M16 11 L16 23" stroke="#2c2420" strokeWidth="2.2" />
+      <circle cx="21" cy="15.5" r="1.2" fill="#2c2420" />
+    </svg>
+  );
+}
+
 /** Su jardín: siembra, riega cada día y cosecha. Lo cosechado va a la canasta. */
 export function GardenScene({ now, garden, basket, level, friends, outfit, groom, onLine, onClose }: {
   now: number; garden?: (Plot | null)[]; basket?: Record<string, number>; level: number; friends: Friend[]; outfit?: Record<string, string>; groom?: Groom | null;
@@ -63,30 +104,55 @@ export function GardenScene({ now, garden, basket, level, friends, outfit, groom
 }) {
   const reduce = useReducedMotion();
   const [choosing, setChoosing] = useState<number | null>(null);
-  const [dig, setDig] = useState(0);
+  const [doing, setDoing] = useState<{ a: RigAction; mood: RigMood; n: number } | null>(null);
+  const [rain, setRain] = useState<{ plots: number[]; n: number } | null>(null);
+  const [greeted, setGreeted] = useState(false);
   const plots = Array.from({ length: PLOTS }, (_, i) => garden?.[i] ?? null);
+  const visitor = gardenVisitor(dayKey(now));
+  const thirsty = plots.flatMap((p, i) => (p && !plotGrowth(p, now).ready && !plotGrowth(p, now).wateredToday ? [i] : []));
+  const doAct = (a: RigAction, mood: RigMood = "feliz") => setDoing((d) => ({ a, mood, n: (d?.n ?? 0) + 1 }));
+  const splash = (list: number[]) => setRain((r) => ({ plots: list, n: (r?.n ?? 0) + 1 }));
   const can = seedsFor(level);
   const inBasket = SEED_IDS.filter((s) => (basket?.[s] ?? 0) > 0);
 
   async function sow(i: number, s: Seed) {
     setChoosing(null);
-    setDig((n) => n + 1);
+    doAct("olfatear", "curioso");
     sfx("click");
     await plantSeed(i, s);
     onLine(`¡Yo escarbo el hoyito! Ya sembramos ${SEEDS[s].name.toLowerCase()}. Hay que regarlas ${SEEDS[s].days} días.`);
   }
   async function water(i: number) {
     sfx("coin");
+    splash([i]);
+    doAct("saltar");
     await waterSeed(i);
     onLine("Glu, glu, glu. ¡Qué fresquita el agua! Mañana la regamos otra vez.");
   }
+  async function waterAll() {
+    if (!thirsty.length) return;
+    sfx("coin");
+    splash(thirsty);
+    doAct("alegria", "muy_feliz");
+    for (const i of thirsty) await waterSeed(i);
+    onLine(thirsty.length === 1 ? "¡Listo! Ya está regada." : `¡Regamos las ${thirsty.length} parcelas de un jalón! Las plantas dicen gracias.`);
+  }
+  function greet() {
+    if (!visitor) return;
+    setGreeted(true);
+    sfx("click");
+    doAct("saludar", "curioso");
+    onLine(VISITORS[visitor.kind].says[greeted ? 1 : 0]);
+  }
   async function harvest(i: number, s: Seed) {
     sfx("success");
+    doAct("alegria", "entusiasmado");
     const r = await harvestSeed(i);
     onLine(doneLine(r, `¡Cosechamos ${SEEDS[s].one}! Está en la canasta.`));
   }
   async function give(s: Seed, friend?: Friend) {
     sfx("success");
+    doAct(friend ? "saludar" : "saltar", "muy_feliz");
     const r = await spendBasket(s, friend?.id);
     const base = friend ? `Le llevamos ${SEEDS[s].one} a ${friend.name}. ¡Movió la cola de gusto!` : SEEDS[s].kind === "comida" ? `¡Ñam! ${SEEDS[s].one[0].toUpperCase()}${SEEDS[s].one.slice(1)} de nuestro jardín sabe mejor.` : `Huele rico… ¡achís! Gracias por ${SEEDS[s].one}.`;
     onLine(doneLine(r, base));
@@ -95,15 +161,28 @@ export function GardenScene({ now, garden, basket, level, friends, outfit, groom
   return (
     <div className="flex flex-col gap-3">
       <div className="relative flex items-end gap-3 overflow-hidden rounded-3xl bg-gradient-to-b from-sky-100 to-lime-100 p-3 dark:from-sky-950 dark:to-lime-950">
-        <motion.span key={dig} className="block h-24 shrink-0" style={{ transformOrigin: "50% 100%" }} initial={false} animate={dig && !reduce ? { transform: ["rotate(0deg)", "rotate(-8deg)", "rotate(8deg)", "rotate(-6deg)", "rotate(0deg)"] } : undefined} transition={{ duration: 0.6, ease: EASE_OUT }}>
-          <MochitoFigure outfit={outfit} groom={groom} />
-        </motion.span>
+        <span className="block h-24 shrink-0">
+          <MochitoFigure outfit={outfit} groom={groom} mood={doing?.mood} action={doing?.a ?? null} actionKey={doing?.n} onActionEnd={() => setDoing((d) => (d ? { ...d, mood: "feliz" } : d))} />
+        </span>
         <ul className="grid flex-1 grid-cols-2 gap-2">
           {plots.map((p, i) => {
             const g = p ? plotGrowth(p, now) : null;
             return (
-              <li key={i} className="flex flex-col items-center gap-1 rounded-2xl bg-card/80 p-2 text-center">
-                <span className="block h-14 w-16">{p && g ? <PlantArt seed={p.seed} stage={g.stage} /> : <PlantArt seed="zanahoria" stage={0} className="opacity-40" />}</span>
+              <li key={i} className="relative flex flex-col items-center gap-1 rounded-2xl bg-card/80 p-2 text-center">
+                <span className="relative block h-14 w-16">
+                  {p && g ? <PlantArt seed={p.seed} stage={g.stage} /> : <PlantArt seed="zanahoria" stage={0} className="opacity-40" />}
+                  {rain?.plots.includes(i) && !reduce && [0, 1, 2, 3].map((k) => (
+                    <motion.span key={`${rain.n}-${k}`} aria-hidden className="pointer-events-none absolute top-0 h-3 w-1.5 rounded-full bg-sky-500/80" style={{ left: `${18 + k * 20}%` }}
+                      initial={{ opacity: 0, transform: "translateY(-14px)" }} animate={{ opacity: [0, 1, 0], transform: ["translateY(-14px)", "translateY(18px)", "translateY(40px)"] }} transition={{ duration: 0.7, delay: k * 0.07, ease: EASE_OUT }} />
+                  ))}
+                  {visitor?.plot === i && (
+                    <button type="button" onClick={greet} aria-label={`Saludar a ${VISITORS[visitor.kind].name}`} className="absolute -right-3 -top-3 flex size-11 items-center justify-center rounded-full active:scale-[0.97]">
+                      <motion.span className="block size-7" animate={reduce ? undefined : visitor.kind === "caracol" ? { transform: ["translateX(0px)", "translateX(-4px)", "translateX(0px)"] } : { transform: ["translate(0px, 0px) rotate(0deg)", "translate(-3px, -4px) rotate(-8deg)", "translate(2px, -1px) rotate(6deg)", "translate(0px, 0px) rotate(0deg)"] }} transition={{ duration: visitor.kind === "caracol" ? 4 : 2.2, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}>
+                        <VisitorArt kind={visitor.kind} />
+                      </motion.span>
+                    </button>
+                  )}
+                </span>
                 <span className="text-xs font-semibold leading-tight">{p && g ? (g.ready ? SEEDS[p.seed].ready : `${SEEDS[p.seed].name} · ${g.watered} de ${g.need} días`) : "Parcela vacía"}</span>
                 {!p ? (
                   <button type="button" onClick={() => setChoosing(choosing === i ? null : i)} aria-expanded={choosing === i} className="flex min-h-11 items-center gap-1 rounded-2xl bg-primary px-3 text-xs font-semibold text-primary-foreground active:scale-[0.97]"><Shovel className="size-4" aria-hidden /> Sembrar</button>
@@ -119,6 +198,13 @@ export function GardenScene({ now, garden, basket, level, friends, outfit, groom
           })}
         </ul>
       </div>
+
+      {(thirsty.length > 1 || visitor) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {thirsty.length > 1 && <button type="button" onClick={() => void waterAll()} className={cn(btn, "flex items-center gap-1 bg-sky-600 px-4 text-white")}><Droplet className="size-4" aria-hidden /> Regar todas</button>}
+          {visitor && <p className="text-sm text-muted-foreground">Hoy vino de visita {VISITORS[visitor.kind].name}. {VISITORS[visitor.kind].name.startsWith("un ") ? "Tócalo para saludarlo." : "Tócala para saludarla."}</p>}
+        </div>
+      )}
 
       {choosing !== null && (
         <div className="flex flex-col gap-2 rounded-3xl bg-secondary/60 p-3">

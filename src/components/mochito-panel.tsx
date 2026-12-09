@@ -25,6 +25,7 @@ import { FriendsTab } from "@/components/mochito-friends";
 import { StickersTab } from "@/components/mochito-stickers";
 import { HouseArt, HouseDesigner } from "@/components/mochito-house";
 import { PhotoTab } from "@/components/mochito-photos";
+import { DreamsScene, dreamsPending } from "@/components/mochito-dreams";
 import { ShowScene, StoryScene, VetScene, WeatherLayer } from "@/components/mochito-care-2";
 import { GardenScene, PartyScene, SalonScene, SouvenirShelf, TripScene } from "@/components/mochito-care-3";
 import { DerbyScene, DigScene, MarketScene, PicnicScene } from "@/components/mochito-care-9";
@@ -201,7 +202,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
   const [practice, setPractice] = useState<Record<string, number>>({});
   const [games, setGames] = useState(false);
   const [bath, setBath] = useState(false);
-  const [scene, setScene] = useState<"vet" | "story" | "show" | "garden" | "salon" | "trip" | "party" | "room" | "street" | "school" | "bake" | "buddy" | "mail" | "camp" | "stand" | "teeth" | "tree" | "fair" | "fbday" | "daycare" | "theater" | "clean" | "workshop" | "kite" | "beach" | "sleep" | "chores" | "market" | "dig" | "picnic" | "derby" | "farm" | "night" | "pool" | "carwash" | "zoo" | "cinema" | "fire" | "balloon" | "library" | "museum" | "aquarium" | "snow" | "shop" | "train" | "music" | "fort" | "circus" | "science" | "mural" | "agility" | "boat" | "rain" | "butterfly" | "costume" | "grand" | "pottery" | "pizza" | "yoga" | "icecream" | "bike" | "dance" | "birdhouse" | "magic" | "robot" | "fishing" | "planet" | "hike" | "laundry" | "parade" | "bees" | "carpentry" | "marsh" | "tortilla" | "lighthouse" | "plushie" | "moving" | "radio" | null>(null);
+  const [scene, setScene] = useState<"vet" | "story" | "show" | "garden" | "salon" | "trip" | "party" | "room" | "street" | "school" | "bake" | "buddy" | "mail" | "camp" | "stand" | "teeth" | "tree" | "fair" | "fbday" | "daycare" | "theater" | "clean" | "workshop" | "kite" | "beach" | "sleep" | "chores" | "market" | "dig" | "picnic" | "derby" | "farm" | "night" | "pool" | "carwash" | "zoo" | "cinema" | "fire" | "balloon" | "library" | "museum" | "aquarium" | "snow" | "shop" | "train" | "music" | "fort" | "circus" | "science" | "mural" | "agility" | "boat" | "rain" | "butterfly" | "costume" | "grand" | "pottery" | "pizza" | "yoga" | "icecream" | "bike" | "dance" | "birdhouse" | "magic" | "robot" | "fishing" | "planet" | "hike" | "laundry" | "parade" | "bees" | "carpentry" | "marsh" | "tortilla" | "lighthouse" | "plushie" | "moving" | "radio" | "dreams" | null>(null);
   const [walk, setWalk] = useState<{ phase: "going" | "done"; find?: Awaited<ReturnType<typeof mochitoWalk>> } | null>(null);
   const walkRef = useRef<{ arrived: boolean; find?: Awaited<ReturnType<typeof mochitoWalk>> }>({ arrived: false });
   const did = useMochitoDid(open ? now : 0);
@@ -233,6 +234,26 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
     if (bday?.isToday) void claimBirthday().then((age) => { if (age) { sfx("success"); setLine(`¡Hoy cumplo ${age} ${age === 1 ? "año" : "años"}! Gracias por cuidarme. Te dejé un regalo: ${BIRTHDAY_GIFT.coins} monedas.`); } });
     else if (greet) void markGreeted().then(() => setLine(morningLine(now)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const said: Record<string, string[]> = {
+      oreja: ["¡Jiji, me haces cosquillas en la oreja!", "Mis orejas son muy suavecitas, ¿verdad?", "¿Me rascas detrás de la oreja? Ahí me gusta."],
+      nariz: ["A… a… ¡ACHÚ! Perdón, me hiciste cosquillas en la nariz.", "¡ACHÚ! Uy, ¿te salpiqué?", "¡Mi nariz! A… ¡achú! Jaja."],
+      panza: ["¡Jajaja! ¡La panza no, que me da risa!", "¡Más, más! Mira cómo pataleo.", "Rascarme la panza es lo mejor del mundo."],
+      pata: ["¡Choca esos cinco!", "¡Pata arriba! Somos un gran equipo.", "¿Quieres mi pata? ¡Aquí está!"],
+      cola: ["¡Mi cola! No la puedo parar de mover.", "¡Uy! ¿Quién me tocó la cola? Jaja.", "Mira qué rápido la muevo cuando estoy feliz."],
+      cargar: ["¡Uuuy, qué alto! Me encanta que me cargues.", "¡Arriba! Desde aquí se ve todo.", "Ay, qué abrazo tan rico."],
+    };
+    const on = (e: Event) => {
+      const z = (e as CustomEvent<string>).detail;
+      if (!said[z]) return;
+      if (isNight(Date.now())) { setLine(sleepyLine(1)); return; }
+      setLine(pickOf(said[z]));
+      sfx("click");
+    };
+    window.addEventListener("mochito:toque", on);
+    return () => window.removeEventListener("mochito:toque", on);
   }, [open]);
   async function gift() {
     const r = await openDailyGift();
@@ -501,6 +522,8 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
               <FriendBdayScene now={now} done={profile.mochito_fbdays} onLine={setLine} onClose={() => setScene(null)} />
             ) : scene === "buddy" ? (
               <BuddyScene buddy={profile.mochito_buddy} now={now} look={{ outfit: profile.mochito_outfit, groom }} onLine={setLine} onClose={() => setScene(null)} />
+            ) : scene === "dreams" ? (
+              <DreamsScene now={now} onLine={setLine} onClose={() => setScene(null)} />
             ) : scene === "mail" ? (
               <MailScene day={dayKey(now)} mail={profile.mochito_mail} friendIds={met.map((f) => f.id)} onLine={setLine} onClose={() => setScene(null)} />
             ) : scene === "camp" ? (
@@ -578,6 +601,7 @@ export function MochitoPanel({ open, onOpenChange, now, news }: { open: boolean;
                   <button type="button" className={action} onClick={() => { setScene("bake"); sfx("click"); setLine("¿Galletas para mí? ¡Yo te ayudo a probarlas!"); }}><ChefHat className="size-6 text-primary" aria-hidden /> Hornear premios</button>
                   <button type="button" className={cn(action, profile.mochito_buddy && (profile.mochito_buddy.fed !== dayKey(now) || profile.mochito_buddy.played !== dayKey(now)) && "border-primary")} onClick={() => { setScene("buddy"); sfx("click"); setLine(profile.mochito_buddy ? `¿Vamos a ver a ${profile.mochito_buddy.name}?` : "¿Me adoptas un hermanito? ¡Prometo compartir mi cama!"); }}><Cat className="size-6 text-primary" aria-hidden /> {profile.mochito_buddy?.name ?? "Su mascota"}</button>
                   <button type="button" className={cn(action, (() => { const l = letterOf(dayKey(now), (met.length ? met : FRIENDS_ALL).map((f) => f.id)); return l && profile.mochito_mail?.[l.id]?.reply === undefined; })() && "border-primary")} onClick={() => { setScene("mail"); sfx("click"); }}><MailIcon className="size-6 text-primary" aria-hidden /> Buzón</button>
+                  <button type="button" className={cn(action, dreamsPending(now, profile.mochito_dreams, profile.mochito_letters) && "border-primary")} onClick={() => { setScene("dreams"); sfx("click"); setLine(isMorning(now) ? "¡Buenos días! Anoche soñé algo bonito." : "Te dejé algo escrito. ¿Lo quieres ver?"); }}><Moon className="size-6 text-primary" aria-hidden /> Sueños y cartas</button>
                   <button type="button" className={cn(action, profile.mochito_camp?.last !== campKey(now) && "border-primary")} onClick={() => { setScene("camp"); sfx("click"); setLine(profile.mochito_camp?.last === campKey(now) ? "Ya acampamos esta semana. ¿Vemos las estrellas que descubrimos?" : "¿Acampamos? ¡Yo llevo la linterna!"); }}><Tent className="size-6 text-primary" aria-hidden /> Acampar</button>
                   <button type="button" className={cn(action, profile.mochito_stand?.last !== dayKey(now) && "border-primary")} onClick={() => { setScene("stand"); sfx("click"); setLine(profile.mochito_stand?.last === dayKey(now) ? "Hoy ya vendimos todo. ¡Mañana más!" : "¡A abrir el puesto! ¿Quién quiere limonada?"); }}><GlassWater className="size-6 text-primary" aria-hidden /> Limonada</button>
                   <button type="button" className={cn(action, !teethDone(profile.mochito_teeth, now) && "border-primary")} onClick={() => { setScene("teeth"); sfx("click"); setLine(teethDone(profile.mochito_teeth, now) ? "Ya tengo los dientes limpios. ¡Mira qué brillo!" : "¿Dientes? Bueno… pero que la pasta sepa a pollito."); }}><Smile className="size-6 text-primary" aria-hidden /> Dientes</button>

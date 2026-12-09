@@ -47,6 +47,23 @@ export function waterPlot(p: Plot, now: number): Plot {
 /** Las semillas que ya puede sembrar según su nivel. */
 export const seedsFor = (level: number) => SEED_IDS.filter((s) => SEEDS[s].level <= level);
 
+export type Visitor = "mariposa" | "caracol" | "catarina" | "abeja";
+export const VISITORS: Record<Visitor, { name: string; says: string[] }> = {
+  mariposa: { name: "una mariposa", says: ["¡Una mariposa! Shhh, no la asustes. Mira qué alas tan bonitas.", "La mariposa vino a oler las flores. ¡Yo también quiero!"] },
+  caracol: { name: "un caracol", says: ["Un caracol muy lento. Vamos a esperarlo… todavía… todavía…", "¡Hola, caracol! Lleva su casita en la espalda, ¡qué listo!"] },
+  catarina: { name: "una catarina", says: ["¡Una catarina! Cuéntale los puntitos conmigo: uno, dos, tres…", "Las catarinas cuidan las plantas. ¡Es nuestra ayudante!"] },
+  abeja: { name: "una abeja", says: ["Bzzz… una abeja. Ella ayuda a que crezcan las flores. No la molestamos.", "La abeja está haciendo su trabajo. ¡Gracias, abejita!"] },
+};
+const VISITOR_IDS = Object.keys(VISITORS) as Visitor[];
+
+/** Quién visita el jardín hoy y en qué parcela. Sale de la fecha, así no cambia al volver; algunos días no viene nadie. */
+export function gardenVisitor(day: string): { kind: Visitor; plot: number } | null {
+  let h = 2166136261;
+  for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  if (h % 5 === 0) return null;
+  return { kind: VISITOR_IDS[(h >>> 3) % VISITOR_IDS.length], plot: (h >>> 7) % PLOTS };
+}
+
 // ── Peluquería ──────────────────────────────────────────────────────
 
 export type Hairdo = "copete" | "mono" | "monitos" | "flor" | "colita";
